@@ -646,9 +646,21 @@ TEST_F(DetectCodeTest, GetFileEncodingFormat_Utf8ChineseFile_ReturnsUtf8)
     EXPECT_EQ(ret, ret.toUpper()); // 返回值为大写规范形式
 }
 
-TEST_F(DetectCodeTest, GetFileEncodingFormat_Gb18030File_ReturnsGbFamily)
+TEST_F(DetectCodeTest, GetFileEncodingFormat_ShortUtf8ChineseFile_ReturnsUtf8)
 {
-    // Arrange: GB18030 字节序列（"中文测试" ×3）
+    // Arrange: 两个汉字是当前 Bug 的短文本场景
+    const QByteArray raw = QStringLiteral("你好").toUtf8();
+    const QString path = writeTempFile(QStringLiteral("gf_short_zh.txt"), raw);
+    ASSERT_FALSE(path.isEmpty());
+    // Act
+    const QByteArray ret = DetectCode::GetFileEncodingFormat(path, raw);
+    // Assert
+    EXPECT_EQ(ret, QByteArrayLiteral("UTF-8"));
+}
+
+TEST_F(DetectCodeTest, GetFileEncodingFormat_GbkFile_ReturnsGbFamily)
+{
+    // Arrange: GBK 字节序列；D6D0 是“中”，但不是合法 UTF-8
     QByteArray gb;
     for (int i = 0; i < 3; ++i)
         gb += QByteArray::fromHex("D6D0CEC4B2E2CAD4");
@@ -660,6 +672,19 @@ TEST_F(DetectCodeTest, GetFileEncodingFormat_Gb18030File_ReturnsGbFamily)
     EXPECT_TRUE(ret == QByteArrayLiteral("GB18030") || ret == QByteArrayLiteral("GBK"))
         << "actual: " << ret.constData();
     EXPECT_FALSE(ret.isEmpty());
+}
+
+TEST_F(DetectCodeTest, GetFileEncodingFormat_Gb18030FourByteSequence_ReturnsGb18030)
+{
+    // Arrange: U+1F600 的 GB18030 四字节序列，后接中文样本提高检测稳定性
+    const QByteArray raw = QByteArray::fromHex("9439FC36")
+                           + QByteArray::fromHex("D6D0CEC4B2E2CAD4").repeated(8);
+    const QString path = writeTempFile(QStringLiteral("gf_gb18030_4byte.txt"), raw);
+    ASSERT_FALSE(path.isEmpty());
+    // Act
+    const QByteArray ret = DetectCode::GetFileEncodingFormat(path, raw);
+    // Assert
+    EXPECT_EQ(ret, QByteArrayLiteral("GB18030")) << "actual: " << ret.constData();
 }
 
 TEST_F(DetectCodeTest, GetFileEncodingFormat_EmptyFile_ReturnsDefaultEncoding)
