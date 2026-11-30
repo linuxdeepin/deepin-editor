@@ -1,3 +1,15 @@
+deepin-editor (6.6.11) unstable; urgency=medium
+
+  * fix: complete Qt5 fallback packaging for mips64el
+  * fix: cap UT Qt logging to stay under platform log size limit
+  * fix: avoid Qt6 misdetection on partial Qt6 envs
+  * test(tabbar): cover paintTab label rendering branches
+  * fix(tabbar): fix ghosted label at CJK and Latin boundaries
+  * fix: add Qt5 fallback deps for mips64el packaging
+  * fix: allow opening .patch via extension fallback
+
+ -- xiepengfei <xiepengfei@uniontech.com>  Mon, 30 Nov 2026 15:27:08 +0800
+
 deepin-editor (6.6.10) unstable; urgency=medium
 
   * fix: detect BOM before encoding detection, escape NUL after
