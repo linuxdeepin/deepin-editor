@@ -583,12 +583,14 @@ bool validateUTF8 (const QByteArray byteArray)
 const QString detectCharset (const QByteArray& byteArray)
 {
     const char* text = byteArray.constData();
-    uint8_t c = *text;
+    const qsizetype size = byteArray.size();
+    int pos = 0;
+    uint8_t c = 0;
     std::string charset;
 
     if (validateUTF8 (byteArray))
     {
-        while ((c = *text++) != '\0')
+        while (pos < size && (c = static_cast<uint8_t>(text[pos++])) != '\0')
         {
             if (c > 0x7F)
             {
@@ -597,10 +599,14 @@ const QString detectCharset (const QByteArray& byteArray)
             }
             if (c == 0x1B) /* ESC */
             {
-                c = *text++;
+                if (pos >= size)
+                    break;
+                c = static_cast<uint8_t>(text[pos++]);
                 if (c == '$')
                 {
-                    c = *text++;
+                    if (pos >= size)
+                        break;
+                    c = static_cast<uint8_t>(text[pos++]);
                     switch (c)
                     {
                     case 'B': // JIS X 0208-1983
@@ -611,7 +617,9 @@ const QString detectCharset (const QByteArray& byteArray)
                         charset = "ISO-2022-JP-2";
                         break;
                     case '(':
-                        c = *text++;
+                        if (pos >= size)
+                            break;
+                        c = static_cast<uint8_t>(text[pos++]);
                         switch (c)
                         {
                         case 'C': // KSC5601-1987
@@ -620,7 +628,9 @@ const QString detectCharset (const QByteArray& byteArray)
                         }
                         break;
                     case ')':
-                        c = *text++;
+                        if (pos >= size)
+                            break;
+                        c = static_cast<uint8_t>(text[pos++]);
                         if (c == 'C')
                             charset = "ISO-2022-KR"; // KSC5601-1987
                     }
