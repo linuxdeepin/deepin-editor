@@ -682,7 +682,7 @@ int utf8MultiByteCount(char *buf, size_t size)
     };
 
     // 取得 UTF-8 字节序数值
-    auto LeftBitFunc = [](char data) -> int {
+    auto LeftBitFunc = [](unsigned char data) -> int {
         // 返回前导1的个数
         int res = 0;
         while (data & 0x80) {
@@ -695,7 +695,7 @@ int utf8MultiByteCount(char *buf, size_t size)
     int count = 0;
     while (size > 0 && count < FourBytes) {
         qCDebug(appLog) << "Looping in utf8MultiByteCount, current size:" << size << ", count:" << count;
-        int leftBits = LeftBitFunc(*buf);
+        int leftBits = LeftBitFunc(static_cast<unsigned char>(*buf));
         qCDebug(appLog) << "Left bits for current byte:" << leftBits;
         switch (leftBits) {
             case Mid:
