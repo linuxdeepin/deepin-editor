@@ -1,3 +1,10 @@
+deepin-editor (6.6.12) unstable; urgency=medium
+
+  * docs: add pt_BR help manual for deepin-editor
+  * fix(encodes): fix heap buffer overflow read in detectCharset
+
+ -- xiepengfei <xiepengfei@uniontech.com>  Mon, 30 Nov 2026 17:15:34 +0800
+
 deepin-editor (6.6.11) unstable; urgency=medium
 
   * fix: complete Qt5 fallback packaging for mips64el
