@@ -200,14 +200,17 @@ QByteArray DetectCode::GetFileEncodingFormat(QString filepath, QByteArray conten
     float chardetconfidence = 0.0f;
 
     /* chardet识别编码 */
-    QString str(content);
+    const QString str = QString::fromUtf8(content);
+    const bool isStrictUtf8 = str.toUtf8() == content;
     // 匹配的是中文(仅在UTF-8编码下)
 #if (QT_VERSION < QT_VERSION_CHECK(6, 0, 0))
     QRegExp reg("[\\x4e00-\\x9fa5]+");
 #else
-    QRegularExpression reg("[\\x4e00-\\x9fa5]+");
+    QRegularExpression reg("[\\x{4e00}-\\x{9fa5}]+");
 #endif
-    bool bFlag = str.contains(reg);
+    // 只有原始字节可无损往返为 UTF-8 时，中文特征才可触发 UTF-8 置信度增强。
+    // 非法 UTF-8 的 GBK/GB18030 字节经有损解码后不能作为 UTF-8 中文证据。
+    bool bFlag = isStrictUtf8 && str.contains(reg);
     if (bFlag) {
         qCDebug(appLog) << "Content contains Chinese characters";
         const QByteArray suffix = "为增加探测率保留的中文";
