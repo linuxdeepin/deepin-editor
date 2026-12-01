@@ -1,3 +1,13 @@
+deepin-editor (6.6.13) unstable; urgency=medium
+
+  * fix(ut): offscreen platform for gtest_discovery + lcov unused suppression
+  * fix: resolve silent truncation on non-EILSEQ iconv errors
+  * chore: update SPDX copyright/license headers for CI check
+  * fix(test): add lcov 2.x version-gated --ignore-errors for coverage scripts
+  * fix: correct Unicode code point syntax in Qt6 regex for Chinese detection
+
+ -- xiepengfei <xiepengfei@uniontech.com>  Tue, 01 Dec 2026 19:36:59 +0800
+
 deepin-editor (6.6.12) unstable; urgency=medium
 
   * docs: add pt_BR help manual for deepin-editor
