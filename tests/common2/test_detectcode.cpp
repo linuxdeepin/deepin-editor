@@ -876,15 +876,15 @@ TEST_F(DetectCodeTest, ChangeEncoding_InvalidUtf8Byte_ReplacedWithQuestionMark)
     EXPECT_EQ(out, QByteArrayLiteral("?"));
 }
 
-TEST_F(DetectCodeTest, ChangeEncoding_TruncatedUtf8_KeepsConvertedPrefix)
+TEST_F(DetectCodeTest, ChangeEncoding_TruncatedUtf8_ReplacesInvalidByteAndContinues)
 {
-    // Arrange: E6 EINVAL（不完整多字节序列在末尾）→ 保留已转换前缀
+    // Arrange: E6 EINVAL（不完整多字节序列在末尾）→ 'a' 已转换，尾部 C3 替换为 '?'
     QByteArray in = QByteArrayLiteral("a") + QByteArray::fromHex("C3"), out;
     // Act
     const bool ok = DetectCode::ChangeFileEncodingFormat(in, out, QStringLiteral("UTF-8"), QStringLiteral("GB18030"));
-    // Assert: 'a' 已转换，截断尾部放弃
+    // Assert: 'a' 已转换，非法尾部字节替换为 '?'
     EXPECT_TRUE(ok);
-    EXPECT_EQ(out, QByteArrayLiteral("a"));
+    EXPECT_EQ(out, QByteArrayLiteral("a?"));
 }
 
 TEST_F(DetectCodeTest, ChangeEncoding_InvalidGb18030Byte_ReplacedAndContinues)
