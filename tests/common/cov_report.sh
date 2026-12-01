@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 # B2 批次 lcov 函数覆盖率统计（按测试目标隔离对象目录）
 # 用法: cov_report.sh <target_name> [source_file_filter]
 #   source_file_filter: 可选，按源文件名过滤（如 utils.cpp / settings.cpp / urlinfo.h）
