@@ -996,8 +996,26 @@ bool DetectCode::ChangeFileEncodingFormat(QByteArray &inputStr,
                         inbytesleft -= replaceLen;
                         qCDebug(appLog) << "Skipped" << replaceLen << "bytes from input, remaining inbytesleft:" << inbytesleft;
                     } else {
-                        qCWarning(appLog) << "[DetectCode] iconv_open failed for conversion from" << fromCode << "to" << toCode;
-                        break;
+                        qCWarning(appLog) << "[DetectCode] iconv conversion error for" << fromCode << "to" << toCode << "errno:" << errorNum;
+                        if (outbytesleft == 0) {
+                            qCWarning(appLog) << "Output buffer exhausted, breaking conversion";
+                            break;
+                        }
+                        if (outbytesleft < 1) {
+                            qCWarning(appLog) << "Output buffer too small for replacement char, breaking";
+                            break;
+                        }
+                        outbytesleft -= 1;
+                        *outbuf = '?';
+                        outbuf += 1;
+                        qCDebug(appLog) << "Appended replacement char '?' for non-EILSEQ error, remaining outbytesleft:" << outbytesleft;
+                        if (inbytesleft <= 1) {
+                            inbuf += inbytesleft;
+                            inbytesleft = 0;
+                            break;
+                        }
+                        inbuf += 1;
+                        inbytesleft -= 1;
                     }
                 }
             } while (static_cast<size_t>(-1) == ret);
