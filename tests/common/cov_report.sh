@@ -7,8 +7,18 @@ TARGET="$1"
 FILTER="${2:-}"
 BD=/home/uos/work/ut/deepin-editor/build
 OBJDIR="$BD/tests/common/CMakeFiles/${TARGET}.dir"
-lcov --capture --directory "$OBJDIR" -o "/tmp/b2_${TARGET}.info" -q 2>/dev/null
-lcov --extract "/tmp/b2_${TARGET}.info" '*/src/common/*' -o "/tmp/b2_${TARGET}_f.info" -q 2>/dev/null
+# CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
+# 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
+# 因此每一步 lcov/genhtml 都需要带上 --ignore-errors
+# （lcov 1.x 不支持 --ignore-errors，保持原行为）。
+LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
+LCOV_IGN=""
+if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
+    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+fi
+
+lcov $LCOV_IGN --capture --directory "$OBJDIR" -o "/tmp/b2_${TARGET}.info" -q 2>/dev/null
+lcov $LCOV_IGN --extract "/tmp/b2_${TARGET}.info" '*/src/common/*' -o "/tmp/b2_${TARGET}_f.info" -q 2>/dev/null
 python3 - "/tmp/b2_${TARGET}_f.info" "$FILTER" <<'PYEOF'
 import re, sys
 info = open(sys.argv[1]).read()

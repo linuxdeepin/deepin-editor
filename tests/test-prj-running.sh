@@ -76,13 +76,23 @@ workdir=$(pwd)
 
 mkdir -p report
 #统计代码覆盖率并生成html报告
-lcov -d $workdir -c -o ./coverage.info || echo "WARNING: lcov capture failed"
+# CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
+# 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
+# 因此每一步 lcov/genhtml 都需要带上 --ignore-errors
+# （lcov 1.x 不支持 --ignore-errors，保持原行为）。
+LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
+LCOV_IGN=""
+if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
+    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+fi
 
-lcov --extract ./coverage.info '*/src/*' -o ./coverage.info || true
+lcov $LCOV_IGN -d $workdir -c -o ./coverage.info || echo "WARNING: lcov capture failed"
 
-lcov --remove ./coverage.info '*/tests/*' -o ./coverage.info || true
+lcov $LCOV_IGN --extract ./coverage.info '*/src/*' -o ./coverage.info || true
 
-genhtml -o ./html ./coverage.info || true
+lcov $LCOV_IGN --remove ./coverage.info '*/tests/*' -o ./coverage.info || true
+
+genhtml $LCOV_IGN -o ./html ./coverage.info || true
 [ -f ./html/index.html ] && mv ./html/index.html ./html/cov_deepin-editor.html
 #对asan、ut、代码覆盖率结果收集至指定文件夹
 cp -r html ../$reportdir/ 2>/dev/null || true
