@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
+//
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /*
@@ -8,18 +9,20 @@
  * B1 : initializeAppStart/initializeAppFinish → 记录时间差并输出 POINT-01 startduration
  * B2 : closeAppStart/closeAppFinish           → POINT-02 closeduration
  * B3 : openFileStart/openFileFinish(file,size)→ POINT-04 filename/filesize/opentime
- * B4 : 构造函数                                → 仅 qDebug
+ * B4 : 构造函数                                → 无时钟读取，仅调试日志
  *
  * 用例映射：
- * - InitializeApp_StartThenFinish_LogsPoint01Duration     → B1
- * - CloseApp_StartThenFinish_LogsPoint02Duration          → B2
- * - OpenFile_StartThenFinish_LogsPoint04Info              → B3
- * - Constructor_NewInstance_LogsCreated                   → B4
+ * - InitializeApp_StartThenFinish_RecordsPoint01Timestamps → B1
+ * - CloseApp_StartThenFinish_RecordsPoint02Timestamps      → B2
+ * - OpenFile_StartThenFinish_BuildsPoint04Info             → B3
+ * - Constructor_NewInstance_NoClockAccess                  → B4
  *
- * 隔离：QDateTime::currentDateTime 全部 stub 为固定队列时间（确定性时间差），
- * qInfo/qDebug 经 qInstallMessageHandler 捕获后断言（TearDown 恢复默认 handler）；
- * 夹具内用 setFilterRules 显式放开 appLog 的 debug/info，避免运行脚本的
- * QT_LOGGING_RULES 全局关日志导致断言失败（TearDown 恢复环境原规则）。
+ * 隔离（不依赖 debug/info 日志输出，见 task-1b84a8cf / task-7d4e671d）：
+ * - QDateTime::currentDateTime 全部 stub 为固定队列时间；被测方法每个只读一次时钟，
+ *   timeCalls 与 snapshot() 时间戳断言在任何 QT_LOGGING_RULES 配置下均确定成立
+ *   （运行脚本会全局关闭 debug/info，经 qInstallMessageHandler 捕获日志文本断言
+ *   会产生大面积假失败，已废弃该方式）；
+ * - GRABPOINT 消息格式经纯函数 formatXxx() 直接断言，与日志是否输出解耦。
  */
 
 #include <gtest/gtest.h>
@@ -29,8 +32,6 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
-#include <QDebug>
-#include <QLoggingCategory>
 #include <QStringList>
 #include <QVector>
 
@@ -50,36 +51,15 @@ QCoreApplication *ensureApp()
 
 } // namespace
 
-// 消息捕获：静态指针指向当前用例的捕获缓冲（TearDown 置空，避免跨用例污染）
-static QStringList *g_capturedLogs = nullptr;
-
-static void utCaptureHandler(QtMsgType type, const QMessageLogContext &, const QString &msg)
-{
-    if (g_capturedLogs)
-        g_capturedLogs->append(msg);
-    // 保持默认行为需要的最小输出抑制：不再回显
-    Q_UNUSED(type);
-}
-
 class PerformanceMonitorTest : public ::testing::Test
 {
 protected:
     void SetUp() override
     {
         ensureApp();
-        // 运行脚本会导出 QT_LOGGING_RULES="*.debug=false;*.info=false" 压日志量，
-        // 该规则会让 qCDebug/qCInfo(appLog) 整体短路：消息到不了捕获 handler，
-        // 流表达式里的 currentDateTime() 副作用也随之消失（timeCalls 少计）。
-        // setFilterRules 优先级高于环境变量，夹具内显式放开 appLog，保证用例
-        // 不随运行环境的日志配置漂移；TearDown 恢复原规则。
-        QLoggingCategory::setFilterRules(QStringLiteral(
-            "org.deepin.editor.debug=true\norg.deepin.editor.info=true"));
         stub.clear();
-        logs.clear();
-        timeQueue.clear();
         timeCalls = 0;
-        g_capturedLogs = &logs;
-        qInstallMessageHandler(utCaptureHandler);
+        timeQueue.clear();
         stub.set_lamda(static_cast<QDateTime (*)()>(&QDateTime::currentDateTime),
                        [this]() -> QDateTime {
                            ++timeCalls;
@@ -90,37 +70,22 @@ protected:
 
     void TearDown() override
     {
-        // 先恢复运行环境自带的日志规则（无则清空回到进程默认），再恢复默认
-        // handler，避免中间窗口 debug/info 直接打到 stderr
-        QLoggingCategory::setFilterRules(QString::fromLatin1(qgetenv("QT_LOGGING_RULES")));
-        qInstallMessageHandler(nullptr); // 恢复默认 handler
-        g_capturedLogs = nullptr;
         stub.clear();
     }
 
-    // 便捷：压入两次相同时间（每个方法内部会取 currentDateTime 两次：赋值 + 日志格式化）
+    // 压入一次固定时间：被测方法每个打点只读一次时钟（赋值与日志格式化复用同一时刻）
     void pushTime(qint64 ms)
     {
         timeQueue.append(ms);
-        timeQueue.append(ms);
-    }
-
-    bool logsContain(const QString &sub) const
-    {
-        for (const QString &l : logs)
-            if (l.contains(sub, Qt::CaseSensitive))
-                return true;
-        return false;
     }
 
     stub_ext::StubExt stub;
-    QStringList logs;
     QVector<qint64> timeQueue;
     int timeCalls = 0;
 };
 
 // B1
-TEST_F(PerformanceMonitorTest, InitializeApp_StartThenFinish_LogsPoint01Duration)
+TEST_F(PerformanceMonitorTest, InitializeApp_StartThenFinish_RecordsPoint01Timestamps)
 {
     // Arrange: start=1000ms, finish=2000ms → duration 1000ms
     pushTime(1000);
@@ -128,29 +93,39 @@ TEST_F(PerformanceMonitorTest, InitializeApp_StartThenFinish_LogsPoint01Duration
     // Act
     PerformanceMonitor::initializeAppStart();
     PerformanceMonitor::initializeAppFinish();
-    // Assert
-    EXPECT_TRUE(logsContain(QStringLiteral("[GRABPOINT] POINT-01 startduration=1000ms")));
-    EXPECT_TRUE(logsContain(QStringLiteral("start to initialize app")));
-    EXPECT_EQ(timeCalls, 4);
+    // Assert: 时间戳落点与时间差（与日志配置无关）
+    const PerformanceMonitorSnapshot snap = PerformanceMonitor::snapshot();
+    EXPECT_EQ(timeCalls, 2);
+    EXPECT_EQ(snap.initializeAppStartMs, 1000);
+    EXPECT_EQ(snap.initializeAppFinishMs, 2000);
+    const qint64 duration = snap.initializeAppFinishMs - snap.initializeAppStartMs;
+    EXPECT_EQ(duration, 1000);
+    EXPECT_EQ(PerformanceMonitor::formatInitDuration(duration),
+              QStringLiteral("[GRABPOINT] POINT-01 startduration=1000ms #(Init app time)"));
 }
 
 // B2
-TEST_F(PerformanceMonitorTest, CloseApp_StartThenFinish_LogsPoint02Duration)
+TEST_F(PerformanceMonitorTest, CloseApp_StartThenFinish_RecordsPoint02Timestamps)
 {
-    // Arrange: closeAppStart 仅取一次当前时间；closeAppFinish 取两次（赋值+日志格式化）
-    timeQueue.append(3000);
+    // Arrange: closeAppStart/closeAppFinish 各取一次当前时间 → duration 1500ms
+    pushTime(3000);
     pushTime(4500);
     // Act
     PerformanceMonitor::closeAppStart();
     PerformanceMonitor::closeAppFinish();
     // Assert
-    EXPECT_TRUE(logsContain(QStringLiteral("[GRABPOINT] POINT-02 closeduration=1500ms")));
-    EXPECT_TRUE(logsContain(QStringLiteral("finish to close app")));
-    EXPECT_EQ(timeCalls, 3);
+    const PerformanceMonitorSnapshot snap = PerformanceMonitor::snapshot();
+    EXPECT_EQ(timeCalls, 2);
+    EXPECT_EQ(snap.closeAppStartMs, 3000);
+    EXPECT_EQ(snap.closeAppFinishMs, 4500);
+    const qint64 duration = snap.closeAppFinishMs - snap.closeAppStartMs;
+    EXPECT_EQ(duration, 1500);
+    EXPECT_EQ(PerformanceMonitor::formatCloseDuration(duration),
+              QStringLiteral("[GRABPOINT] POINT-02 closeduration=1500ms #(Close app time)"));
 }
 
 // B3
-TEST_F(PerformanceMonitorTest, OpenFile_StartThenFinish_LogsPoint04Info)
+TEST_F(PerformanceMonitorTest, OpenFile_StartThenFinish_BuildsPoint04Info)
 {
     // Arrange: 2MB 文件，耗时 500ms
     pushTime(100000);
@@ -159,21 +134,25 @@ TEST_F(PerformanceMonitorTest, OpenFile_StartThenFinish_LogsPoint04Info)
     PerformanceMonitor::openFileStart();
     PerformanceMonitor::openFileFinish(QStringLiteral("test-doc.txt"), 2LL * 1024 * 1024);
     // Assert
-    EXPECT_TRUE(logsContain(QStringLiteral("[GRABPOINT] POINT-04")));
-    EXPECT_TRUE(logsContain(QStringLiteral("filename=test-doc.txt")));
-    EXPECT_TRUE(logsContain(QStringLiteral("filesize=2.000000M")));
-    EXPECT_TRUE(logsContain(QStringLiteral("opentime=500ms")));
-    EXPECT_EQ(timeCalls, 4);
+    const PerformanceMonitorSnapshot snap = PerformanceMonitor::snapshot();
+    EXPECT_EQ(timeCalls, 2);
+    EXPECT_EQ(snap.openFileStartMs, 100000);
+    EXPECT_EQ(snap.openFileFinishMs, 100500);
+    const qint64 duration = snap.openFileFinishMs - snap.openFileStartMs;
+    EXPECT_EQ(duration, 500);
+    EXPECT_EQ(PerformanceMonitor::formatOpenFileInfo(QStringLiteral("test-doc.txt"),
+                                                     2LL * 1024 * 1024, duration),
+              QStringLiteral("[GRABPOINT] POINT-04 filename=test-doc.txt "
+                             "filesize=2.000000M opentime=500ms #(Open file time)"));
 }
 
 // B4
-TEST_F(PerformanceMonitorTest, Constructor_NewInstance_LogsCreated)
+TEST_F(PerformanceMonitorTest, Constructor_NewInstance_NoClockAccess)
 {
-    // Arrange/Act
+    // Arrange/Act: 构造与析构不读时钟、不依赖任何外部资源
     {
         PerformanceMonitor monitor;
     }
-    // Assert: 构造与析构不依赖任何外部资源，仅日志
-    EXPECT_TRUE(logsContain(QStringLiteral("PerformanceMonitor instance created")));
+    // Assert
     EXPECT_EQ(timeCalls, 0);
 }
