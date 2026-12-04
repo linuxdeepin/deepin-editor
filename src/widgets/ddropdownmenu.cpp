@@ -367,6 +367,7 @@ DDropdownMenu *DDropdownMenu::createEncodeMenu()
     qCDebug(appLog) << "DDropdownMenu createEncodeMenu";
     DDropdownMenu *m_pEncodeMenu = new DDropdownMenu();
     DMenu* m_pMenu = new DMenu();
+    m_pMenu->setAccessibleName("EncodeMenu");
 
     auto groupEncodeVec = Utils::getSupportEncoding();
     if (!groupEncodeVec.isEmpty()) {
@@ -374,7 +375,8 @@ DDropdownMenu *DDropdownMenu::createEncodeMenu()
         int cnt = groupEncodeVec.size();
         for (int i = 0; i < cnt;i++) {
             QMenu* groupMenu = new QMenu(QObject::tr(groupEncodeVec[i].first.toLocal8Bit().data()));
-             foreach(QString var, groupEncodeVec[i].second)
+            groupMenu->setAccessibleName("EncodeGroupMenu");
+            foreach(QString var, groupEncodeVec[i].second)
              {
                QAction *act= groupMenu->addAction(QObject::tr(var.toLocal8Bit().data()));
                if (act->text() == "UTF-8") {
