@@ -26,7 +26,7 @@
         <location filename="../src/widgets/bottombar.cpp" line="92"/>
         <location filename="../src/widgets/bottombar.cpp" line="502"/>
         <source>Edit Mode</source>
-        <translation type="unfinished"/>
+        <translation>Mënyra Përpunim</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="75"/>
@@ -1225,7 +1225,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="411"/>
         <source>Edit Mode</source>
-        <translation type="unfinished"/>
+        <translation>Mënyra Përpunim</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="413"/>
@@ -1309,7 +1309,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="32"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"/>
+        <translation>Përpunoje Sido Qoftë</translation>
     </message>
 </context>
 <context>
@@ -1448,27 +1448,27 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1394"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>U pikas shenjë e pavlefshme teksa ruhej “%1”</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1395"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"/>
+        <translation>Nëse e ruani me detyrim këtë kartelë, mund të shkaktohet dëmtim kartele. Doni ende ta ruani?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1399"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"/>
+        <translation>Mos e Ruaj</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1400"/>
         <source>Save As</source>
-        <translation type="unfinished"/>
+        <translation>Ruaje Si</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1401"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"/>
+        <translation>Ruaje Sido Qoftë</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1582"/>
