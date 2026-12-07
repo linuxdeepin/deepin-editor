@@ -48,7 +48,7 @@
         <location filename="../src/widgets/ddropdownmenu.cpp" line="475"/>
         <location filename="../src/widgets/ddropdownmenu.cpp" line="480"/>
         <source>None</source>
-        <translation>Inga</translation>
+        <translation>Ingen</translation>
     </message>
 </context>
 <context>
@@ -119,7 +119,7 @@
     <message>
         <location filename="../src/controls/findbar.cpp" line="35"/>
         <source>Find</source>
-        <translation>Hitta</translation>
+        <translation>Sök</translation>
     </message>
     <message>
         <location filename="../src/controls/findbar.cpp" line="40"/>
@@ -142,7 +142,7 @@
     <message>
         <location filename="../src/controls/jumplinebar.cpp" line="48"/>
         <source>Go to Line: </source>
-        <translation>Gå till rad:</translation>
+        <translation>Gå till rad: </translation>
     </message>
 </context>
 <context>
@@ -243,7 +243,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="14"/>
         <source>Font</source>
-        <translation>Font</translation>
+        <translation>Typsnitt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="15"/>
@@ -253,7 +253,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
         <source>Shortcuts</source>
-        <translation>Genvägar</translation>
+        <translation>Kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
@@ -346,7 +346,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
         <source>Find</source>
-        <translation>Hitta</translation>
+        <translation>Sök</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="36"/>
@@ -356,7 +356,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="37"/>
         <source>Find Previous</source>
-        <translation>Hitta föregående</translation>
+        <translation>Sök föregående</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="38"/>
@@ -381,12 +381,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="42"/>
         <source>Exit</source>
-        <translation>Stäng</translation>
+        <translation>Avsluta</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="43"/>
         <source>Display shortcuts</source>
-        <translation>Visa genvägar</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="44"/>
@@ -396,7 +396,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="45"/>
         <source>Editor</source>
-        <translation>Editor</translation>
+        <translation>Redigerare</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="46"/>
@@ -631,7 +631,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="92"/>
         <source>Redo</source>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="93"/>
@@ -766,7 +766,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="123"/>
         <source>Hebrew</source>
-        <translation>Hebreisk</translation>
+        <translation>Hebreiska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>Thai</source>
-        <translation>Thai</translation>
+        <translation>Thailändska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
@@ -806,7 +806,7 @@
     <message>
         <location filename="../src/startmanager.cpp" line="1046"/>
         <source>File not saved</source>
-        <translation>Filen inte sparad</translation>
+        <translation>Filen har inte sparats</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1729"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera och försök igen</translation>
+        <translation>Ingen ljudingång hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera och försök igen</translation>
+        <translation>Ingen ljudutgång hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -880,7 +880,7 @@
     <message>
         <location filename="../src/controls/replacebar.cpp" line="33"/>
         <source>Find</source>
-        <translation>Hitta</translation>
+        <translation>Sök</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="38"/>
@@ -895,7 +895,7 @@
     <message>
         <location filename="../src/controls/replacebar.cpp" line="46"/>
         <source>Skip</source>
-        <translation>Skippa</translation>
+        <translation>Hoppa över</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="49"/>
@@ -905,7 +905,7 @@
     <message>
         <location filename="../src/controls/replacebar.cpp" line="52"/>
         <source>Replace All</source>
-        <translation>Ersätt allt</translation>
+        <translation>Ersätt alla</translation>
     </message>
 </context>
 <context>
@@ -937,12 +937,12 @@
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
         <source>Maximum</source>
-        <translation>Maximalt</translation>
+        <translation>Maximerat</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="502"/>
@@ -974,7 +974,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="758"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -1028,7 +1028,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="392"/>
         <source>Redo</source>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="394"/>
@@ -1048,18 +1048,18 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="400"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="402"/>
         <source>Select All</source>
-        <translation>Markera Allt</translation>
+        <translation>Markera allt</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="404"/>
         <location filename="../src/widgets/window.cpp" line="559"/>
         <source>Find</source>
-        <translation>Hitta</translation>
+        <translation>Sök</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="406"/>
@@ -1075,7 +1075,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="417"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="419"/>
@@ -1255,7 +1255,7 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="111"/>
         <source>None</source>
-        <translation>Inga</translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1508"/>
@@ -1428,7 +1428,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="2653"/>
         <source>Editor</source>
-        <translation>Editor</translation>
+        <translation>Redigerare</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="3466"/>
