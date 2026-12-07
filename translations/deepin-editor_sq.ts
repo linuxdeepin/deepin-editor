@@ -111,7 +111,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1160"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"/>
+        <translation>Kartela përmban shenja të pavlefshme (NUL). Mënyra paraparje është vetëm-lexim.</translation>
     </message>
 </context>
 <context>
@@ -1191,7 +1191,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="545"/>
         <source>View Mode</source>
-        <translation type="unfinished"/>
+        <translation>Mënyrë Parje</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3529"/>
@@ -1209,7 +1209,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
         <location filename="../src/editor/dtextedit.cpp" line="9272"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"/>
+        <translation>S’u pikas pajisje zëri në dalje. Ju lutemi, sigurohuni se altoparlantët apo kufjet tuaja janë lidhur si duhet dhe riprovoni.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
