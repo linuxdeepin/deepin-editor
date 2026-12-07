@@ -32,13 +32,13 @@
         <location filename="../src/widgets/bottombar.cpp" line="75"/>
         <location filename="../src/widgets/bottombar.cpp" line="492"/>
         <source>Read View</source>
-        <translation type="unfinished"/>
+        <translation>Pamje Lexim</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="76"/>
         <location filename="../src/widgets/bottombar.cpp" line="496"/>
         <source>Live Preview</source>
-        <translation type="unfinished"/>
+        <translation>Paraparje e Atypëratyshme</translation>
     </message>
 </context>
 <context>
@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"/>
+        <translation>S’u pikas pajisje zëri në hyje. Ju lutemi, sigurohuni se altoparlantët apo kufjet tuaja janë lidhur si duhet dhe riprovoni.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
@@ -1230,12 +1230,12 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="413"/>
         <source>Read View</source>
-        <translation type="unfinished"/>
+        <translation>Pamje Lexim</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="415"/>
         <source>Live Preview</source>
-        <translation type="unfinished"/>
+        <translation>Paraparje e Atypëratyshme</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="537"/>
@@ -1473,7 +1473,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1582"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"/>
+        <translation>S’mund të ruhet si kartela origjinale nën mënyrën paraparje. Ju lutemi, zgjidhni një shteg tjetër.</translation>
     </message>
 </context>
 </TS>
