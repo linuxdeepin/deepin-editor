@@ -66,3 +66,12 @@ tests/.reports/
 tests/.ut-session.json
 __pycache__/
 
+
+# CMake build trees
+build-*/
+# debian packaging artifacts
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/deepin-editor/

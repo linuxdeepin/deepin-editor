@@ -2017,7 +2017,7 @@ void EditWrapper::ensureMarkdownViewCreated()
         return;
 
     // A/B 验证补丁：Edit 模式渲染页无用途（仅 ReadView/LivePreview 挂载），
-    // 延迟到真正切换时创建，避免纯文本文件也拉起 QWebEngineView（触发顶层窗口
+    // 延迟到真正切换时创建，避免纯文本文件也拉起 WPE 视图（触发顶层窗口
     // raster→RHI 重建造成"闪现窗口"）
     if (m_viewMode == ViewMode::Edit)
         return;
@@ -2026,7 +2026,7 @@ void EditWrapper::ensureMarkdownViewCreated()
     m_pMarkdownView->setMinimumWidth(200);   // 防止分栏右栏被压缩到不可见
 #if !defined(QT_TESTCASE_SOURCEDIR)
     // 生产：构造后立即 init()（load qrc 页面 + 注册 WebChannel，§4.1 构造分离约定）。
-    // 单测编译单元（-DQT_TESTCASE_SOURCEDIR）跳过，避免在测试进程拉起 WebEngine 渲染进程。
+    // 单测编译单元（-DQT_TESTCASE_SOURCEDIR）跳过，避免在测试进程拉起 WPE 渲染进程。
     m_pMarkdownView->init();
 #endif
     // ready 后解除 RenderThrottle 缓存并 flush 首次内容；
@@ -2079,7 +2079,7 @@ void EditWrapper::installReadViewEventFilter()
 {
     if (!m_pMarkdownView)
         return;
-    // focusProxy() 是 QWebEngineView 内部的 QQuickWidget 渲染子控件，
+    // focusProxy() 是 WpeWebView 内部的 Quick 容器子控件，
     // KeyPress 事件发给它而非 view 本身，必须在它上面安装过滤器
     QWidget *proxy = m_pMarkdownView->focusProxy();
     if (!proxy)

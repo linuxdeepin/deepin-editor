@@ -13,8 +13,8 @@
 //
 // IMarkdownRenderer —— Markdown 渲染器接口（供 EditWrapper 依赖接口编程 / 测试用 Mock 替换）
 //
-// 业务层（EditWrapper）不直接依赖 MarkdownView（QWebEngineView 子类），而依赖此接口，
-// 便于在完全不启动 WebEngine 的前提下用 GMock 替身验证编排逻辑（见 §5'.4）。
+// 业务层（EditWrapper）不直接依赖 MarkdownView（WpeWebView 子类），而依赖此接口，
+// 便于在完全不启动 WPE 引擎 的前提下用 GMock 替身验证编排逻辑（见 §5'.4）。
 //
 class IMarkdownRenderer
 {

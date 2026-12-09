@@ -50,6 +50,9 @@ target_include_directories(editor_core_ut_src PUBLIC
 )
 
 target_link_libraries(editor_core_ut_src PUBLIC
+    Qt6::Quick
+    PkgConfig::WPE_DEPS
+    ${QTWPE_LIBRARY}
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
@@ -58,7 +61,6 @@ target_link_libraries(editor_core_ut_src PUBLIC
     Qt6::Concurrent
     Qt6::PrintSupport
     Qt6::DBus
-    Qt6::WebEngineWidgets
     Qt6::WebChannel
     Qt6::OpenGLWidgets
     Qt6::Core5Compat

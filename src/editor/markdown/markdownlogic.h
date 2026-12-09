@@ -46,10 +46,10 @@ public:
         return isMarkdownByFileName(fileName);
     }
 
-    // 图片路径改写（供渲染）：渲染页从 qrc:/ 加载，Chromium 硬禁 qrc 页面访问 file://
+    // 图片路径改写（供渲染）：渲染页经自定义 page scheme 加载，WebKit 对 file:// 子资源有来源限制
     // 子资源（Not allowed to load local resource），相对路径也会被错误解析到 qrc 内。
     // 推送渲染前把非网络图片路径按 md 文件所在目录改写为 mdimg:// 绝对 URL
-    // （自定义 scheme + QWebEngineUrlSchemeHandler 在 Qt 侧供给本地文件内容）。
+    // （自定义 scheme + WPE URI scheme handler 在 Qt 侧供给本地文件内容）。
     // 纯函数：md 为源文本，baseDir 为 md 文件绝对目录；http/https/data/mdimg 原样保留。
     static QString resolveImagePaths(const QString &md, const QString &baseDir)
     {

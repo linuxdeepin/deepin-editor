@@ -263,7 +263,7 @@ Window::Window(DMainWindow *parent)
     setAccessibleName("MainWindow");
     setCentralWidget(m_centralWidget);
 
-    // RHI 预置控件：MarkdownView(QWebEngineView) 内含 QQuickWidget（RHI 控件），若在
+    // RHI 预置控件：MarkdownView(WpeWebView) 内含 QQuickWindow（RHI 渲染），若在
     // 窗口已显示后才构造进入窗口层级，Qt 会以 GL visual 销毁重建顶层原生窗口（X11 下
     // 表现为先闪一个窗口再出现主界面）。预置一个隐藏的 QOpenGLWidget 即可使顶层窗口
     // 自创建起走 RHI 合成（Qt 对 QOpenGLWidget/QQuickWidget 的判定在构造期即生效），

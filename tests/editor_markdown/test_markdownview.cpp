@@ -15,9 +15,6 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTimer>
-#include <QWebEnginePage>
-#include <QWebEngineProfile>
-#include <QWebEngineSettings>
 
 // 分支清单（来源：markdownview.cpp）
 // ctor: 连接 bridge 四信号 + renderProcessTerminated（无分支）
@@ -61,7 +58,7 @@
 // ✔ 2 等价类 ✔ 3 边界（ratio 0/1、mode 越界、空缓存）✔ 4 TEST_P ×2（≥3 组）✔
 // 5 分支映射 ✔ 6 I1-I4/R1-R5/模式分支全覆盖 ✔ 7 无异常路径 8 越界/拦截负面 ✔
 // 9 fail/拦截后状态一致 ✔ 10 QDesktopServices/openUrl、QWebChannel::registerObject、
-// QWebEngineView::load、QWebEnginePage::contentsSize/scrollPosition、profile 安装等
+// WpeWebView::load/registerUriScheme、QWebChannel::registerObject 等
 // 外部依赖一律 stub_ext（虚函数 triggerAction 用 VADDR）；QSignalSpy 验信号；不与 gMock 混用
 
 class MarkdownViewTest : public ::testing::Test {
@@ -75,9 +72,6 @@ protected:
             static char *argv[] = { argv0, nullptr };
             s_app = new QApplication(argc, argv);
         }
-        // renderProcessTerminated 信号参数类型（直接调用需注册）
-        qRegisterMetaType<QWebEnginePage::RenderProcessTerminationStatus>(
-            "QWebEnginePage::RenderProcessTerminationStatus");
     }
 
     static void TearDownTestSuite()
@@ -86,7 +80,7 @@ protected:
         // QApplication 故意不销毁：QtWebEngine 全局状态随首个 QCoreApplication
         // 初始化且不支持"删应用后重建"，本套件结束即删应用会使后续参数化套件
         // （ViewThemeParamTest/ViewLineParamTest 重建 QApplication 后）中的真实
-        // 页面调用（applyTheme → QWebEnginePage::setBackgroundColor）访问悬挂
+        // 页面调用（applyTheme → WpeWebPage::setBackgroundColor）访问悬挂
         // 状态而段错误；应用保留至进程退出（与 tests/editor_wrapper 策略一致）
         if (s_app)
             s_app->processEvents(QEventLoop::AllEvents, 100);
@@ -102,6 +96,7 @@ protected:
         reloadCount = 0;
         lastOpenedUrl.clear();
         lastLoadedUrl.clear();
+        registeredSchemes.clear();
 
         // QDesktopServices::openUrl 静态：禁止真实调起系统浏览器
         stub.set_lamda(&QDesktopServices::openUrl,
@@ -110,11 +105,16 @@ protected:
                            lastOpenedUrl = url;
                            return true;
                        });
-        // load 重载：精确 static_cast 到 QUrl 版本
-        stub.set_lamda(static_cast<void (QWebEngineView::*)(const QUrl &)>(&QWebEngineView::load),
-                       [this](QWebEngineView *, const QUrl &url) {
+        // load：WpeWebView::load（非虚，stub_ext 适用）
+        stub.set_lamda(&WpeWebView::load,
+                       [this](WpeWebView *, const QUrl &url) {
                            ++loadCount;
                            lastLoadedUrl = url;
+                       });
+        // reload：外部导航兜底路径
+        stub.set_lamda(&WpeWebView::reload,
+                       [this](WpeWebView *) {
+                           ++reloadCount;
                        });
         // WebChannel 注册（避免真实 JS 侧握手状态）
         stub.set_lamda(&QWebChannel::registerObject,
@@ -122,16 +122,11 @@ protected:
                            ++registerCount;
                            lastRegisteredId = id;
                        });
-        // mdimg handler 安装（真实安装无必要，计数区分 I1/I2）
-        stub.set_lamda(&QWebEngineProfile::installUrlSchemeHandler,
-                       [this](QWebEngineProfile *, const QByteArray &, QWebEngineUrlSchemeHandler *) {
+        // 自定义 scheme 注册（真实注册依赖 WPE 引擎，计数并记录 scheme 名）
+        stub.set_lamda(&WpeWebView::registerUriScheme,
+                       [this](WpeWebView *, const QString &scheme, WpeSchemeHandler) {
                            ++installCount;
-                       });
-        // 崩溃恢复 Reload（虚函数 → VADDR）
-        stub.set_lamda(VADDR(QWebEnginePage, triggerAction),
-                       [this](QWebEnginePage *, QWebEnginePage::WebAction action, bool) {
-                           if (action == QWebEnginePage::Reload)
-                               ++reloadCount;
+                           registeredSchemes << scheme;
                        });
 
         obj = new MarkdownView();
@@ -139,7 +134,7 @@ protected:
 
     void TearDown() override
     {
-        delete obj;   // 触发析构函数覆盖；QWebEngineView/页面递归删除
+        delete obj;   // 触发析构函数覆盖；WPE 视图/页面递归删除
         obj = nullptr;
         stub.clear();
     }
@@ -152,6 +147,7 @@ protected:
     int registerCount = 0;
     int installCount = 0;
     int reloadCount = 0;
+    QStringList registeredSchemes;
     QUrl lastOpenedUrl;
     QUrl lastLoadedUrl;
     QString lastRegisteredId;
@@ -488,63 +484,32 @@ TEST_F(MarkdownViewTest, OpenLink_NonHttpScheme_BlockedWithoutDelegation)
     EXPECT_FALSE(obj->isReady());
 }
 
-TEST_F(MarkdownViewTest, RenderProcessTerminated_AliveView_MarksUnreadyAndReloads)
+TEST_F(MarkdownViewTest, Init_RegistersSchemesRegistersChannelLoadsPage)
 {
-    // Arrange：先就绪，再模拟渲染进程终止
-    obj->bridge()->onReady();
-    ASSERT_TRUE(obj->isReady());
-
-    // Act：发出 renderProcessTerminated（异步恢复经 300ms singleShot）
-    QMetaObject::invokeMethod(obj, "renderProcessTerminated",
-                              Q_ARG(QWebEnginePage::RenderProcessTerminationStatus,
-                                    QWebEnginePage::NormalTerminationStatus),
-                              Q_ARG(int, 0));
-    EXPECT_FALSE(obj->isReady());   // 同步置位：期望 false 边
-
-    // Arrange 2：等待 300ms 定时器触发（页面仍在，事件循环驱动）
-    QElapsedTimer elapsed;
-    elapsed.start();
-    while (elapsed.elapsed() < 700 && reloadCount == 0)
-        QApplication::processEvents(QEventLoop::AllEvents, 50);
-
-    // Assert：恢复路径执行了页面 Reload
-    EXPECT_EQ(reloadCount, 1);
-    EXPECT_EQ(openUrlCount, 0);   // 恢复不触外部浏览器
-}
-
-TEST_F(MarkdownViewTest, Init_FreshProfile_InstallsHandlerRegistersChannelLoadsQrc)
-{
-    // Arrange：默认 profile 尚未安装标记（进程内首视图；若先前用例已装则走 I2 用例断言）
-    QWebEngineProfile *profile = obj->page()->profile();
-    profile->setProperty("mdimgHandlerInstalled", QVariant());   // 重置为无效，确保 I1 路径
-
     // Act
     obj->init();
 
-    // Assert：I1 安装 + 属性置位 + 通道注册 + 加载渲染页
-    EXPECT_EQ(installCount, 1);
-    EXPECT_EQ(profile->property("mdimgHandlerInstalled").toBool(), true);
+    // Assert：mdpage/mdimg 两个 scheme + WebChannel 注册 + 加载渲染页
+    EXPECT_EQ(installCount, 2);
+    EXPECT_EQ(registeredSchemes, (QStringList{QStringLiteral("mdpage"), QStringLiteral("mdimg")}));
     EXPECT_EQ(registerCount, 1);
     EXPECT_EQ(lastRegisteredId, QString("bridge"));
     EXPECT_EQ(loadCount, 1);
-    EXPECT_EQ(lastLoadedUrl.toString(), QString("qrc:/editor/markdown/web/milkdown.html"));
+    EXPECT_EQ(lastLoadedUrl.toString(), QString("mdpage:///editor/markdown/web/milkdown.html"));
+    EXPECT_NE(obj->page()->webChannel(), nullptr);
 }
 
-TEST_F(MarkdownViewTest, Init_SecondViewSameProfile_SkipsHandlerReinstall)
+TEST_F(MarkdownViewTest, Init_SecondView_RegistersIndependently)
 {
-    // Arrange：首个视图已完成安装（属性置位）
-    QWebEngineProfile *profile = obj->page()->profile();
-    profile->setProperty("mdimgHandlerInstalled", true);
+    // Arrange：每个视图各自持有 scheme 处理器
     MarkdownView second;
 
     // Act
     second.init();
 
-    // Assert：I2 分支——不再安装，但通道注册与页面加载照常
-    EXPECT_EQ(installCount, 0);
-    EXPECT_EQ(registerCount, 1);
+    // Assert：第二个视图同样注册两个 scheme 并加载页面
+    EXPECT_EQ(installCount, 2);
     EXPECT_EQ(loadCount, 1);
-    EXPECT_EQ(profile->property("mdimgHandlerInstalled").toBool(), true);
 }
 
 TEST_F(MarkdownViewTest, UrlChanged_ExternalHttp_DelegatesToBrowserAndReloadsRenderPage)
@@ -552,16 +517,17 @@ TEST_F(MarkdownViewTest, UrlChanged_ExternalHttp_DelegatesToBrowserAndReloadsRen
     // Arrange：init（load 已 stub，不会真实导航）
     obj->init();
     const int loadBefore = loadCount;
+    const int reloadBefore = reloadCount;
 
     // Act：页面若导航到外部地址（兜底路径）
-    QMetaObject::invokeMethod(obj->page(), "urlChanged",
+    QMetaObject::invokeMethod(obj, "urlChanged",
                               Q_ARG(QUrl, QUrl(QStringLiteral("https://example.org/away"))));
 
     // Assert：转系统浏览器 + reload 回渲染页
     EXPECT_EQ(openUrlCount, 1);
     EXPECT_EQ(lastOpenedUrl.toString(), QString("https://example.org/away"));
-    EXPECT_EQ(loadCount, loadBefore + 1);
-    EXPECT_EQ(lastLoadedUrl.toString(), QString("qrc:/editor/markdown/web/milkdown.html"));
+    EXPECT_EQ(reloadCount, reloadBefore + 1);
+    EXPECT_EQ(loadCount, loadBefore);
 }
 
 TEST_F(MarkdownViewTest, UrlChanged_NonHttpScheme_StaysInRenderPage)
@@ -573,10 +539,12 @@ TEST_F(MarkdownViewTest, UrlChanged_NonHttpScheme_StaysInRenderPage)
     ASSERT_TRUE(dir.isValid());
 
     // Act：file 导航（非白名单 scheme）
-    QMetaObject::invokeMethod(obj->page(), "urlChanged",
+    const int reloadBefore = reloadCount;
+    QMetaObject::invokeMethod(obj, "urlChanged",
                               Q_ARG(QUrl, QUrl::fromLocalFile(dir.path())));
 
     // Assert：既不转浏览器也不 reload（保持当前渲染页）
     EXPECT_EQ(openUrlCount, 0);
+    EXPECT_EQ(reloadCount, reloadBefore);
     EXPECT_EQ(loadCount, loadBefore);
 }

@@ -3,8 +3,8 @@ if (NOT (${CMAKE_BUILD_TYPE} MATCHES "Debug"))
 endif ()
 
 # Sources files
-file(GLOB HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/*.h"  "encodes/*.h" "common/*.h" "controls/*.h" "editor/*.h" "editor/markdown/*.h"  "thememodule/*.h" "widgets/*.h" "basepub/*.h")
-file(GLOB SRCS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "encodes/*.cpp" "common/*.cpp" "controls/*.cpp" "editor/*.cpp" "editor/markdown/*.cpp"  "thememodule/*.cpp" "widgets/*.cpp" "basepub/*.c")
+file(GLOB HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/*.h"  "encodes/*.h" "common/*.h" "controls/*.h" "editor/*.h" "editor/markdown/*.h" "webkit/*.h"  "thememodule/*.h" "widgets/*.h" "basepub/*.h")
+file(GLOB SRCS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "encodes/*.cpp" "common/*.cpp" "controls/*.cpp" "editor/*.cpp" "editor/markdown/*.cpp" "webkit/*.cpp"  "thememodule/*.cpp" "widgets/*.cpp" "basepub/*.c")
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/encodes)
@@ -41,7 +41,7 @@ find_package(PkgConfig REQUIRED)
 
 # OpenGLWidgets 为 Qt6 独有模块；Qt5 中 QOpenGLWidget 属于 QtOpenGL 模块
 # （QOpenGLWidget 头文件名两代一致，仅 CMake 组件名不同）
-set(qt_required_components Gui Widgets DBus Concurrent PrintSupport Svg Xml WebEngineWidgets WebChannel)
+set(qt_required_components Gui Widgets DBus Concurrent PrintSupport Svg Xml WebChannel Quick)
 if (QT_DESIRED_VERSION MATCHES 6)
     list(APPEND qt_required_components Core5Compat OpenGLWidgets)
 else()
@@ -52,6 +52,15 @@ find_package(Dtk${DTK_VERSION_MAJOR} REQUIRED COMPONENTS Widget Core)
 find_package(KF${KF_VERSION_MAJOR}Codecs REQUIRED)
 find_package(KF${KF_VERSION_MAJOR}SyntaxHighlighting REQUIRED)
 
+# WPE WebKit：C++ 侧直接实例化 libqtwpe 的 WPEQtView（QQuickItem）。
+pkg_check_modules(WPE_DEPS REQUIRED IMPORTED_TARGET gobject-2.0 libsoup-3.0 wpe-1.0 wpe-webkit-2.0)
+set(QTWPE_PLUGIN_DIR "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/qt6/qml/org/wpewebkit/qtwpe"
+    CACHE PATH "path to qtwpe QML plugin directory")
+find_library(QTWPE_LIBRARY NAMES qtwpe PATHS ${QTWPE_PLUGIN_DIR} NO_DEFAULT_PATH)
+if(NOT QTWPE_LIBRARY)
+    message(FATAL_ERROR "libqtwpe.so not found in ${QTWPE_PLUGIN_DIR} (install libqtwpe0)")
+endif()
+
 set(LINK_LIBS
     Qt${QT_VERSION_MAJOR}::Gui
     Qt${QT_VERSION_MAJOR}::Widgets
@@ -60,8 +69,8 @@ set(LINK_LIBS
     Qt${QT_VERSION_MAJOR}::Concurrent
     Qt${QT_VERSION_MAJOR}::PrintSupport
     Qt${QT_VERSION_MAJOR}::DBus
-    Qt${QT_VERSION_MAJOR}::WebEngineWidgets
     Qt${QT_VERSION_MAJOR}::WebChannel
+    Qt${QT_VERSION_MAJOR}::Quick
     Dtk${DTK_VERSION_MAJOR}::Widget
     Dtk${DTK_VERSION_MAJOR}::Core
     KF${KF_VERSION_MAJOR}::Codecs
@@ -82,7 +91,7 @@ include_directories(${chardet_INCLUDE_DIRS})
 link_directories(${chardet_LIBRARY_DIRS})
 
 # Tell CMake to create the executable
-add_executable(deepin-editor ${SRCS} deepin-editor.qrc)
+add_executable(deepin-editor ${SRCS} deepin-editor.qrc webkit/wpe.qrc)
 # 注意：不要在 Release 下定义 QT_NO_DEBUG_OUTPUT——它会把 qCDebug 编译成硬性空操作
 # （编译期 IsOutputEnabled=false），导致调试模式动态开到 debug 级也无法输出 qCDebug 日志；
 # 分类日志关闭时仅有一次布尔判断开销（Qt 惰性求值），参数不会被计算
@@ -95,7 +104,11 @@ target_link_libraries(deepin-editor
     uchardet
     dl
     chardet
+    PkgConfig::WPE_DEPS
+    ${QTWPE_LIBRARY}
 )
+set_property(TARGET deepin-editor APPEND PROPERTY BUILD_RPATH "${QTWPE_PLUGIN_DIR}")
+set_property(TARGET deepin-editor APPEND PROPERTY INSTALL_RPATH "${QTWPE_PLUGIN_DIR}")
 
 
 # translation files
