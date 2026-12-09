@@ -23,7 +23,7 @@ endif()
 # Qt 6.8.0 + DTK6 + KF6 + ICU + chardet，与 src/CMakeLists.txt 保持一致
 find_package(Qt6 REQUIRED COMPONENTS
     Core Gui Widgets DBus Concurrent PrintSupport Svg Xml
-    WebEngineWidgets WebChannel OpenGLWidgets Core5Compat)
+    WebChannel Quick OpenGLWidgets Core5Compat)
 find_package(Dtk6 REQUIRED COMPONENTS Widget Core)
 find_package(KF6Codecs REQUIRED)
 find_package(KF6SyntaxHighlighting REQUIRED)
@@ -31,6 +31,16 @@ find_package(ICU COMPONENTS i18n uc REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(chardet REQUIRED chardet)
 include_directories(${chardet_INCLUDE_DIRS})
+
+# WPE WebKit：所有 GLOB_RECURSE src/*.cpp 的测试静态库都会编入 src/webkit，
+# 统一在此提供依赖与运行时库路径。
+pkg_check_modules(WPE_DEPS REQUIRED IMPORTED_TARGET gobject-2.0 libsoup-3.0 wpe-1.0 wpe-webkit-2.0)
+set(QTWPE_PLUGIN_DIR "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/qt6/qml/org/wpewebkit/qtwpe")
+find_library(QTWPE_LIBRARY NAMES qtwpe PATHS ${QTWPE_PLUGIN_DIR} NO_DEFAULT_PATH)
+if(NOT QTWPE_LIBRARY)
+    message(FATAL_ERROR "libqtwpe.so not found in ${QTWPE_PLUGIN_DIR} (install libqtwpe0)")
+endif()
+set(CMAKE_BUILD_RPATH "${QTWPE_PLUGIN_DIR}")
 
 # Test subdirectories
 add_subdirectory(editor_markdown)

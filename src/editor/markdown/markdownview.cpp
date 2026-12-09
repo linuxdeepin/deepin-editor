@@ -6,79 +6,73 @@
 #include "markdownview.h"
 #include "themeserializer.h"
 #include <QTimer>
-#include <QWebEnginePage>
-#include <QWebEngineProfile>
-#include <QWebEngineSettings>
-#include <QWebEngineUrlScheme>
-#include <QWebEngineUrlSchemeHandler>
-#include <QWebEngineUrlRequestJob>
 #include <QFile>
 #include <QFileInfo>
 #include <QMimeDatabase>
 #include <QDesktopServices>
+#include <QDir>
 #include <QVariant>
 
 namespace {
-// mdimg scheme 必须在 QApplication 构造前注册（静态初始化先于 main，且本翻译单元
-// 由 CMake glob 强制收编、被 EditWrapper 引用，不存在"未被拉入"的时序风险），
-// LocalAccessAllowed 允许 qrc 来源的渲染页请求本 scheme（file:// 被 Chromium 策略硬禁）
-const bool kMdImgSchemeRegistered = []() {
-    QWebEngineUrlScheme scheme("mdimg");
-    scheme.setSyntax(QWebEngineUrlScheme::Syntax::Host);
-    // 不注册 LocalScheme：Chromium 对 local 类 scheme 有 qrc→file 同款来源限制；
-    // 注册为普通 SecureScheme 时 <img> 跨源加载无需 CORS，请求直达我们的 handler
-    scheme.setFlags(QWebEngineUrlScheme::SecureScheme
-                    | QWebEngineUrlScheme::CorsEnabled
-                    | QWebEngineUrlScheme::ServiceWorkersAllowed);
-    QWebEngineUrlScheme::registerScheme(scheme);
+// 渲染页从 mdpage:// 自定义 scheme 加载（WebKit 不认识 Qt 的 qrc:）。
+// 将 qrc 中的 editor/markdown/web 目录映射到 mdpage:///editor/markdown/web/。
+const char kPageScheme[] = "mdpage";
+const char kImageScheme[] = "mdimg";
+const char kPageRoot[] = "/editor/markdown/web";
+
+bool handlePageRequest(const QUrl &url, QByteArray *mimeType, QByteArray *data, QString *error)
+{
+    const QString path = QDir::cleanPath(url.path());
+    if (path != QLatin1String(kPageRoot)
+            && !path.startsWith(QString::fromLatin1(kPageRoot) + QLatin1Char('/'))) {
+        if (error) *error = QStringLiteral("mdpage: path outside web root: %1").arg(path);
+        return false;
+    }
+    QFile file(QLatin1Char(':') + path);
+    if (!file.exists() || !file.open(QIODevice::ReadOnly)) {
+        if (error) *error = QStringLiteral("mdpage: resource not found: %1").arg(path);
+        return false;
+    }
+    *data = file.readAll();
+    *mimeType = QMimeDatabase().mimeTypeForFileNameAndData(path, *data).name().toUtf8();
     return true;
-}();
+}
 
 // mdimg:///abs/path → 读本地文件回给渲染进程（图片等静态资源）
-class MarkdownImageHandler : public QWebEngineUrlSchemeHandler
+bool handleImageRequest(const QUrl &url, QByteArray *mimeType, QByteArray *data, QString *error)
 {
-public:
-    using QWebEngineUrlSchemeHandler::QWebEngineUrlSchemeHandler;
-
-protected:
-    void requestStarted(QWebEngineUrlRequestJob *job) override
-    {
-        const QUrl url = job->requestUrl();
-        // Blink 对空 host 的标准 scheme URL 会把绝对路径首段规范化为 host
-        // （mdimg:///home/x → mdimg://home/x），此处还原完整本地路径
-        QString path = url.path();
-        if (!url.host().isEmpty())
-            path = QLatin1Char('/') + url.host() + path;
-        QFileInfo fi(path);
-        if (!fi.exists() || !fi.isFile()) {
-            qCWarning(appLog) << "mdimg: resource not found:" << path;
-            job->fail(QWebEngineUrlRequestJob::UrlNotFound);
-            return;
-        }
-        // 路径遍历防护（安全审查 2026-08-19）：恶意 md 可构造 mdimg://../.. 类 URL。
-        // 1. canonicalFilePath 规范化路径（解析 .. 与符号链接），拒绝规范化失败；
-        // 2. 不做目录白名单（md 文件可位于任意挂载点，图片相对其目录解析，限制会破坏
-        //    合法功能），改以 MIME 白名单收窄暴露面：mdimg 仅服务 <img> 渲染，
-        //    非 image/* 一律拒绝——文本类敏感文件（如 /etc/passwd）无法被读取
-        const QString canonical = fi.canonicalFilePath();
-        const QString mime = QMimeDatabase().mimeTypeForFile(fi).name();
-        if (canonical.isEmpty() || !mime.startsWith(QLatin1String("image/"))) {
-            qCWarning(appLog) << "mdimg: request denied (traversal or non-image):" << path << "mime:" << mime;
-            job->fail(QWebEngineUrlRequestJob::RequestDenied);
-            return;
-        }
-        QFile *file = new QFile(canonical, job);
-        if (!file->open(QIODevice::ReadOnly)) {
-            job->fail(QWebEngineUrlRequestJob::UrlNotFound);
-            return;
-        }
-        job->reply(mime.toUtf8(), file);
+    // URL 解析可能把绝对路径首段规范化为 host（mdimg:///home/x → mdimg://home/x）
+    QString path = url.path(QUrl::FullyDecoded);
+    if (!url.host().isEmpty())
+        path = QLatin1Char('/') + url.host() + path;
+    QFileInfo fi(path);
+    if (!fi.exists() || !fi.isFile()) {
+        qCWarning(appLog) << "mdimg: resource not found:" << path;
+        if (error) *error = QStringLiteral("mdimg: resource not found");
+        return false;
     }
-};
+    // 路径遍历防护：canonical 规范化 + MIME 白名单（仅图片）
+    const QString canonical = fi.canonicalFilePath();
+    const QString mime = QMimeDatabase().mimeTypeForFile(fi).name();
+    if (canonical.isEmpty() || !mime.startsWith(QLatin1String("image/"))) {
+        qCWarning(appLog) << "mdimg: request denied (traversal or non-image):" << path << "mime:" << mime;
+        if (error) *error = QStringLiteral("mdimg: request denied");
+        return false;
+    }
+    QFile file(canonical);
+    if (!file.open(QIODevice::ReadOnly)) {
+        if (error) *error = QStringLiteral("mdimg: open failed");
+        return false;
+    }
+    *data = file.readAll();
+    *mimeType = mime.toUtf8();
+    qCDebug(appLog) << "mdimg: reply" << canonical << mime << data->size() << "bytes";
+    return true;
+}
 } // namespace
 
 MarkdownView::MarkdownView(QWidget *parent)
-    : QWebEngineView(parent)
+    : WpeWebView(parent)
     , m_bridge(new MarkdownBridge(this))
 {
     connect(m_bridge, &MarkdownBridge::ready, this, &MarkdownView::onBridgeReady);
@@ -98,15 +92,8 @@ MarkdownView::MarkdownView(QWidget *parent)
             qCWarning(appLog) << "MarkdownView: blocked link with non-whitelisted scheme:" << urlStr;
         }
     });
-    // §4 阶段 4 崩溃恢复：WebEngine 渲染进程终止时重新加载页面
-    connect(this, &QWebEngineView::renderProcessTerminated, this, [this](QWebEnginePage::RenderProcessTerminationStatus, int) {
-        qCWarning(appLog) << "MarkdownView: render process terminated, reloading";
-        m_ready = false;
-        QTimer::singleShot(300, this, [this]() {
-            page()->triggerAction(QWebEnginePage::Reload);
-            // reload 后 bridge.onReady 会重新触发，重新 setMarkdown 由上层 RenderThrottle 的 ready 钩子处理
-        });
-    });
+    // 说明：WebEngine 的 renderProcessTerminated 崩溃恢复在 WPE 下暂无对应实现；
+    // WebKitWebView 的 web-process-terminated 信号可通过引擎层接入（后续增强）。
 }
 
 MarkdownView::~MarkdownView() = default;
@@ -116,30 +103,24 @@ void MarkdownView::init()
     m_channel = new QWebChannel(this);
     m_channel->registerObject(QStringLiteral("bridge"), m_bridge);
     page()->setWebChannel(m_channel);
-    // 页面来源为 qrc:/：Chromium 硬禁 file:// 子资源（Not allowed to load local resource），
-    // 本地图片改写为 mdimg:// 自定义 scheme，由下方 handler 在 Qt 侧供给文件内容
-    QWebEngineProfile *profile = page()->profile();
-    // 按显式存在性+取值判断（不依赖无效 QVariant::toBool() 恒 false 的隐式行为）
-    const QVariant installed = profile->property("mdimgHandlerInstalled");
-    if (!installed.isValid() || !installed.toBool()) {
-        profile->installUrlSchemeHandler("mdimg", new MarkdownImageHandler(profile));
-        profile->setProperty("mdimgHandlerInstalled", true);
-    }
-    settings()->setAttribute(QWebEngineSettings::LocalContentCanAccessRemoteUrls, true);
+    // 渲染页与本地图片都通过自定义 scheme 供给：
+    //   mdpage:///editor/markdown/web/...  → qrc 中的前端产物（WebKit 不认识 qrc:）
+    //   mdimg:///abs/path                 → md 引用的本地图片（WebKit 页面访问 file:// 受限）
+    registerUriScheme(QString::fromLatin1(kPageScheme), handlePageRequest);
+    registerUriScheme(QString::fromLatin1(kImageScheme), handleImageRequest);
     // 兜底（JS 点击拦截失效时）：页面若已导航到外部地址，转系统浏览器并 reload 回渲染页。
     // reload 后 onReady 重新触发，缓存四项（内容/布局/主题/滚动）按 §5.3 自动重放。
-    // 不替换 page 子类：冒烟测试需在 init() 前 setPage(SpyPage) 抓 console。
-    connect(page(), &QWebEnginePage::urlChanged, this, [this](const QUrl &url) {
+    connect(this, &WpeWebView::urlChanged, this, [this](const QUrl &url) {
         const QString scheme = url.scheme();
         if (scheme == QLatin1String("http") || scheme == QLatin1String("https")) {
             qCWarning(appLog) << "MarkdownView: external navigation blocked, delegating to browser:" << url;
             QDesktopServices::openUrl(url);
-            load(QUrl(QStringLiteral("qrc:/editor/markdown/web/milkdown.html")));
+            reload();
         }
     });
-    // 设置 Chromium 渲染层背景色，防止 JS bridge 注入深色 CSS 变量前白色闪烁
+    // 设置渲染层背景色，防止 JS bridge 注入深色 CSS 变量前白色闪烁
     page()->setBackgroundColor(Qt::white);
-    load(QUrl(QStringLiteral("qrc:/editor/markdown/web/milkdown.html")));
+    load(QUrl(QStringLiteral("mdpage:///editor/markdown/web/milkdown.html")));
 }
 
 void MarkdownView::onBridgeReady()

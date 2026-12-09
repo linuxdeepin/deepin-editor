@@ -7,24 +7,24 @@
 
 #include "imarkdownrenderer.h"
 #include "markdownbridge.h"
+#include "../../webkit/wpewebview.h"
 
-#include <QWebEngineView>
 #include <QWebChannel>
 
 //
 // MarkdownView —— 渲染服务层
 //
-// 封装 QWebEngineView + Milkdown 内核，对上层只暴露"塞文本/取文本/主题/滚动"接口（IMarkdownRenderer）。
+// 封装 WpeWebView + Milkdown 内核，对上层只暴露"塞文本/取文本/主题/滚动"接口（IMarkdownRenderer）。
 // 参考实现：uos-ai markdownEditor（Milkdown 7.x + KaTeX + remark-math）。
 //
 // 构造分离：构造函数只创建 bridge 并连接信号；init() 才 load qrc 页面 + 注册 WebChannel。
 //   生产：构造后立即 init()。
-//   测试：构造但不 init()，可在不启动 WebEngine 渲染的前提下验证转发逻辑。
+//   测试：构造但不 init()，可在不启动 WPE 渲染的前提下验证转发逻辑。
 //
 // 阶段一（本期）：readOnly 预览。Editable / contentChanged 为阶段二（WYSIWYG 编辑）预留，
 //                接口先到位，本期上层不连接。
 //
-class MarkdownView : public QWebEngineView, public IMarkdownRenderer
+class MarkdownView : public WpeWebView, public IMarkdownRenderer
 {
     Q_OBJECT
 public:
