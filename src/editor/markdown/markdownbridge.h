@@ -33,6 +33,7 @@ class MarkdownBridge : public QObject
     Q_PROPERTY(QString copyTooltip READ copyTooltip NOTIFY retranslated)
     Q_PROPERTY(QString expandText READ expandText NOTIFY retranslated)
     Q_PROPERTY(QString collapsedLinesText READ collapsedLinesText NOTIFY retranslated)
+    Q_PROPERTY(QString loadingText READ loadingText NOTIFY retranslated)
 public:
     explicit MarkdownBridge(QObject *parent = nullptr) : QObject(parent) {}
 
@@ -42,6 +43,7 @@ public:
     QString expandText() const { return tr("Expand"); }
     // %1 为行数；JS 侧 String.prototype.replace("%1", n) 填充
     QString collapsedLinesText() const { return tr("%1 line(s) of code collapsed"); }
+    QString loadingText() const { return tr("Loading..."); }
 
 public slots:
     // JS → C++

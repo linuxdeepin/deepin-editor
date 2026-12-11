@@ -10,9 +10,46 @@
     <title>Markdown Preview</title>
     <link rel="stylesheet" href="./build/style.css">
     <script src="./qwebchannel.js"></script>
+    <style>
+        .md-loading-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 12px;
+        }
+        .md-loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #4d8aff;
+            border-radius: 50%;
+            animation: md-spin 0.8s linear infinite;
+        }
+        .md-loading-text {
+            font-size: 14px;
+            color: #999;
+        }
+        [data-theme="dark"] .md-loading-spinner {
+            border-color: rgba(255, 255, 255, 0.2);
+            border-top-color: #4d8aff;
+        }
+        [data-theme="dark"] .md-loading-text {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        @keyframes md-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 <body>
-    <div id="app"></div>
+    <div id="app">
+        <div class="md-loading-indicator">
+            <div class="md-loading-spinner"></div>
+            <span class="md-loading-text">Loading...</span>
+        </div>
+    </div>
     <script src="./build/main.bundle.js"></script>
 </body>
 </html>

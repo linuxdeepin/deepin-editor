@@ -42,9 +42,10 @@ const FALLBACK_TEXTS = {
     copyTooltip: "Copy code",
     expandText: "Expand",
     collapsedLinesText: "%1 line(s) of code collapsed",
+    loadingText: "Loading...",
 };
 
-function uiText(key) {
+export function uiText(key) {
     const b = window.bridge;
     return (b && typeof b[key] === "string" && b[key].length > 0) ? b[key] : FALLBACK_TEXTS[key];
 }
