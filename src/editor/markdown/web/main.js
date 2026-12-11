@@ -18,7 +18,7 @@ import { indent } from "@milkdown/kit/plugin/indent";
 import { clipboard } from "@milkdown/kit/plugin/clipboard";
 import { replaceAll, $remark } from "@milkdown/kit/utils";
 import { mathPlugins, normalizeMathDelimiters } from "./milkdownMathPlugins.js";
-import { setupBridge } from "./bridge.js";
+import { setupBridge, whenBridgeReady } from "./bridge.js";
 import { tableView, codeBlockView, retranslateCodeBlocks } from "./nodeViews.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -64,8 +64,39 @@ let lastUserScrollAt = 0;                  // 最近一次用户滚动右栏的�
 let buildProgress = null;        // { fraction }：渐进构建进度；null=完成/非渐进
 let userScrolledDuringBuild = false;   // 构建期用户滚过右栏：完成后不再强制对齐（尊重用户位置）
 
+// —— 加载指示器（milkdown.html 内置，首帧即可见）——
+// 收尾时机是"当前文档内容已渲染"而非 Milkdown 挂载完成：宿主在 bridge 就绪后才送来
+// 首份内容，其间页面是空的，指示器须覆盖到内容写入 DOM 的同一任务内才移除。
+// Milkdown 以 appendChild 挂进 #app（不替换已有子节点），不移除会以 min-height:100vh 残留
+let loadingIndicator = null;
+
+function hideLoadingIndicator() {
+    if (!loadingIndicator) return;
+    loadingIndicator.remove();
+    loadingIndicator = null;
+}
+
+// 让加载指示器先出一帧再开始重活：Milkdown create() 期间主线程基本不空出渲染时机，
+// 不先画出来，首帧会直接是启动完成后的页面（指示器从未上屏）。
+// 页面不可见时没有帧可等，直接继续；可见时也设超时兜底，避免被异常的帧调度卡住
+function nextPaint() {
+    if (typeof requestAnimationFrame !== "function" || document.visibilityState !== "visible") {
+        return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+        const fallback = setTimeout(resolve, 200);
+        // rAF 回调在本帧样式/布局/绘制之前执行，其后的宏任务才落在本帧提交之后
+        requestAnimationFrame(() => {
+            clearTimeout(fallback);
+            setTimeout(resolve, 0);
+        });
+    });
+}
+
 function renderMarkdown(md) {
     if (!editor) return;
+    // 首份内容已到：与下面的同步渲染同一任务内收起加载指示器，中间不出空档
+    hideLoadingIndicator();
     const normalized = normalizeMathDelimiters(md == null ? "" : String(md));
     if (normalized === lastValue) return;
     lastValue = normalized;
@@ -598,6 +629,9 @@ const remarkTrimCodeTrailingBlankLines =
 // 启动 Milkdown
 async function boot() {
     const rootEl = document.getElementById(ROOT_ID);
+    loadingIndicator = rootEl.querySelector(".md-loading-indicator");
+    await nextPaint();
+
     editor = await Editor.make()
         .config((ctx) => {
             ctx.set(rootCtx, rootEl);
@@ -634,20 +668,14 @@ async function boot() {
         onRetranslate: () => retranslateCodeBlocks(),
     });
 
-    console.log("[md] boot done, bridge=", typeof window.bridge, "onReady=", window.bridge ? typeof window.bridge.onReady : "n/a");
+    // 握手回复要等主线程空闲才能处理，多在 Milkdown 启动期间才完成：精确等待，不定时轮询
+    if (typeof QWebChannel !== "undefined") {
+        await whenBridgeReady();
+    }
+    console.log("[md] boot done, bridge=", typeof window.bridge);
     if (window.bridge && typeof window.bridge.onReady === "function") {
+        // 宿主收到 onReady 后送来首份内容，renderMarkdown 届时收起加载指示器
         window.bridge.onReady();
-    } else {
-        // bridge 尚未就绪（QWebChannel 回调竞态），延迟重试
-        const retry = () => {
-            if (window.bridge && typeof window.bridge.onReady === "function") {
-                window.bridge.onReady();
-                console.log("[md] ready notified (after retry)");
-            } else {
-                setTimeout(retry, 50);
-            }
-        };
-        setTimeout(retry, 50);
     }
 }
 
@@ -674,4 +702,7 @@ if (typeof QWebChannel === "undefined") {
     };
 }
 
-boot().catch((e) => console.error("Milkdown boot failed:", e));
+boot().catch((e) => {
+    console.error("Milkdown boot failed:", e);
+    hideLoadingIndicator();   // 启动失败不再停留在加载态
+});

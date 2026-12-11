@@ -42,6 +42,9 @@ public:
     QString expandText() const { return tr("Expand"); }
     // %1 为行数；JS 侧 String.prototype.replace("%1", n) 填充
     QString collapsedLinesText() const { return tr("%1 line(s) of code collapsed"); }
+    // 加载指示器文案：显示于 QWebChannel 就绪之前，不经属性同步，由 MarkdownView 的
+    // 页面起始脚本在页面脚本执行前写入（MarkdownView::pageStartScript）
+    QString loadingText() const { return tr("Loading..."); }
 
 public slots:
     // JS → C++

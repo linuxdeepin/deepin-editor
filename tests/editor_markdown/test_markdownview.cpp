@@ -15,8 +15,13 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QList>
 #include <QWebEnginePage>
 #include <QWebEngineProfile>
+#include <QWebEngineScript>
+#include <QWebEngineScriptCollection>
 #include <QWebEngineSettings>
 
 // 分支清单（来源：markdownview.cpp）
@@ -26,13 +31,17 @@
 //   I2: 属性已为 true（同 profile 第二个视图）→ 跳过安装
 //   I3: load(qrc:/editor/markdown/web/milkdown.html)
 //   I4: page urlChanged → http/https → openUrl + load(qrc)；其他 scheme → 仅告警
+//   I5: 页面起始脚本（DocumentCreation，缓存主题 + 加载文案）先于 load 安装
 // onBridgeReady():
 //   R1: m_hasPendingMd → 补发内容并清标记
 //   R2: m_hasLayout → 补发布局
 //   R3: m_hasTheme → 补发主题
 //   R4: m_hasScroll（含 0.0 有效）→ 补发滚动
 //   R5: emit ready()
-// setMarkdown/setLayout/applyTheme/scrollToLine: 缓存 + 即时 emit（无分支，参数与标记）
+//   R6: ready 后本轮无任何内容下发（上层节流未 flush，即空文档）→ 补发空内容
+// setMarkdown/setLayout/scrollToLine: 缓存 + 即时 emit（无分支，参数与标记）
+// applyTheme: 缓存 + 即时 emit + 记录底色 + 更新页面起始脚本
+// updatePageStartScript: 不存在 → insert；已存在且内容未变 → 不动；内容变 → remove + insert
 // setMode: mode==Editable → true，否则 false（含越界值）
 // openLinkRequested lambda: scheme http/https → QDesktopServices::openUrl；否则拦截
 // renderProcessTerminated lambda: m_ready=false + 300ms 后 Reload
@@ -47,7 +56,8 @@
 // - ScrollToLine_BoundaryValues_EmitsExactLine（TEST_P 3）              → scrollToLine/R4
 // - OnBridgeReady_FullCache_ReplaysAllAndEmitsReady                     → R1-R5
 // - OnBridgeReady_ZeroLineValid_ReplaysZeroScroll                      → R4（0.0 边界）
-// - OnBridgeReady_NoCache_EmitsOnlyReady                                 → R1-R4 反例
+// - OnBridgeReady_NoCache_EmitsReadyThenEmptyContent                   → R1-R4 反例 + R6
+// - OnBridgeReady_ContentDeliveredInsideReady_NoEmptyFollowUp          → R6 反例（ready 信号内上层已送内容）
 // - OpenLink_HttpAndHttpsSchemes_DelegatedToDesktopServices             → 白名单
 // - OpenLink_NonHttpScheme_BlockedWithoutDelegation                      → 拦截
 // - RenderProcessTerminated_AliveView_MarksUnreadyAndReloads            → 恢复 lambda
@@ -55,6 +65,13 @@
 // - Init_SecondViewSameProfile_SkipsHandlerReinstall                     → I2
 // - UrlChanged_ExternalHttp_DelegatesToBrowserAndReloadsRenderPage       → I4 白名单
 // - UrlChanged_NonHttpScheme_StaysInRenderPage                            → I4 反例
+// - PageStartScript_NoTheme_StateCarriesLoadingTextOnly                   → pageStartScript 纯函数（无主题）
+// - PageStartScript_FollowsTheme_StateCarriesSerializedThemeAndFlag       → pageStartScript 纯函数（TEST_P 深浅 3 组）
+// - PageStartScript_SpecialCharactersInText_SurviveAsJsonLiteral          → 文案 JSON 字面量转义往返
+// - PageStartScript_InstalledBeforeLoad_AndRebuiltOnThemeChange           → I5 / applyTheme / updatePageStartScript 三分支
+// - PageStartScript_ThemeBeforeInit_ScriptAlreadyThemedAtLoad             → 生产调用序（先 applyTheme 后 init，不重复安装）
+// - PageStartScript_Retranslate_TextUnchanged_NoScriptChurn                → retranslated → updatePageStartScript 连接
+// - PageStartScript_RealCollection_InstalledOnceAndFollowsTheme           → 真实 QWebEngineScriptCollection 用法
 //
 // 最小清单自检：1 公开方法全覆盖（ctor/dtor/init/bridge/isReady/setMarkdown/setMode/
 // applyTheme/setLayout/scrollToLine/scrollLine；onBridgeReady private 经 bridge 公开槽触发）
@@ -102,6 +119,12 @@ protected:
         reloadCount = 0;
         lastOpenedUrl.clear();
         lastLoadedUrl.clear();
+        fakeScripts.clear();
+        scriptInsertCalls = 0;
+        scriptRemoveCalls = 0;
+        scriptInsertCallsAtLoad = -1;
+        mdCountAtReady = -1;
+        mdEmits = 0;
 
         // QDesktopServices::openUrl 静态：禁止真实调起系统浏览器
         stub.set_lamda(&QDesktopServices::openUrl,
@@ -144,6 +167,37 @@ protected:
         stub.clear();
     }
 
+    // 页面脚本集合换成本地内存模型（PageStartScript_* 用例）：真实集合无增删信号，
+    // "是否重建、何时安装"只能经 insert/remove 调用次数与 load 时刻快照观测
+    void fakePageScripts()
+    {
+        stub.set_lamda(
+                static_cast<void (QWebEngineScriptCollection::*)(const QWebEngineScript &)>(&QWebEngineScriptCollection::insert),
+                [this](QWebEngineScriptCollection *, const QWebEngineScript &script) {
+                    fakeScripts.append(script);
+                    ++scriptInsertCalls;
+                });
+        stub.set_lamda(&QWebEngineScriptCollection::remove,
+                       [this](QWebEngineScriptCollection *, const QWebEngineScript &script) -> bool {
+                           ++scriptRemoveCalls;
+                           return fakeScripts.removeOne(script);
+                       });
+        stub.set_lamda(&QWebEngineScriptCollection::toList,
+                       [this](QWebEngineScriptCollection *) -> QList<QWebEngineScript> {
+                           return fakeScripts;
+                       });
+    }
+
+    // load 时记录已安装脚本次数（覆盖 SetUp 的 load stub），断言起始脚本先于 load 安装
+    void recordScriptInsertsAtLoad()
+    {
+        stub.set_lamda(static_cast<void (QWebEngineView::*)(const QUrl &)>(&QWebEngineView::load),
+                       [this](QWebEngineView *, const QUrl &) {
+                           ++loadCount;
+                           scriptInsertCallsAtLoad = scriptInsertCalls;
+                       });
+    }
+
     static QApplication *s_app;
     stub_ext::StubExt stub;
     MarkdownView *obj = nullptr;
@@ -155,6 +209,12 @@ protected:
     QUrl lastOpenedUrl;
     QUrl lastLoadedUrl;
     QString lastRegisteredId;
+    QList<QWebEngineScript> fakeScripts;
+    int scriptInsertCalls = 0;
+    int scriptRemoveCalls = 0;
+    int scriptInsertCallsAtLoad = -1;
+    int mdCountAtReady = -1;            // ready 信号发出时已下发的内容次数（断言 ready 先于补发）
+    int mdEmits = 0;                    // setMarkdownRequested 发出次数（计数放夹具成员，避免 lambda 捕获局部引用）
 };
 
 QApplication *MarkdownViewTest::s_app = nullptr;
@@ -329,6 +389,202 @@ TEST_P(ViewThemeParamTest, ApplyTheme_DarkAndLightMaps_EmitsSerializedJsonAndFla
 INSTANTIATE_TEST_SUITE_P(ViewThemes, ViewThemeParamTest,
                          ::testing::ValuesIn(kThemeCases));
 
+// —— 页面起始脚本：加载指示器早于 bridge 就绪显示，其底色/深浅色/文案须在页面脚本执行前注入 ——
+namespace {
+// 取页面中唯一的 DocumentCreation 脚本（无则返回默认构造的空脚本）
+QWebEngineScript documentStartScript(QWebEnginePage *page)
+{
+    const QList<QWebEngineScript> list = page->scripts().toList();
+    for (const QWebEngineScript &s : list) {
+        if (s.injectionPoint() == QWebEngineScript::DocumentCreation)
+            return s;
+    }
+    return QWebEngineScript();
+}
+
+// 脚本是否为空（QWebEngineScript 无 isNull：以脚本名为空判定）
+bool isNullScript(const QWebEngineScript &script)
+{
+    return script.name().isEmpty();
+}
+
+// 截出脚本源码 "var s=<JSON>;" 中的状态对象
+QJsonObject pageStartState(const QString &source)
+{
+    const qsizetype begin = source.indexOf(QLatin1String("var s=")) + 6;
+    const qsizetype end = source.indexOf(QLatin1String(";function apply()"), begin);
+    return QJsonDocument::fromJson(source.mid(begin, end - begin).toUtf8()).object();
+}
+
+QVariantMap makeTheme(const QString &bg, const QString &fg)
+{
+    QVariantMap ec;
+    ec["background-color"] = bg;
+    ec["text-color"] = fg;
+    QVariantMap theme;
+    theme["editor-colors"] = ec;
+    return theme;
+}
+} // namespace
+
+TEST_F(MarkdownViewTest, PageStartScript_NoTheme_StateCarriesLoadingTextOnly)
+{
+    // Act：尚无主题（先 init 后 applyTheme 的调用序）
+    const QString source = MarkdownView::pageStartScript(QString(), false, QStringLiteral("Loading..."));
+
+    // Assert：状态仅深浅标志 + 文案，不带 theme（页面沿用默认浅色底，不误置 data-theme）
+    const QJsonObject state = pageStartState(source);
+    EXPECT_EQ(state.keys(), (QStringList { "dark", "loadingText" }));
+    EXPECT_FALSE(state.value("dark").toBool());
+    EXPECT_EQ(state.value("loadingText").toString(), QString("Loading..."));
+    // 文案写入 CSS 变量供 .md-loading-text::before 使用
+    EXPECT_TRUE(source.contains(QLatin1String("r.style.setProperty('--md-loading-text',JSON.stringify(s.loadingText))")));
+    // DocumentCreation 注入时 <html> 尚未创建：须先判断、不存在则观察其挂入，不可直接取 documentElement
+    EXPECT_TRUE(source.contains(QLatin1String("if(document.documentElement){apply();return;}")));
+    EXPECT_TRUE(source.contains(QLatin1String("o.observe(document,{childList:true})")));
+}
+
+TEST_P(ViewThemeParamTest, PageStartScript_FollowsTheme_StateCarriesSerializedThemeAndFlag)
+{
+    // Arrange：与 applyThemeRequested 同一份序列化结果
+    const auto &c = GetParam();
+    const QString themeJson = ThemeSerializer::serialize(makeTheme(c.bg, c.fg));
+
+    // Act
+    const QString source = MarkdownView::pageStartScript(themeJson, c.expectedDark, QStringLiteral("Loading..."));
+
+    // Assert：主题变量原样携带 + 深浅标志一致（bridge 就绪后 applyThemeRequested 补发幂等）
+    const QJsonObject state = pageStartState(source);
+    EXPECT_EQ(state.value("theme").toObject(), QJsonDocument::fromJson(themeJson.toUtf8()).object());
+    EXPECT_EQ(state.value("dark").toBool(), c.expectedDark);
+    EXPECT_TRUE(source.contains(QLatin1String("r.setAttribute('data-theme',s.dark?'dark':'light')")));
+}
+
+TEST_F(MarkdownViewTest, PageStartScript_SpecialCharactersInText_SurviveAsJsonLiteral)
+{
+    // Arrange：引号/反斜杠/换行/HTML 结束标签/行分隔符/非 ASCII
+    const QString text = QStringLiteral("a\"b\\c\nd</script>\u2028加载中…");
+
+    // Act & Assert：状态对象为合法 JSON，文案无损往返
+    const QJsonObject state = pageStartState(MarkdownView::pageStartScript(QString(), false, text));
+    EXPECT_EQ(state.value("loadingText").toString(), text);
+}
+
+TEST_F(MarkdownViewTest, PageStartScript_InstalledBeforeLoad_AndRebuiltOnThemeChange)
+{
+    // Arrange：脚本集合内存模型 + load 时刻快照
+    fakePageScripts();
+    recordScriptInsertsAtLoad();
+
+    // Act 1：init → insert 分支，且先于 load()
+    obj->init();
+
+    // Assert 1：DocumentCreation 注入点、仅主框架，状态仅文案
+    ASSERT_EQ(scriptInsertCalls, 1);
+    EXPECT_EQ(scriptRemoveCalls, 0);
+    EXPECT_EQ(loadCount, 1);
+    EXPECT_EQ(scriptInsertCallsAtLoad, 1);
+    ASSERT_EQ(fakeScripts.size(), 1);
+    EXPECT_EQ(fakeScripts.first().injectionPoint(), QWebEngineScript::DocumentCreation);
+    EXPECT_FALSE(fakeScripts.first().runsOnSubFrames());
+    EXPECT_EQ(pageStartState(fakeScripts.first().sourceCode()).keys(), (QStringList { "dark", "loadingText" }));
+
+    // Act 2：应用深色主题 → 内容变 → remove + insert
+    const QVariantMap darkTheme = makeTheme("#1e1e1e", "#eeeeee");
+    obj->applyTheme(darkTheme);
+
+    // Assert 2：仅一个起始脚本，内容带主题与深色标志
+    ASSERT_EQ(scriptInsertCalls, 2);
+    EXPECT_EQ(scriptRemoveCalls, 1);
+    ASSERT_EQ(fakeScripts.size(), 1);
+    const QJsonObject darkState = pageStartState(fakeScripts.first().sourceCode());
+    EXPECT_EQ(darkState.value("theme").toObject(),
+              QJsonDocument::fromJson(ThemeSerializer::serialize(darkTheme).toUtf8()).object());
+    EXPECT_TRUE(darkState.value("dark").toBool());
+
+    // Act 3：同一主题重复应用 → 内容未变 → 不动
+    obj->applyTheme(darkTheme);
+
+    // Assert 3
+    EXPECT_EQ(scriptInsertCalls, 2);
+    EXPECT_EQ(scriptRemoveCalls, 1);
+
+    // Act 4：切浅色主题 → 再次重建为浅色
+    obj->applyTheme(makeTheme("#ffffff", "#1f1f1f"));
+
+    // Assert 4
+    EXPECT_EQ(scriptInsertCalls, 3);
+    EXPECT_EQ(scriptRemoveCalls, 2);
+    EXPECT_EQ(fakeScripts.size(), 1);
+    EXPECT_FALSE(pageStartState(fakeScripts.first().sourceCode()).value("dark").toBool());
+}
+
+TEST_F(MarkdownViewTest, PageStartScript_ThemeBeforeInit_ScriptAlreadyThemedAtLoad)
+{
+    // Arrange：生产调用序（EditWrapper 先 applyTheme 后 init）
+    fakePageScripts();
+    recordScriptInsertsAtLoad();
+    obj->applyTheme(makeTheme("#252525", "#d0d0d0"));
+    ASSERT_EQ(scriptInsertCalls, 1);   // applyTheme 即安装
+
+    // Act
+    obj->init();
+
+    // Assert：load 之前脚本已就位且带主题；init 不重复安装
+    EXPECT_EQ(scriptInsertCalls, 1);
+    EXPECT_EQ(scriptRemoveCalls, 0);
+    EXPECT_EQ(scriptInsertCallsAtLoad, 1);
+    EXPECT_EQ(loadCount, 1);
+    ASSERT_EQ(fakeScripts.size(), 1);
+    EXPECT_TRUE(pageStartState(fakeScripts.first().sourceCode()).value("dark").toBool());
+}
+
+TEST_F(MarkdownViewTest, PageStartScript_Retranslate_TextUnchanged_NoScriptChurn)
+{
+    // Arrange
+    fakePageScripts();
+    obj->init();
+    ASSERT_EQ(scriptInsertCalls, 1);
+
+    // Act：语言切换 → retranslated → updatePageStartScript（C locale 下文案不变）
+    obj->bridge()->retranslate();
+
+    // Assert：内容未变不重建，脚本仍在
+    EXPECT_EQ(scriptInsertCalls, 1);
+    EXPECT_EQ(scriptRemoveCalls, 0);
+    ASSERT_EQ(fakeScripts.size(), 1);
+    EXPECT_EQ(pageStartState(fakeScripts.first().sourceCode()).value("loadingText").toString(),
+              QString("Loading..."));
+}
+
+TEST_F(MarkdownViewTest, PageStartScript_RealCollection_InstalledOnceAndFollowsTheme)
+{
+    // Arrange：不替换脚本集合，验证对真实 QWebEngineScriptCollection 的用法
+    //（toList 可见、remove + insert 后仍只一份）
+
+    // Act 1
+    obj->init();
+
+    // Assert 1
+    const QWebEngineScript installed = documentStartScript(obj->page());
+    ASSERT_FALSE(isNullScript(installed));
+    EXPECT_EQ(obj->page()->scripts().count(), 1);
+    EXPECT_EQ(installed.injectionPoint(), QWebEngineScript::DocumentCreation);
+    EXPECT_EQ(installed.worldId(), QWebEngineScript::MainWorld);
+    EXPECT_EQ(pageStartState(installed.sourceCode()).keys(), (QStringList { "dark", "loadingText" }));
+
+    // Act 2
+    obj->applyTheme(makeTheme("#1e1e1e", "#eeeeee"));
+    obj->applyTheme(makeTheme("#1e1e1e", "#eeeeee"));
+
+    // Assert 2：主题进入脚本，且集合里仍只有一份
+    const QWebEngineScript themed = documentStartScript(obj->page());
+    ASSERT_FALSE(isNullScript(themed));
+    EXPECT_EQ(obj->page()->scripts().count(), 1);
+    EXPECT_NE(themed.sourceCode(), installed.sourceCode());
+    EXPECT_TRUE(pageStartState(themed.sourceCode()).value("dark").toBool());
+}
+
 TEST_F(MarkdownViewTest, SetLayout_MaxWidthAndCenter_EmitsExactParams)
 {
     // Arrange
@@ -436,7 +692,7 @@ TEST_F(MarkdownViewTest, OnBridgeReady_ZeroLineValid_ReplaysZeroScroll)
     EXPECT_EQ(readySpy.count(), 1);
 }
 
-TEST_F(MarkdownViewTest, OnBridgeReady_NoCache_EmitsOnlyReady)
+TEST_F(MarkdownViewTest, OnBridgeReady_NoCache_EmitsReadyThenEmptyContent)
 {
     // Arrange：从未 set 过任何状态
     QSignalSpy mdSpy(obj->bridge(), &MarkdownBridge::setMarkdownRequested);
@@ -445,18 +701,39 @@ TEST_F(MarkdownViewTest, OnBridgeReady_NoCache_EmitsOnlyReady)
     QSignalSpy scrollSpy(obj->bridge(), &MarkdownBridge::scrollToLineRequested);
     QSignalSpy searchSpy(obj->bridge(), &MarkdownBridge::searchHighlightRequested);
     QSignalSpy readySpy(obj, &MarkdownView::ready);
+    QObject::connect(obj->bridge(), &MarkdownBridge::setMarkdownRequested, obj, [this]() { ++mdEmits; });
+    QObject::connect(obj, &MarkdownView::ready, obj, [this]() { mdCountAtReady = mdEmits; });
 
     // Act
     obj->bridge()->onReady();
 
-    // Assert：只发 ready，不补发任何缓存
+    // Assert：布局/主题/滚动/搜索均不补发；ready 先于内容；随后补发恰一次空内容
+    //（页面加载指示器以首份内容渲染为收尾时机，空文档须有确定的收尾信号）
     EXPECT_EQ(readySpy.count(), 1);
-    EXPECT_EQ(mdSpy.count(), 0);
+    EXPECT_EQ(mdCountAtReady, 0);
     EXPECT_EQ(layoutSpy.count(), 0);
     EXPECT_EQ(themeSpy.count(), 0);
     EXPECT_EQ(scrollSpy.count(), 0);
     EXPECT_EQ(searchSpy.count(), 0);
+    ASSERT_EQ(mdSpy.count(), 1);
+    EXPECT_EQ(mdSpy.at(0).at(0).toString(), QString());
     EXPECT_TRUE(obj->isReady());
+}
+
+TEST_F(MarkdownViewTest, OnBridgeReady_ContentDeliveredInsideReady_NoEmptyFollowUp)
+{
+    // Arrange：模拟宿主（EditWrapper）在 ready 信号内经 RenderThrottle 同步送来首份内容
+    QSignalSpy mdSpy(obj->bridge(), &MarkdownBridge::setMarkdownRequested);
+    QSignalSpy readySpy(obj, &MarkdownView::ready);
+    QObject::connect(obj, &MarkdownView::ready, obj, [this]() { obj->setMarkdown(QStringLiteral("from host")); });
+
+    // Act
+    obj->bridge()->onReady();
+
+    // Assert：仅宿主送来的那一次，其后不再补发空内容（否则指示器先于内容收起）
+    ASSERT_EQ(mdSpy.count(), 1);
+    EXPECT_EQ(mdSpy.at(0).at(0).toString(), QString("from host"));
+    EXPECT_EQ(readySpy.count(), 1);
 }
 
 TEST_F(MarkdownViewTest, OpenLink_HttpAndHttpsSchemes_DelegatedToDesktopServices)

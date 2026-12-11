@@ -17,6 +17,10 @@
 #include <QMimeDatabase>
 #include <QDesktopServices>
 #include <QVariant>
+#include <QWebEngineScript>
+#include <QWebEngineScriptCollection>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 namespace {
 // mdimg scheme 必须在 QApplication 构造前注册（静态初始化先于 main，且本翻译单元
@@ -75,6 +79,9 @@ protected:
         job->reply(mime.toUtf8(), file);
     }
 };
+
+// 页面起始脚本在 page()->scripts() 中的唯一名，重建时按名查找替换
+constexpr auto kPageStartScriptName = "MarkdownViewPageStart";
 } // namespace
 
 MarkdownView::MarkdownView(QWidget *parent)
@@ -84,6 +91,8 @@ MarkdownView::MarkdownView(QWidget *parent)
     connect(m_bridge, &MarkdownBridge::ready, this, &MarkdownView::onBridgeReady);
     connect(m_bridge, &MarkdownBridge::contentChanged, this, &MarkdownView::contentChanged);
     connect(m_bridge, &MarkdownBridge::scrollLineChanged, this, &MarkdownView::scrollLineChanged);
+    // 语言切换：加载文案随之变化，页面起始脚本需重建（对后续页面加载生效）
+    connect(m_bridge, &MarkdownBridge::retranslated, this, &MarkdownView::updatePageStartScript);
     // 外部链接转交系统浏览器打开，不在预览内导航（JS 点击拦截的主路径）。
     // scheme 白名单（安全审查 2026-08-19）：仅放行 http/https——JS 传入的 url 来自
     // md 内容，若直接交 QDesktopServices 会触发系统注册的任意协议处理程序
@@ -137,8 +146,11 @@ void MarkdownView::init()
             load(QUrl(QStringLiteral("qrc:/editor/markdown/web/milkdown.html")));
         }
     });
-    // 设置 Chromium 渲染层背景色，防止 JS bridge 注入深色 CSS 变量前白色闪烁
-    page()->setBackgroundColor(Qt::white);
+    // Chromium 渲染层背景色：主题已先行应用（先 applyTheme 后 init）时沿用主题底色，
+    // 首帧即与编辑区一致；否则先铺白色，避免页面样式生效前露出透明底
+    page()->setBackgroundColor(m_lastThemeBg.isValid() ? m_lastThemeBg : QColor(Qt::white));
+    // 必须先于 load()：DocumentCreation 脚本只对插入之后开始的加载生效
+    updatePageStartScript();
     load(QUrl(QStringLiteral("qrc:/editor/markdown/web/milkdown.html")));
 }
 
@@ -148,9 +160,10 @@ void MarkdownView::onBridgeReady()
     // 页面（重新）就绪时补发缓存状态：JS 未接线期间到达的请求全部丢失（§5.3 时序）。
     // 顺序：内容 → 布局 → 主题 → 滚动（内容先渲染出高度，滚动比例才有意义；
     // JS 侧 renderMarkdown 完成后还会重放 lastRequestedLine 二次对齐）
+    const quint64 contentBefore = m_contentSerial;
     if (m_hasPendingMd) {
         m_hasPendingMd = false;
-        emit m_bridge->setMarkdownRequested(m_pendingMd);
+        pushMarkdown(m_pendingMd);
     }
     if (m_hasLayout)
         emit m_bridge->setLayoutRequested(m_lastLayoutMaxW, m_lastLayoutCenter);
@@ -163,6 +176,16 @@ void MarkdownView::onBridgeReady()
     if (m_hasSearch)
         emit m_bridge->searchHighlightRequested(m_lastSearchKeyword, m_lastSearchIndex, m_lastSearchCaseSensitive);
     emit ready();
+    // ready 之后保证恰有一次内容下发：页面加载指示器在首份内容渲染后才收起，
+    // 上层（EditWrapper 的 RenderThrottle）在 ready 信号内未同步送来内容即空文档，补发空内容
+    if (m_contentSerial == contentBefore)
+        pushMarkdown(QString());
+}
+
+void MarkdownView::pushMarkdown(const QString &md)
+{
+    ++m_contentSerial;
+    emit m_bridge->setMarkdownRequested(md);
 }
 
 void MarkdownView::setMarkdown(const QString &md)
@@ -170,7 +193,7 @@ void MarkdownView::setMarkdown(const QString &md)
     // ready 前缓存，onBridgeReady 补发（上层 RenderThrottle 亦有缓存，此处为协议层双保险）
     m_pendingMd = md;
     m_hasPendingMd = true;
-    emit m_bridge->setMarkdownRequested(md);
+    pushMarkdown(md);
 }
 
 void MarkdownView::setMode(int mode)
@@ -188,12 +211,66 @@ void MarkdownView::applyTheme(const QVariantMap &themeMap)
     // （无需等 JS bridge 异步注入 CSS 变量，消除切换瞬间白色闪烁）
     QColor bgColor = QColor(themeMap.value(QStringLiteral("editor-colors"))
                             .toMap().value(QStringLiteral("background-color")).toString());
-    if (bgColor.isValid())
+    if (bgColor.isValid()) {
         page()->setBackgroundColor(bgColor);
+        m_lastThemeBg = bgColor;
+    }
     m_lastThemeJson = json;
     m_lastThemeDark = dark;
     m_hasTheme = true;
     emit m_bridge->applyThemeRequested(json, dark);
+    updatePageStartScript();
+}
+
+QString MarkdownView::pageStartScript(const QString &themeJson, bool dark, const QString &loadingText)
+{
+    QJsonObject state;
+    if (!themeJson.isEmpty()) {
+        state.insert(QStringLiteral("theme"), QJsonDocument::fromJson(themeJson.toUtf8()).object());
+    }
+    state.insert(QStringLiteral("dark"), dark);
+    state.insert(QStringLiteral("loadingText"), loadingText);
+    const QByteArray stateJson = QJsonDocument(state).toJson(QJsonDocument::Compact);
+    // 与 JS 侧 applyTheme 逐项一致（CSS 变量 + data-theme），bridge 就绪后的补发幂等。
+    // DocumentCreation 注入时解析器尚未创建 <html>（Qt 6 实测 documentElement 为 null），
+    // 此时挂 MutationObserver，<html> 一挂入（微任务时机，早于首帧渲染）立即应用。
+    // 文案经 JSON.stringify 转成字符串字面量，兼作 CSS 字符串供 .md-loading-text::before 使用
+    return QStringLiteral(
+               "(function(){var s=%1;"
+               "function apply(){var r=document.documentElement;"
+               "if(s.theme){Object.keys(s.theme).forEach(function(k){r.style.setProperty(k,s.theme[k]);});"
+               "r.setAttribute('data-theme',s.dark?'dark':'light');}"
+               "r.style.setProperty('--md-loading-text',JSON.stringify(s.loadingText));}"
+               "if(document.documentElement){apply();return;}"
+               "var o=new MutationObserver(function(){if(document.documentElement){o.disconnect();apply();}});"
+               "o.observe(document,{childList:true});})()")
+            .arg(QString::fromUtf8(stateJson));
+}
+
+void MarkdownView::updatePageStartScript()
+{
+    const QString source = pageStartScript(m_hasTheme ? m_lastThemeJson : QString(), m_lastThemeDark,
+                                           m_bridge->loadingText());
+    // 按名查找两代 Qt 接口不同（Qt5 findScript / Qt6 find），统一用 toList 过滤。
+    // 不缓存"已安装"标记：页面被 setPage 替换后集合为空，仍需重新安装
+    const QString name = QString::fromLatin1(kPageStartScriptName);
+    QWebEngineScriptCollection &scripts = page()->scripts();
+    for (const QWebEngineScript &script : scripts.toList()) {
+        if (script.name() != name)
+            continue;
+        // 主题/文案未变则不重建，避免无谓的 remove + insert
+        if (script.sourceCode() == source)
+            return;
+        scripts.remove(script);
+    }
+    QWebEngineScript script;
+    script.setName(name);
+    script.setSourceCode(source);
+    // DocumentCreation：文档创建即执行，先于页面脚本与首帧绘制
+    script.setInjectionPoint(QWebEngineScript::DocumentCreation);
+    script.setWorldId(QWebEngineScript::MainWorld);
+    script.setRunsOnSubFrames(false);
+    scripts.insert(script);
 }
 
 void MarkdownView::setLayout(int maxContentWidth, bool center)

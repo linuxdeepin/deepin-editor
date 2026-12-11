@@ -195,6 +195,11 @@
         <source>%1 line(s) of code collapsed</source>
         <translation>已折叠 %1 行代码</translation>
     </message>
+    <message>
+        <location filename="../src/editor/markdown/markdownbridge.h" line="47"/>
+        <source>Loading...</source>
+        <translation>正在加载...</translation>
+    </message>
 </context>
 <context>
     <name>PathSettingWgt</name>
