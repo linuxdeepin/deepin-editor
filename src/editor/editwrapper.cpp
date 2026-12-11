@@ -2024,6 +2024,11 @@ void EditWrapper::ensureMarkdownViewCreated()
 
     m_pMarkdownView = new MarkdownView(this);
     m_pMarkdownView->setMinimumWidth(200);   // 防止分栏右栏被压缩到不可见
+    // 主题注入（§4.7）：创建即应用当前主题，深浅色与编辑器一致。
+    // 须先于 init()：页面加载阶段（bridge 就绪前）的底色、深浅色与加载文案由页面起始脚本
+    // 从已缓存的主题写入，init 之后再应用则首次加载沿用页面默认的浅色底
+    QString themePath = Settings::instance()->settings->option("advance.editor.theme")->value().toString();
+    m_pMarkdownView->applyTheme(Utils::getThemeMapFromPath(themePath));
 #if !defined(QT_TESTCASE_SOURCEDIR)
     // 生产：构造后立即 init()（load qrc 页面 + 注册 WebChannel，§4.1 构造分离约定）。
     // 单测编译单元（-DQT_TESTCASE_SOURCEDIR）跳过，避免在测试进程拉起 WebEngine 渲染进程。
@@ -2059,9 +2064,6 @@ void EditWrapper::ensureMarkdownViewCreated()
     connect(m_pMarkdownView, &QWidget::customContextMenuRequested, this, [this](const QPoint &) {
         m_pTextEdit->popRightMenu(QCursor::pos(), true);
     });
-    // 主题注入（§4.7）：创建即应用当前主题，深浅色与编辑器一致
-    QString themePath = Settings::instance()->settings->option("advance.editor.theme")->value().toString();
-    m_pMarkdownView->applyTheme(Utils::getThemeMapFromPath(themePath));
     static_cast<QVBoxLayout *>(m_pReadPage->layout())->addWidget(m_pMarkdownView);
     m_pRenderer = m_pMarkdownView;
 }

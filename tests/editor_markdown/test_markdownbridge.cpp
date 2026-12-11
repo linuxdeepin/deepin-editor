@@ -176,6 +176,7 @@ TEST_F(MarkdownBridgeTest, Retranslate_LanguageSwitched_EmitsRetranslatedAndText
     EXPECT_EQ(spy.count(), 1);
     EXPECT_FALSE(bridge->collapseTooltip().isEmpty());
     EXPECT_FALSE(bridge->expandText().isEmpty());
+    EXPECT_FALSE(bridge->loadingText().isEmpty());
 }
 
 TEST_F(MarkdownBridgeTest, UiTextProperties_AllGetters_ReturnSourceTexts)
@@ -186,7 +187,7 @@ TEST_F(MarkdownBridgeTest, UiTextProperties_AllGetters_ReturnSourceTexts)
     const QStringList texts = {
         bridge->collapseTooltip(), bridge->expandTooltip(),
         bridge->copyTooltip(), bridge->expandText(),
-        bridge->collapsedLinesText(),
+        bridge->collapsedLinesText(), bridge->loadingText(),
     };
 
     // Assert：与源码文案逐一精确相等（协议契约：JS 侧按此渲染）
@@ -195,6 +196,7 @@ TEST_F(MarkdownBridgeTest, UiTextProperties_AllGetters_ReturnSourceTexts)
     EXPECT_EQ(texts.at(2), QString("Copy code"));
     EXPECT_EQ(texts.at(3), QString("Expand"));
     EXPECT_EQ(texts.at(4), QString("%1 line(s) of code collapsed"));
+    EXPECT_EQ(texts.at(5), QString("Loading..."));
 }
 
 TEST_F(MarkdownBridgeTest, Constructor_WithParent_ParentBacklinkBound)

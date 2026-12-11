@@ -12,6 +12,7 @@
 
 let bridgeReady = false;
 let pendingHandlers = null;
+const readyWaiters = [];
 
 function initChannel() {
     if (typeof QWebChannel === "undefined") {
@@ -25,6 +26,9 @@ function initChannel() {
         window.bridge = channel.objects.bridge;
         bridgeReady = true;
         if (pendingHandlers) wireSignals(pendingHandlers);
+        // 握手回复要等主线程空闲才能处理，通常落在 Milkdown 启动之后；
+        // 调用方可 await 本 Promise 精确等到就绪，不必定时轮询
+        readyWaiters.splice(0).forEach(function (resolve) { resolve(); });
     });
 }
 
@@ -49,6 +53,12 @@ function wireSignals(h) {
 export function setupBridge(handlers) {
     pendingHandlers = handlers;
     if (bridgeReady) wireSignals(handlers);
+}
+
+// QWebChannel 握手完成（window.bridge 可用）时 resolve；已就绪则立即 resolve
+export function whenBridgeReady() {
+    if (bridgeReady) return Promise.resolve();
+    return new Promise(function (resolve) { readyWaiters.push(resolve); });
 }
 
 initChannel();

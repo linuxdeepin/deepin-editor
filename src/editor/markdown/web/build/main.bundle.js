@@ -45050,6 +45050,7 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
   ];
   let bridgeReady = false;
   let pendingHandlers = null;
+  const readyWaiters = [];
   function initChannel() {
     if (typeof QWebChannel === "undefined") {
       console.warn("QWebChannel unavailable; running in standalone mode");
@@ -45060,6 +45061,9 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
       window.bridge = channel.objects.bridge;
       bridgeReady = true;
       if (pendingHandlers) wireSignals(pendingHandlers);
+      readyWaiters.splice(0).forEach(function(resolve) {
+        resolve();
+      });
     });
   }
   function wireSignals(h) {
@@ -45092,6 +45096,12 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
   function setupBridge(handlers2) {
     pendingHandlers = handlers2;
     if (bridgeReady) wireSignals(handlers2);
+  }
+  function whenBridgeReady() {
+    if (bridgeReady) return Promise.resolve();
+    return new Promise(function(resolve) {
+      readyWaiters.push(resolve);
+    });
   }
   initChannel();
   const ARROW_UP_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7 L5 3 L9 7"/></svg>';
@@ -45259,8 +45269,27 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
   let lastUserScrollAt = 0;
   let buildProgress = null;
   let userScrolledDuringBuild = false;
+  let loadingIndicator = null;
+  function hideLoadingIndicator() {
+    if (!loadingIndicator) return;
+    loadingIndicator.remove();
+    loadingIndicator = null;
+  }
+  function nextPaint() {
+    if (typeof requestAnimationFrame !== "function" || document.visibilityState !== "visible") {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const fallback = setTimeout(resolve, 200);
+      requestAnimationFrame(() => {
+        clearTimeout(fallback);
+        setTimeout(resolve, 0);
+      });
+    });
+  }
   function renderMarkdown(md) {
     if (!editor) return;
+    hideLoadingIndicator();
     const normalized = normalizeMathDelimiters(md == null ? "" : String(md));
     if (normalized === lastValue) return;
     lastValue = normalized;
@@ -45684,6 +45713,8 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
   const remarkTrimCodeTrailingBlankLines = $remark("remarkTrimCodeTrailingBlankLines", () => trimCodeTrailingBlankLinesAttacher);
   async function boot() {
     const rootEl = document.getElementById(ROOT_ID);
+    loadingIndicator = rootEl.querySelector(".md-loading-indicator");
+    await nextPaint();
     editor = await Editor.make().config((ctx) => {
       ctx.set(rootCtx, rootEl);
       ctx.set(defaultValueCtx, "");
@@ -45703,19 +45734,12 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
       onSearchHighlight: highlightSearch,
       onRetranslate: () => retranslateCodeBlocks()
     });
-    console.log("[md] boot done, bridge=", typeof window.bridge, "onReady=", window.bridge ? typeof window.bridge.onReady : "n/a");
+    if (typeof QWebChannel !== "undefined") {
+      await whenBridgeReady();
+    }
+    console.log("[md] boot done, bridge=", typeof window.bridge);
     if (window.bridge && typeof window.bridge.onReady === "function") {
       window.bridge.onReady();
-    } else {
-      const retry = () => {
-        if (window.bridge && typeof window.bridge.onReady === "function") {
-          window.bridge.onReady();
-          console.log("[md] ready notified (after retry)");
-        } else {
-          setTimeout(retry, 50);
-        }
-      };
-      setTimeout(retry, 50);
     }
   }
   if (typeof QWebChannel === "undefined") {
@@ -45738,5 +45762,8 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
       })
     };
   }
-  boot().catch((e) => console.error("Milkdown boot failed:", e));
+  boot().catch((e) => {
+    console.error("Milkdown boot failed:", e);
+    hideLoadingIndicator();
+  });
 })();

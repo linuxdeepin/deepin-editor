@@ -10,9 +10,78 @@
     <title>Markdown Preview</title>
     <link rel="stylesheet" href="./build/style.css">
     <script src="./qwebchannel.js"></script>
+    <!-- 加载指示器：自首帧显示，直到宿主送来的首份内容渲染完成才由 main.js 移除
+         （覆盖 Milkdown 启动与"bridge 就绪 → 内容回传"整段等待，中间不留空白）。
+         其深浅色与文案早于 QWebChannel 就绪，bridge 取不到，由宿主经 DocumentCreation
+         起始脚本在页面脚本执行前写入（主题 CSS 变量 + data-theme + --md-loading-text） -->
+    <style>
+        .md-loading-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 12px;
+        }
+        .md-loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #4d8aff;
+            border-radius: 50%;
+            animation: md-spin 0.8s linear infinite;
+        }
+        .md-loading-text {
+            font-size: 14px;
+            color: #999;
+        }
+        /* 文案取宿主注入的 --md-loading-text（JSON 字符串字面量，兼作 CSS 字符串）；
+           无宿主（standalone 调试）时回退英文 */
+        .md-loading-text::before {
+            content: var(--md-loading-text, "Loading...");
+        }
+        [data-theme="dark"] .md-loading-spinner {
+            border-color: rgba(255, 255, 255, 0.2);
+            border-top-color: #4d8aff;
+        }
+        [data-theme="dark"] .md-loading-text {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        @keyframes md-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 <body>
-    <div id="app"></div>
-    <script src="./build/main.bundle.js"></script>
+    <div id="app">
+        <div class="md-loading-indicator">
+            <div class="md-loading-spinner"></div>
+            <span class="md-loading-text"></span>
+        </div>
+    </div>
+    <!-- 渲染内核推迟到首帧之后再加载：同步脚本执行期间主线程不空出渲染时机，直接写在这里
+         会让首帧落在内核启动之后，上面的加载指示器等于从未显示。页面不可见时没有帧可等，直接加载 -->
+    <script>
+        (function () {
+            var loaded = false;
+            var load = function () {
+                if (loaded) return;
+                loaded = true;
+                var s = document.createElement("script");
+                s.src = "./build/main.bundle.js";
+                document.body.appendChild(s);
+            };
+            if (!window.requestAnimationFrame || document.visibilityState !== "visible") {
+                load();
+                return;
+            }
+            var fallback = setTimeout(load, 200);
+            // rAF 回调在本帧绘制之前执行，其后的宏任务才落在本帧提交之后
+            requestAnimationFrame(function () {
+                clearTimeout(fallback);
+                setTimeout(load, 0);
+            });
+        })();
+    </script>
 </body>
 </html>
