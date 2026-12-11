@@ -19,7 +19,7 @@ import { clipboard } from "@milkdown/kit/plugin/clipboard";
 import { replaceAll, $remark } from "@milkdown/kit/utils";
 import { mathPlugins, normalizeMathDelimiters } from "./milkdownMathPlugins.js";
 import { setupBridge } from "./bridge.js";
-import { tableView, codeBlockView, retranslateCodeBlocks } from "./nodeViews.js";
+import { tableView, codeBlockView, retranslateCodeBlocks, uiText } from "./nodeViews.js";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -598,6 +598,13 @@ const remarkTrimCodeTrailingBlankLines =
 // 启动 Milkdown
 async function boot() {
     const rootEl = document.getElementById(ROOT_ID);
+
+    // Update loading text from bridge i18n if available (before async create)
+    const loadingTextEl = rootEl.querySelector(".md-loading-text");
+    if (loadingTextEl) {
+        loadingTextEl.textContent = uiText("loadingText");
+    }
+
     editor = await Editor.make()
         .config((ctx) => {
             ctx.set(rootCtx, rootEl);
@@ -623,6 +630,12 @@ async function boot() {
         .use(tableView)
         .use(codeBlockView)
         .create();
+
+    // Remove loading indicator now that Milkdown has mounted into #app
+    const indicator = rootEl.querySelector(".md-loading-indicator");
+    if (indicator) {
+        indicator.remove();
+    }
 
     setupBridge({
         onSetMarkdown: renderMarkdown,
