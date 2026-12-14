@@ -11,6 +11,16 @@ enable_testing()
 find_package(GTest REQUIRED)
 include(GoogleTest)
 
+# 构建期 gtest_discovery 默认（POST_BUILD）会立即执行每个测试二进制来枚举用例，
+# 在无显示/无 D-Bus 服务的干净容器（如 CI 镜像）里个别二进制会在启动阶段挂死
+#（Gerrit-unittest-check #808：tests/editor_undo 的 test_inserttextundocommand 与
+# test_midbuttoninserttextundocommand 报 "Process terminated due to timeout"），
+# 导致 CMake 致命错误、make 中断、覆盖率分母残缺（32 文件/3803 行，实际约 3 万行）。
+# PRE_TEST 把用例发现推迟到 ctest 运行期，构建期不再执行任何测试二进制；
+# 仓库测试脚本直接运行二进制，不受影响。该变量需 cmake >= 3.18，
+# 低版本模块不读取、自动保持 POST_BUILD 原行为。
+set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE "PRE_TEST")
+
 # 代码覆盖率：Debug 模式下启用 gcov 插桩
 # test-prj-running.sh 的 lcov 采集步骤依赖此标志采集覆盖率数据
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
