@@ -269,6 +269,30 @@ TEST_F(TextEditTest, KeyPress_OverwriteMode_InsertReplacesNextChar)
     EXPECT_EQ(edit->toPlainText(), QString("ayz"));
 }
 
+TEST_F(TextEditTest, KeyPress_OverwriteMode_KeypadInsertTogglesOverwrite)
+{
+    // Arrange
+    setDocText(QString("xyz"));
+    moveCursorTo(0);
+
+    // Act：小键盘 Ins 键（携带 Qt::KeypadModifier）切换覆盖模式
+    QSignalSpy spy(edit, &TextEdit::cursorModeChanged);
+    sendKey(Qt::Key_Insert, Qt::KeypadModifier);
+    ASSERT_EQ(edit->m_cursorMode, TextEdit::Overwrite);
+    ASSERT_EQ(spy.count(), 1);
+    EXPECT_EQ(spy.at(0).at(0).toInt(), static_cast<int>(TextEdit::Overwrite));
+
+    // Act：覆盖插入
+    sendKey(Qt::Key_A, Qt::NoModifier, QString("a"));
+
+    // Assert：首字符被替换而非插入
+    EXPECT_EQ(edit->toPlainText(), QString("ayz"));
+
+    // Act：再次小键盘 Ins 键切回插入模式
+    sendKey(Qt::Key_Insert, Qt::KeypadModifier);
+    ASSERT_EQ(edit->m_cursorMode, TextEdit::Insert);
+}
+
 // ---------------- keyPressEvent：剪贴板快捷键 ----------------
 
 TEST_F(TextEditTest, KeyPress_CopyAndPasteShortcuts_RoundTrip)
