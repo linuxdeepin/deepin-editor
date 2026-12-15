@@ -204,7 +204,7 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="98"/>
         <source>Same path as the current file</source>
-        <translation>Samma sökväg som den aktuella filen</translation>
+        <translation>Samma sökväg som för den aktuella filen</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="99"/>
@@ -331,7 +331,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="32"/>
         <source>Reset font size</source>
-        <translation>Återställ fontstorlek</translation>
+        <translation>Återställ teckenstorlek</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
@@ -521,7 +521,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="70"/>
         <source>Move to line indentation</source>
-        <translation>Flytta till radindrag</translation>
+        <translation>Flytta till radens indrag</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="71"/>
@@ -536,7 +536,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="73"/>
         <source>Capitalize</source>
-        <translation>Versal begynnelsebokstav</translation>
+        <translation>Inled med versal</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="74"/>
@@ -676,7 +676,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="103"/>
         <source>Reopen last closed tabs</source>
-        <translation>Återöppna senaste stängda flikar</translation>
+        <translation>Öppna senast stängda flikar igen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
@@ -771,22 +771,22 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>ChineseSimplified</source>
-        <translation>Förenklad kinesisk</translation>
+        <translation>Förenklad kinesiska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>ChineseTraditional</source>
-        <translation>Traditionell kinesisk</translation>
+        <translation>Traditionell kinesiska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="130"/>
         <source>Japanese</source>
-        <translation>Japansk</translation>
+        <translation>Japanska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="131"/>
         <source>Korean</source>
-        <translation>Koreansk</translation>
+        <translation>Koreanska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
@@ -801,7 +801,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="132"/>
         <source>Vietnamese</source>
-        <translation>Vietnamesisk</translation>
+        <translation>Vietnamesiska</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="1046"/>
@@ -842,12 +842,12 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="182"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation>Otillräckligt minne för kodningskonvertering</translation>
+        <translation>Minnet räcker inte för att konvertera kodningen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="188"/>
         <source>Encoding conversion failed</source>
-        <translation>Kodningskonverteringen misslyckades</translation>
+        <translation>Konverteringen av kodningen misslyckades</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="194"/>
@@ -1080,7 +1080,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="419"/>
         <source>Exit fullscreen</source>
-        <translation>Avsluta helskärmsläge</translation>
+        <translation>Lämna helskärmsläget</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="421"/>
@@ -1220,7 +1220,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
         <source>Change Case</source>
-        <translation>Versaler/Gemener</translation>
+        <translation>Ändra skiftläge</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="411"/>
@@ -1250,7 +1250,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="539"/>
         <source>Capitalize</source>
-        <translation>Versal begynnelsebokstav</translation>
+        <translation>Inled med versal</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="111"/>
@@ -1260,7 +1260,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1508"/>
         <source>Selected line(s) copied</source>
-        <translation>Markerade rad(er) kopierade</translation>
+        <translation>Markerade rader kopierade</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1515"/>
@@ -1270,7 +1270,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
         <source>Selected line(s) clipped</source>
-        <translation>Markerade rad(er) utklippta</translation>
+        <translation>Markerade rader utklippta</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1557"/>
@@ -1281,7 +1281,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
         <location filename="../src/editor/dtextedit.cpp" line="3551"/>
         <source>Paste failed: not enough memory</source>
-        <translation>Inklistring misslyckades: slut på minne</translation>
+        <translation>Inklistringen misslyckades: slut på minne</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4880"/>
@@ -1349,7 +1349,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="555"/>
         <source>Switch theme</source>
-        <translation>Byta tema</translation>
+        <translation>Byt tema</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="557"/>
