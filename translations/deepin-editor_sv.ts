@@ -64,7 +64,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="602"/>
         <source>Do you want to save this file?</source>
-        <translation>Vill du spara denna filen?</translation>
+        <translation>Vill du spara den här filen?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="439"/>
@@ -86,7 +86,7 @@
         <location filename="../src/editor/editwrapper.cpp" line="348"/>
         <location filename="../src/editor/editwrapper.cpp" line="724"/>
         <source>You do not have permission to save %1</source>
-        <translation>Du har ej behörighet för att spara %1</translation>
+        <translation>Du saknar behörighet att spara %1</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1016"/>
@@ -158,7 +158,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="13"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation>Textredigerare är ett kraftfullt verktyg för att visa och redigera textfiler.</translation>
+        <translation>Textredigeraren är ett verktyg för att visa och redigera textfiler.</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="35"/>
@@ -238,17 +238,17 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="13"/>
         <source>Font Style</source>
-        <translation>Fontstil</translation>
+        <translation>Teckensnittsstil</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="14"/>
         <source>Font</source>
-        <translation>Typsnitt</translation>
+        <translation>Teckensnitt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="15"/>
         <source>Font Size</source>
-        <translation>Fontstorlek</translation>
+        <translation>Teckenstorlek</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
@@ -341,7 +341,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Toggle fullscreen</source>
-        <translation>Växla fullskärm</translation>
+        <translation>Visa eller dölj helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -661,12 +661,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Tab width</source>
-        <translation>Tab bredd</translation>
+        <translation>Tabbbredd</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation>Klistra in genom att tryck på mittenmusknappen</translation>
+        <translation>Klistra in genom att klicka med mittenknappen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>SouthEasternEuropean</source>
-        <translation>Sydöst europeisk</translation>
+        <translation>Sydösteuropeisk</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
@@ -1070,7 +1070,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="408"/>
         <source>Go to Line</source>
-        <translation>Gå till Rad</translation>
+        <translation>Gå till rad</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="417"/>
@@ -1080,7 +1080,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="419"/>
         <source>Exit fullscreen</source>
-        <translation>Stäng fullskärm</translation>
+        <translation>Avsluta helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="421"/>
@@ -1209,7 +1209,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
         <location filename="../src/editor/dtextedit.cpp" line="9272"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera att högtalarna eller hörlurarna är korrekt anslutna och försök igen.</translation>
+        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
@@ -1366,7 +1366,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="724"/>
         <source>You do not have permission to open %1</source>
-        <translation>Du har ej behörighet för att öppna %1</translation>
+        <translation>Du saknar behörighet att öppna %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="778"/>
@@ -1379,12 +1379,12 @@
         <location filename="../src/widgets/window.cpp" line="1055"/>
         <location filename="../src/widgets/window.cpp" line="3247"/>
         <source>Do you want to save this file?</source>
-        <translation>Vill du spara denna filen?</translation>
+        <translation>Vill du spara den här filen?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1469"/>
         <source>You do not have permission to save %1</source>
-        <translation>Du har ej behörighet för att spara %1</translation>
+        <translation>Du saknar behörighet att spara %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1441"/>
@@ -1453,7 +1453,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1395"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation>Om du tvingar fram sparning av filen kan den skadas. Vill du ändå spara?</translation>
+        <translation>Om du tvingar fram att filen sparas kan den skadas. Vill du ändå spara?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1399"/>
