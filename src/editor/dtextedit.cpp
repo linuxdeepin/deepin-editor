@@ -8427,7 +8427,7 @@ void TextEdit::keyPressEvent(QKeyEvent *e)
         } else if (key == Utils::getKeyshortcutFromKeymap(m_settings, "editor", "mark")) {
             toggleMarkSelections();
             return;
-        } else if (e->key() == Qt::Key_Insert && key != "Shift+Ins" && e->modifiers() == Qt::NoModifier) {
+        } else if (e->key() == Qt::Key_Insert && key != "Shift+Ins" && (e->modifiers() == Qt::NoModifier || e->modifiers() == Qt::KeypadModifier)) {
             setOverwriteMode(!overwriteMode());
             //update();
             if (!overwriteMode()) {
