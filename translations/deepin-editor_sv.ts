@@ -101,7 +101,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1851"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation>Filen kan inte läsas, den kan vara för stor eller ha skadats!</translation>
+        <translation>Filen kan inte läsas. Den kan vara för stor eller skadad!</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="2152"/>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="44"/>
         <source>%1 line(s) of code collapsed</source>
-        <translation>%1 kodrad(er) är hopfällda</translation>
+        <translation>%1 kodrader är hopfällda</translation>
     </message>
 </context>
 <context>
@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentmappning</translation>
+        <translation>Tangentlayout</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -341,7 +341,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Toggle fullscreen</source>
-        <translation>Visa eller dölj helskärmsläge</translation>
+        <translation>Växla helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -461,7 +461,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="58"/>
         <source>Delete to end of line</source>
-        <translation>Radera till slutet av raden</translation>
+        <translation>Ta bort till radens slut</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="59"/>
@@ -551,12 +551,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="76"/>
         <source>Forward over a pair</source>
-        <translation>Framåt över ett par</translation>
+        <translation>Flytta framåt över ett par</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="77"/>
         <source>Backward over a pair</source>
-        <translation>Bakåt över ett par</translation>
+        <translation>Flytta bakåt över ett par</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="78"/>
@@ -661,7 +661,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Tab width</source>
-        <translation>Bredd på tabbsteg</translation>
+        <translation>Tabulatorbredd</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
@@ -681,7 +681,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Open/Save Settings</source>
-        <translation>Inställningar för öppna/spara</translation>
+        <translation>Inställningar för att öppna och spara</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
@@ -706,7 +706,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="111"/>
         <source>Show whitespaces and tabs</source>
-        <translation>Visa blanksteg och tabbar</translation>
+        <translation>Visa blanksteg och tabulatorer</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="112"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudingång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutgång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -937,7 +937,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
         <source>Maximum</source>
-        <translation>Maximerat</translation>
+        <translation>Maximalt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
@@ -947,12 +947,12 @@
     <message>
         <location filename="../src/common/settings.cpp" line="502"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation>Den här genvägen står i konflikt med systemgenvägen %1</translation>
+        <translation>Den här genvägen krockar med systemgenvägen %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen omedelbart</translation>
+        <translation>Den här genvägen krockar med %1. Klicka på Ersätt för att aktivera den omedelbart</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
@@ -1209,13 +1209,13 @@
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
         <location filename="../src/editor/dtextedit.cpp" line="9272"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är anslutna och försök igen.</translation>
+        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera att mikrofonen är korrekt ansluten och försök igen.</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
