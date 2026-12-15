@@ -661,7 +661,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Tab width</source>
-        <translation>Tabbbredd</translation>
+        <translation>Bredd på tabbsteg</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
