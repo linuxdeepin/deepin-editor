@@ -111,7 +111,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1160"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"/>
+        <translation>El archivo contiene caracteres no válidos (NUL). El modo de vista previa es de solo lectura.</translation>
     </message>
 </context>
 <context>
@@ -150,7 +150,7 @@
     <message>
         <location filename="../src/controls/linebar.cpp" line="149"/>
         <source>第%1/%2项</source>
-        <translation type="unfinished"/>
+        <translation>Coincidencia %1 de %2</translation>
     </message>
 </context>
 <context>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="44"/>
         <source>%1 line(s) of code collapsed</source>
-        <translation type="unfinished"/>
+        <translation>%1 línea(s) de código contraída(s)</translation>
     </message>
 </context>
 <context>
@@ -857,7 +857,7 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="211"/>
         <source>Save aborted: editor is closing</source>
-        <translation type="unfinished"/>
+        <translation>Guardado abortado: el editor se está cerrando</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="230"/>
