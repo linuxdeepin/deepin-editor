@@ -181,12 +181,12 @@
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="41"/>
         <source>Copy code</source>
-        <translation type="unfinished"/>
+        <translation>Copiar código</translation>
     </message>
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="42"/>
         <source>Expand</source>
-        <translation type="unfinished"/>
+        <translation>Expandir</translation>
     </message>
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="44"/>
@@ -1191,7 +1191,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="545"/>
         <source>View Mode</source>
-        <translation type="unfinished"/>
+        <translation>Modo de visualización</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3529"/>
