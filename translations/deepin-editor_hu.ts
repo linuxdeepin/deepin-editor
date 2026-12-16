@@ -100,7 +100,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>A fájl érvénytelen karaktereket (NUL) tartalmaz. Az előnézeti mód csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
@@ -770,42 +770,42 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>A fájl elérési útja üres</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem elég memória a dokumentum tartalmának betöltéséhez</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem elég memória a kódolási átalakításhoz</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>A kódolási átalakítás meghiúsult</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Az átalakított tartalom üres</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>A memóriaelosztás meghiúsult</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiba történt: %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>Ismeretlen hiba történt</translation>
     </message>
 </context>
 <context>
@@ -1136,7 +1136,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem észlelhető hangkimeneti eszköz. Győződjön meg arról, hogy a hangszórók vagy fejhallgató megfelelően csatlakoztatva van-e, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,13 +1144,13 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Először telepítse a UOS AI-t az alkalmazásboltból.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem észlelhető hangbemeneti eszköz. Győződjön meg arról, hogy a hangszórók vagy fejhallgató megfelelően csatlakoztatva van-e, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Szerkesztés mindenképp</translation>
     </message>
 </context>
 <context>
@@ -1310,27 +1310,27 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Érvénytelen karaktereket észlelt a(z) "%1" mentésekor</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha erőltetve menti ezt a fájlt, a fájl megsérülhet. Mégis menti?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Ne mentse</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>Mentés másként</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Mentés mindenképp</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
@@ -1353,7 +1353,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Előnézeti módban nem menthető eredeti fájlként. Válasszon másik útvonalat.</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>

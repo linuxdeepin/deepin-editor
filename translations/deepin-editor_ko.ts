@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="42"/>
         <source>Loading:</source>
-        <translation type="unfinished"></translation>
+        <translation>로딩:</translation>
     </message>
 </context>
 <context>
@@ -100,12 +100,12 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>파일에 잘못된 문자(NUL)가 포함되어 있습니다. 미리보기 모드는 읽기 전용입니다.</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation type="unfinished"></translation>
+        <translation>파일을 읽을 수 없습니다. 너무 크거나 손상되었을 수 있습니다!</translation>
     </message>
 </context>
 <context>
@@ -152,17 +152,17 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="76"/>
         <source>Remember the last used path</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막으로 사용한 경로 기억</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="77"/>
         <source>Same path as the current file</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 파일과 동일한 경로</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="78"/>
         <source>Customize the default path</source>
-        <translation type="unfinished"></translation>
+        <translation>기본 경로 사용자 지정</translation>
     </message>
 </context>
 <context>
@@ -274,12 +274,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="27"/>
         <source>Increment font size</source>
-        <translation type="unfinished"></translation>
+        <translation>글꼴 크기 증가</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="28"/>
         <source>Decrement font size</source>
-        <translation type="unfinished"></translation>
+        <translation>글꼴 크기 감소</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="29"/>
@@ -304,12 +304,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
         <source>Find Next</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 찾기</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Find Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 찾기</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -619,22 +619,22 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="97"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>중간 마우스 버튼을 눌러 붙여넣기</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>시작</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Reopen last closed tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막으로 닫은 탭 다시 열기</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
         <source>Open/Save Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>설정 열기/저장</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="104"/>
@@ -654,17 +654,17 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
         <source>Show bookmarks icon</source>
-        <translation type="unfinished"></translation>
+        <translation>책갈피 아이콘 표시</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Show whitespaces and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>공백과 탭 표시</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
         <source>Highlight current line</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 줄 강조</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
@@ -674,87 +674,87 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="113"/>
         <source>Unicode</source>
-        <translation type="unfinished"></translation>
+        <translation>유니코드</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="114"/>
         <source>WesternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>서유럽</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="115"/>
         <source>CentralEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>중앙유럽</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="116"/>
         <source>Baltic</source>
-        <translation type="unfinished"></translation>
+        <translation>발트어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>Cyrillic</source>
-        <translation type="unfinished"></translation>
+        <translation>키릴 문자</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>Arabic</source>
-        <translation type="unfinished"></translation>
+        <translation>아랍어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="123"/>
         <source>Celtic</source>
-        <translation type="unfinished"></translation>
+        <translation>켈트어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
         <source>SouthEasternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>남동유럽</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
         <source>Greek</source>
-        <translation type="unfinished"></translation>
+        <translation>그리스어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="120"/>
         <source>Hebrew</source>
-        <translation type="unfinished"></translation>
+        <translation>히브리어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>ChineseSimplified</source>
-        <translation type="unfinished"></translation>
+        <translation>중국어(간체)</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="126"/>
         <source>ChineseTraditional</source>
-        <translation type="unfinished"></translation>
+        <translation>중국어(전통)</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>Japanese</source>
-        <translation type="unfinished"></translation>
+        <translation>일본어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>Korean</source>
-        <translation type="unfinished"></translation>
+        <translation>한국어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
         <source>Thai</source>
-        <translation type="unfinished"></translation>
+        <translation>태국어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="121"/>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation>터키어</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>Vietnamese</source>
-        <translation type="unfinished"></translation>
+        <translation>베트남어</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="849"/>
@@ -770,42 +770,42 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 경로가 비어 있습니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>문서 내용을 로드하기에 메모리가 부족합니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>인코딩 변환에 메모리가 부족합니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>인코딩 변환에 실패했습니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>변환된 내용이 비어 있습니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>메모리 할당에 실패했습니다</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>오류가 발생했습니다: %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>알 수 없는 오류가 발생했습니다</translation>
     </message>
 </context>
 <context>
@@ -880,7 +880,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="412"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation type="unfinished"></translation>
+        <translation>이 단축키는 시스템 단축키 %1와 충돌합니다</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="414"/>
@@ -892,7 +892,7 @@
         <location filename="../src/common/settings.cpp" line="578"/>
         <location filename="../src/common/settings.cpp" line="586"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation type="unfinished"></translation>
+        <translation>단축키 %1이 잘못되었습니다. 다른 단축키를 설정하십시오.</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="613"/>
@@ -907,7 +907,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="616"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>승인</translation>
     </message>
 </context>
 <context>
@@ -1054,7 +1054,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="305"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>북마크 추가</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="306"/>
@@ -1064,12 +1064,12 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="307"/>
         <source>Previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>이전 책갈피</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="308"/>
         <source>Next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 책갈피</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="309"/>
@@ -1130,13 +1130,13 @@
         <location filename="../src/editor/dtextedit.cpp" line="2775"/>
         <location filename="../src/editor/dtextedit.cpp" line="2777"/>
         <source>Copy failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>복사 실패: 메모리가 부족합니다</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 출력 장치가 감지되지 않았습니다. 스피커 또는 헤드폰이 올바르게 연결되어 있는지 확인한 후 다시 시도하세요.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,19 +1144,19 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>먼저 앱 스토어에서 UOS AI를 설치하세요.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 입력 장치가 감지되지 않았습니다. 스피커 또는 헤드폰이 올바르게 연결되어 있는지 확인한 후 다시 시도하세요.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
         <location filename="../src/editor/dtextedit.cpp" line="2945"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation type="unfinished"></translation>
+        <translation>열 모드에서 편집하려면 ALT를 누르고 줄을 클릭하십시오</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="394"/>
@@ -1207,7 +1207,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="2789"/>
         <location filename="../src/editor/dtextedit.cpp" line="2791"/>
         <source>Paste failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>붙여넣기 실패: 메모리가 부족합니다</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3922"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>계속 편집</translation>
     </message>
 </context>
 <context>
@@ -1310,27 +1310,27 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1"을(를) 저장하는 중 잘못된 문자가 감지되었습니다</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>이 파일을 강제로 저장하면 파일이 손상될 수 있습니다. 계속 저장하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>저장하지 않기</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 이름으로 저장</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>계속 저장</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
@@ -1353,7 +1353,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>미리보기 모드에서는 원본 파일로 저장할 수 없습니다. 다른 경로를 선택하세요.</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>
