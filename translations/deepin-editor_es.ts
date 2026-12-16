@@ -1209,7 +1209,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
         <location filename="../src/editor/dtextedit.cpp" line="9272"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se ha detectado ningún dispositivo de salida de audio. Asegúrate de que tus altavoces o auriculares estén conectados correctamente y vuelve a intentarlo.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
@@ -1309,7 +1309,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="32"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"/>
+        <translation>Editar de todos modos</translation>
     </message>
 </context>
 <context>
