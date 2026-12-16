@@ -64,7 +64,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="602"/>
         <source>Do you want to save this file?</source>
-        <translation>Vill du spara denna filen?</translation>
+        <translation>Vill du spara den här filen?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="439"/>
@@ -86,7 +86,7 @@
         <location filename="../src/editor/editwrapper.cpp" line="348"/>
         <location filename="../src/editor/editwrapper.cpp" line="724"/>
         <source>You do not have permission to save %1</source>
-        <translation>Du har ej behörighet för att spara %1</translation>
+        <translation>Du saknar behörighet att spara %1</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1016"/>
@@ -101,7 +101,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1851"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation>Filen kan inte läsas, den kan vara för stor eller ha skadats!</translation>
+        <translation>Filen kan inte läsas. Den kan vara för stor eller skadad!</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="2152"/>
@@ -158,7 +158,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="13"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation>Textredigerare är ett kraftfullt verktyg för att visa och redigera textfiler.</translation>
+        <translation>Textredigeraren är ett verktyg för att visa och redigera textfiler.</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="35"/>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../src/editor/markdown/markdownbridge.h" line="44"/>
         <source>%1 line(s) of code collapsed</source>
-        <translation>%1 kodrad(er) är hopfällda</translation>
+        <translation>%1 kodrader är hopfällda</translation>
     </message>
 </context>
 <context>
@@ -204,7 +204,7 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="98"/>
         <source>Same path as the current file</source>
-        <translation>Samma sökväg som den aktuella filen</translation>
+        <translation>Samma sökväg som för den aktuella filen</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="99"/>
@@ -238,17 +238,17 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="13"/>
         <source>Font Style</source>
-        <translation>Fontstil</translation>
+        <translation>Teckensnittsstil</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="14"/>
         <source>Font</source>
-        <translation>Typsnitt</translation>
+        <translation>Teckensnitt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="15"/>
         <source>Font Size</source>
-        <translation>Fontstorlek</translation>
+        <translation>Teckenstorlek</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentmappning</translation>
+        <translation>Tangentlayout</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -331,7 +331,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="32"/>
         <source>Reset font size</source>
-        <translation>Återställ fontstorlek</translation>
+        <translation>Återställ teckenstorlek</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
@@ -341,7 +341,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Toggle fullscreen</source>
-        <translation>Växla fullskärm</translation>
+        <translation>Växla helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -461,7 +461,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="58"/>
         <source>Delete to end of line</source>
-        <translation>Radera till slutet av raden</translation>
+        <translation>Ta bort till radens slut</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="59"/>
@@ -521,7 +521,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="70"/>
         <source>Move to line indentation</source>
-        <translation>Flytta till radindrag</translation>
+        <translation>Flytta till radens indrag</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="71"/>
@@ -536,7 +536,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="73"/>
         <source>Capitalize</source>
-        <translation>Versal begynnelsebokstav</translation>
+        <translation>Inled med versal</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="74"/>
@@ -551,12 +551,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="76"/>
         <source>Forward over a pair</source>
-        <translation>Framåt över ett par</translation>
+        <translation>Flytta framåt över ett par</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="77"/>
         <source>Backward over a pair</source>
-        <translation>Bakåt över ett par</translation>
+        <translation>Flytta bakåt över ett par</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="78"/>
@@ -661,12 +661,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Tab width</source>
-        <translation>Tab bredd</translation>
+        <translation>Tabulatorbredd</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation>Klistra in genom att tryck på mittenmusknappen</translation>
+        <translation>Klistra in genom att klicka med mittenknappen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
@@ -676,12 +676,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="103"/>
         <source>Reopen last closed tabs</source>
-        <translation>Återöppna senaste stängda flikar</translation>
+        <translation>Öppna senast stängda flikar igen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Open/Save Settings</source>
-        <translation>Inställningar för öppna/spara</translation>
+        <translation>Inställningar för att öppna och spara</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
@@ -706,7 +706,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="111"/>
         <source>Show whitespaces and tabs</source>
-        <translation>Visa blanksteg och tabbar</translation>
+        <translation>Visa blanksteg och tabulatorer</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="112"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>SouthEasternEuropean</source>
-        <translation>Sydöst europeisk</translation>
+        <translation>Sydösteuropeisk</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
@@ -771,22 +771,22 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>ChineseSimplified</source>
-        <translation>Förenklad kinesisk</translation>
+        <translation>Förenklad kinesiska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>ChineseTraditional</source>
-        <translation>Traditionell kinesisk</translation>
+        <translation>Traditionell kinesiska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="130"/>
         <source>Japanese</source>
-        <translation>Japansk</translation>
+        <translation>Japanska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="131"/>
         <source>Korean</source>
-        <translation>Koreansk</translation>
+        <translation>Koreanska</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
@@ -801,7 +801,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="132"/>
         <source>Vietnamese</source>
-        <translation>Vietnamesisk</translation>
+        <translation>Vietnamesiska</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="1046"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudingång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutgång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -842,12 +842,12 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="182"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation>Otillräckligt minne för kodningskonvertering</translation>
+        <translation>Minnet räcker inte för att konvertera kodningen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="188"/>
         <source>Encoding conversion failed</source>
-        <translation>Kodningskonverteringen misslyckades</translation>
+        <translation>Konverteringen av kodningen misslyckades</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="194"/>
@@ -937,7 +937,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
         <source>Maximum</source>
-        <translation>Maximerat</translation>
+        <translation>Maximalt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="155"/>
@@ -947,12 +947,12 @@
     <message>
         <location filename="../src/common/settings.cpp" line="502"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation>Den här genvägen står i konflikt med systemgenvägen %1</translation>
+        <translation>Den här genvägen krockar med systemgenvägen %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen omedelbart</translation>
+        <translation>Den här genvägen krockar med %1. Klicka på Ersätt för att aktivera den omedelbart</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
@@ -1070,7 +1070,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="408"/>
         <source>Go to Line</source>
-        <translation>Gå till Rad</translation>
+        <translation>Gå till rad</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="417"/>
@@ -1080,7 +1080,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="419"/>
         <source>Exit fullscreen</source>
-        <translation>Stäng fullskärm</translation>
+        <translation>Lämna helskärmsläget</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="421"/>
@@ -1209,18 +1209,18 @@
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
         <location filename="../src/editor/dtextedit.cpp" line="9272"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera att högtalarna eller hörlurarna är korrekt anslutna och försök igen.</translation>
+        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera att mikrofonen är korrekt ansluten och försök igen.</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
         <source>Change Case</source>
-        <translation>Versaler/Gemener</translation>
+        <translation>Ändra skiftläge</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="411"/>
@@ -1250,7 +1250,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="539"/>
         <source>Capitalize</source>
-        <translation>Versal begynnelsebokstav</translation>
+        <translation>Inled med versal</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="111"/>
@@ -1260,7 +1260,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1508"/>
         <source>Selected line(s) copied</source>
-        <translation>Markerade rad(er) kopierade</translation>
+        <translation>Markerade rader kopierade</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1515"/>
@@ -1270,7 +1270,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
         <source>Selected line(s) clipped</source>
-        <translation>Markerade rad(er) utklippta</translation>
+        <translation>Markerade rader utklippta</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1557"/>
@@ -1281,7 +1281,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
         <location filename="../src/editor/dtextedit.cpp" line="3551"/>
         <source>Paste failed: not enough memory</source>
-        <translation>Inklistring misslyckades: slut på minne</translation>
+        <translation>Inklistringen misslyckades: slut på minne</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4880"/>
@@ -1349,7 +1349,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="555"/>
         <source>Switch theme</source>
-        <translation>Byta tema</translation>
+        <translation>Byt tema</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="557"/>
@@ -1366,7 +1366,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="724"/>
         <source>You do not have permission to open %1</source>
-        <translation>Du har ej behörighet för att öppna %1</translation>
+        <translation>Du saknar behörighet att öppna %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="778"/>
@@ -1379,12 +1379,12 @@
         <location filename="../src/widgets/window.cpp" line="1055"/>
         <location filename="../src/widgets/window.cpp" line="3247"/>
         <source>Do you want to save this file?</source>
-        <translation>Vill du spara denna filen?</translation>
+        <translation>Vill du spara den här filen?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1469"/>
         <source>You do not have permission to save %1</source>
-        <translation>Du har ej behörighet för att spara %1</translation>
+        <translation>Du saknar behörighet att spara %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1441"/>
@@ -1453,7 +1453,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1395"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation>Om du tvingar fram sparning av filen kan den skadas. Vill du ändå spara?</translation>
+        <translation>Om du tvingar fram att filen sparas kan den skadas. Vill du ändå spara?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1399"/>
