@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"/>
+        <translation>No se ha detectado ningún dispositivo de entrada de audio. Asegúrate de que tus altavoces o auriculares estén conectados correctamente y vuelve a intentarlo.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
@@ -1453,7 +1453,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1395"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"/>
+        <translation>Si fuerzas el guardado de este archivo, es posible que este se corrompa. ¿Aun desea guardarlo?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1399"/>
