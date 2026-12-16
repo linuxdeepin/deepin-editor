@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="42"/>
         <source>Loading:</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड हो रहा है:</translation>
     </message>
 </context>
 <context>
@@ -100,12 +100,12 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ाइल में अमान्य वर्ण (NUL) हैं। पूर्वावलोकन मोड केवल-पढ़ने के लिए है।</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation type="unfinished"></translation>
+        <translation>फाइल पढ़ा नहीं जा सकता है, जो कि या तो बहुत बड़ी हो सकती है या क्षतिपूर्ति की गई हो सकती है!</translation>
     </message>
 </context>
 <context>
@@ -152,17 +152,17 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="76"/>
         <source>Remember the last used path</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछले उपयोग किए गए पथ को याद रखें</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="77"/>
         <source>Same path as the current file</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान फाइल के समान पथ</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="78"/>
         <source>Customize the default path</source>
-        <translation type="unfinished"></translation>
+        <translation>डिफ़ॉल्ट पथ को संसाधित करें</translation>
     </message>
 </context>
 <context>
@@ -304,12 +304,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
         <source>Find Next</source>
-        <translation type="unfinished"></translation>
+        <translation>अगला खोजें</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Find Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछला खोजें</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -619,22 +619,22 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="97"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>मध्य माउस बटन दबाकर पेस्ट करें</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टार्टअप</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Reopen last closed tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>पिछले बंद टैब को पुनः खोलें</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
         <source>Open/Save Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग खोलें/संचित करें</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="104"/>
@@ -770,42 +770,42 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>फाइल पथ खाली है</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>दस्तावेज़ सामग्री लोड करने के लिए कम मेमोरी</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>एन्कोडिंग परिवर्तन के लिए कम मेमोरी</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>एन्कोडिंग परिवर्तन विफल</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>परिवर्तित सामग्री खाली है</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी संग्रहण विफल</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>त्रुटि हुई: %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>अज्ञात त्रुटि हुई</translation>
     </message>
 </context>
 <context>
@@ -1130,13 +1130,13 @@
         <location filename="../src/editor/dtextedit.cpp" line="2775"/>
         <location filename="../src/editor/dtextedit.cpp" line="2777"/>
         <source>Copy failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>कॉपी विफल : अपर्याप्त मेमोरी</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई ऑडियो आउटपुट डिवाइस नहीं मिला। कृपया सुनिश्चित करें कि आपके स्पीकर या हेडफ़ोन ठीक से कनेक्ट हैं और फिर से प्रयास करें।</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,13 +1144,13 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>कृपया पहले ऐप स्टोर से UOS AI इंस्टॉल करें।</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई ऑडियो इनपुट डिवाइस नहीं मिला। कृपया सुनिश्चित करें कि आपके स्पीकर या हेडफ़ोन ठीक से कनेक्ट हैं और फिर से प्रयास करें।</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
@@ -1207,7 +1207,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="2789"/>
         <location filename="../src/editor/dtextedit.cpp" line="2791"/>
         <source>Paste failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>लेख विफल : अपर्याप्त मेमोरी</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3922"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर भी संपादित करें</translation>
     </message>
 </context>
 <context>
@@ -1310,27 +1310,27 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" सहेजते समय अमान्य वर्ण मिले</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>यदि आप इस फ़ाइल को बलपूर्वक सहेजते हैं, तो फ़ाइल दूषित हो सकती है। क्या आप फिर भी सहेजना चाहते हैं?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>सहेजें नहीं</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>इस रूप में सहेजें</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>फिर भी सहेजें</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
@@ -1353,7 +1353,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>पूर्वावलोकन मोड में मूल फ़ाइल के रूप में सहेजा नहीं जा सकता। कृपया कोई अन्य पथ चुनें।</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>

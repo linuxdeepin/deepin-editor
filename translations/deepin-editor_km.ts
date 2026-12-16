@@ -6,22 +6,22 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="29"/>
         <source>Row</source>
-        <translation type="unfinished"></translation>
+        <translation>ជួរ</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="30"/>
         <source>Column</source>
-        <translation type="unfinished"></translation>
+        <translation>ជួរឈរ</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="31"/>
         <source>Characters %1</source>
-        <translation type="unfinished"></translation>
+        <translation>តួអក្សរ %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="42"/>
         <source>Loading:</source>
-        <translation type="unfinished"></translation>
+        <translation>កំពុងផ្ទុក៖</translation>
     </message>
 </context>
 <context>
@@ -31,7 +31,7 @@
         <location filename="../src/widgets/ddropdownmenu.cpp" line="349"/>
         <location filename="../src/widgets/ddropdownmenu.cpp" line="354"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>ទទេ</translation>
     </message>
 </context>
 <context>
@@ -42,70 +42,70 @@
         <location filename="../src/editor/editwrapper.cpp" line="450"/>
         <location filename="../src/editor/editwrapper.cpp" line="699"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="445"/>
         <source>Do you want to save this file?</source>
-        <translation type="unfinished"></translation>
+        <translation>តើអ្នកចង់រក្សាទុកឯកសារនេះដែរឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="318"/>
         <location filename="../src/editor/editwrapper.cpp" line="448"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="315"/>
         <source>Encoding changed. Do you want to save the file now?</source>
-        <translation type="unfinished"></translation>
+        <translation>ការអ៊ិនកូដបានផ្លាស់ប្តូរ។ តើអ្នកចង់រក្សាទុកឯកសារឥឡូវនេះដែរឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="449"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនរក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="240"/>
         <location filename="../src/editor/editwrapper.cpp" line="543"/>
         <source>You do not have permission to save %1</source>
-        <translation type="unfinished"></translation>
+        <translation>អ្នកមិនមានសិទ្ធិរក្សាទុក %1 ទេ</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="786"/>
         <source>File removed on the disk. Save it now?</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារត្រូវបានលុបចេញពីឌីស។ រក្សាទុកវាឥឡូវនេះឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="791"/>
         <source>File has changed on disk. Reload?</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារបានផ្លាស់ប្តូរនៅលើឌីស។ ផ្ទុកឡើងវិញឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="821"/>
         <location filename="../src/widgets/bottombar.cpp" line="72"/>
         <source>INSERT</source>
-        <translation type="unfinished"></translation>
+        <translation>បញ្ចូល</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="824"/>
         <source>OVERWRITE</source>
-        <translation type="unfinished"></translation>
+        <translation>សរសេរជាន់លើ</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="827"/>
         <source>R/O</source>
-        <translation type="unfinished"></translation>
+        <translation>R/O</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនអាចអានឯកសារបានទេ វាអាចធំពេក ឬខូចខាត!</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារមានតួអក្សរមិនត្រឹមត្រូវ (NUL)។ របៀបមើលជាមុនគឺអានតែប៉ុណ្ណោះ។</translation>
     </message>
 </context>
 <context>
@@ -113,17 +113,17 @@
     <message>
         <location filename="../src/controls/findbar.cpp" line="32"/>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរក</translation>
     </message>
     <message>
         <location filename="../src/controls/findbar.cpp" line="34"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>មុន</translation>
     </message>
     <message>
         <location filename="../src/controls/findbar.cpp" line="35"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាប់</translation>
     </message>
 </context>
 <context>
@@ -131,7 +131,7 @@
     <message>
         <location filename="../src/controls/jumplinebar.cpp" line="44"/>
         <source>Go to Line: </source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅកាន់បន្ទាត់៖ </translation>
     </message>
 </context>
 <context>
@@ -139,12 +139,12 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="11"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្មវិធីនិពន្ធអក្សរ គឺជាឧបករណ៍ដ៏មានឥទ្ធិពលសម្រាប់មើល និងកែសម្រួលឯកសារអក្សរ។</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="22"/>
         <source>Text Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្មវិធីនិពន្ធអក្សរ</translation>
     </message>
 </context>
 <context>
@@ -152,17 +152,17 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="76"/>
         <source>Remember the last used path</source>
-        <translation type="unfinished"></translation>
+        <translation>ចងចាំផ្លូវដែលបានប្រើចុងក្រោយ</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="77"/>
         <source>Same path as the current file</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវដូចឯកសារបច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="78"/>
         <source>Customize the default path</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរផ្លូវលំនាំដើមតាមតម្រូវការ</translation>
     </message>
 </context>
 <context>
@@ -170,7 +170,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="19"/>
         <source>Text Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្មវិធីនិពន្ធអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="257"/>
@@ -181,631 +181,631 @@
         <location filename="../src/widgets/window.cpp" line="1452"/>
         <location filename="../src/widgets/window.cpp" line="1467"/>
         <source>Encoding</source>
-        <translation type="unfinished"></translation>
+        <translation>កំណត់​ត្រារាង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="9"/>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>មូលដ្ឋាន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="10"/>
         <source>Font Style</source>
-        <translation type="unfinished"></translation>
+        <translation>រចនាប័ទ្មពុម្ពអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="11"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>ពុម្ពអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="12"/>
         <source>Font Size</source>
-        <translation type="unfinished"></translation>
+        <translation>ទំហំពុម្ពអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="13"/>
         <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវកាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="14"/>
         <location filename="../src/controls/settingsdialog.cpp" line="15"/>
         <source>Keymap</source>
-        <translation type="unfinished"></translation>
+        <translation>ផែនទីគ្រាប់ចុច</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
         <location filename="../src/controls/settingsdialog.cpp" line="94"/>
         <location filename="../src/widgets/window.cpp" line="2210"/>
         <source>Window</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្អួច</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <source>New tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្ទាំងថ្មី</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>New window</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្អួចថ្មី</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="20"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកជា</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="21"/>
         <source>Next tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្ទាំងបន្ទាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="22"/>
         <source>Previous tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្ទាំងមុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="23"/>
         <source>Close tab</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="24"/>
         <source>Close other tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំងផ្សេងទៀត</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="25"/>
         <source>Restore tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្ដារផ្ទាំងឡើងវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="26"/>
         <source>Open file</source>
-        <translation type="unfinished"></translation>
+        <translation>បើក​ឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="27"/>
         <source>Increment font size</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្កើនទំហំពុម្ពអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="28"/>
         <source>Decrement font size</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថយទំហំពុម្ពអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="29"/>
         <source>Reset font size</source>
-        <translation type="unfinished"></translation>
+        <translation>កំណត់ទំហំពុម្ពអក្សរឡើងវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="30"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួយ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="31"/>
         <source>Toggle fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទ/បើកពេញអេក្រង់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="32"/>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
         <source>Find Next</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរកបន្ទាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Find Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរកមុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="36"/>
         <source>Go to line</source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅកាន់បន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="37"/>
         <source>Save cursor position</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកទីតាំងខឺរ៉េ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="38"/>
         <source>Reset cursor position</source>
-        <translation type="unfinished"></translation>
+        <translation>កំណត់ទីតាំងខឺរ៉េឡើងវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="39"/>
         <source>Exit</source>
-        <translation type="unfinished"></translation>
+        <translation>ចាកចេញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="40"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្ហាញផ្លូវកាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="41"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>បោះពុម្ព</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="42"/>
         <source>Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្មវិធីនិពន្ធ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="43"/>
         <source>Increase indent</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្កើនការចូលបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="44"/>
         <source>Decrease indent</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថយការចូលបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="45"/>
         <source>Forward character</source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅមុខមួយតួអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="46"/>
         <source>Backward character</source>
-        <translation type="unfinished"></translation>
+        <translation>ថយក្រោយមួយតួអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="47"/>
         <source>Forward word</source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅមុខមួយពាក្យ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="48"/>
         <source>Backward word</source>
-        <translation type="unfinished"></translation>
+        <translation>ថយក្រោយមួយពាក្យ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="49"/>
         <source>Next line</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់បន្ទាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="50"/>
         <source>Previous line</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់មុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="51"/>
         <source>New line</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់ថ្មី</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="52"/>
         <source>New line above</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់ថ្មីខាងលើ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="53"/>
         <source>New line below</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់ថ្មីខាងក្រោម</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="54"/>
         <source>Duplicate line</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្ទួនបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="55"/>
         <source>Delete to end of line</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបរហូតដល់ចុងបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="56"/>
         <source>Delete current line</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបបន្ទាត់បច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="57"/>
         <source>Swap line up</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់បន្ទាត់ឡើងលើ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="58"/>
         <source>Swap line down</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់បន្ទាត់ចុះក្រោម</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="59"/>
         <source>Scroll up one line</source>
-        <translation type="unfinished"></translation>
+        <translation>រំកិលឡើងមួយបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="60"/>
         <source>Scroll down one line</source>
-        <translation type="unfinished"></translation>
+        <translation>រំកិលចុះមួយបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="61"/>
         <source>Page up</source>
-        <translation type="unfinished"></translation>
+        <translation>ទំនើបទៅក្រោយ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="62"/>
         <source>Page down</source>
-        <translation type="unfinished"></translation>
+        <translation>ទំនើបទៅមុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="63"/>
         <source>Move to end of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅចុងបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="64"/>
         <source>Move to start of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅដើមបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="65"/>
         <source>Move to end of text</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅចុងអត្ថបទ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="66"/>
         <source>Move to start of text</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅដើមអត្ថបទ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="67"/>
         <source>Move to line indentation</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅការចូលបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="68"/>
         <source>Upper case</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរធំ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="69"/>
         <source>Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរតូច</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="70"/>
         <source>Capitalize</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរធំដំបូង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="71"/>
         <source>Delete backward word</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបពាក្យថយក្រោយ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="72"/>
         <source>Delete forward word</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបពាក្យទៅមុខ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="73"/>
         <source>Forward over a pair</source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅមុខឆ្លងកាត់គូ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="74"/>
         <source>Backward over a pair</source>
-        <translation type="unfinished"></translation>
+        <translation>ថយក្រោយឆ្លងកាត់គូ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="75"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>ជ្រើស​យក​ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="76"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ចម្លង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="77"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>កាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="78"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទភ្ជាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="79"/>
         <source>Transpose character</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរទីតាំងតួអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="80"/>
         <source>Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្គាល់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="81"/>
         <source>Unmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈប់សម្គាល់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="82"/>
         <source>Copy line</source>
-        <translation type="unfinished"></translation>
+        <translation>ចម្លងបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="83"/>
         <source>Cut line</source>
-        <translation type="unfinished"></translation>
+        <translation>កាត់បន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="84"/>
         <source>Merge lines</source>
-        <translation type="unfinished"></translation>
+        <translation>បញ្ចូលបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="85"/>
         <source>Read-Only mode</source>
-        <translation type="unfinished"></translation>
+        <translation>របៀបអានតែប៉ុណ្ណោះ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="86"/>
         <source>Add comment</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថែមមតិយោបល់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="87"/>
         <source>Remove comment</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបមតិយោបល់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="88"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនធ្វើវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="89"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>ធ្វើវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="90"/>
         <source>Add/Remove bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថែម/លុបចំណាំ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="91"/>
         <source>Move to previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅចំណាំមុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="92"/>
         <source>Move to next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លាស់ទីទៅចំណាំបន្ទាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="93"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្រិតខ្ពស់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="95"/>
         <source>Window size</source>
-        <translation type="unfinished"></translation>
+        <translation>ទំហំបង្អួច</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="96"/>
         <source>Tab width</source>
-        <translation type="unfinished"></translation>
+        <translation>ទទឹងផ្ទាំង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="97"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទភ្ជាប់ដោយចុចប៊ូតុងកណ្ដាលរបស់កណ្ដុរ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>ពេលចាប់ផ្ដើម</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Reopen last closed tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>បើកផ្ទាំងដែលបានបិទចុងក្រោយឡើងវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
         <source>Open/Save Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ការកំណត់បើក/រក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="104"/>
         <source>Word wrap</source>
-        <translation type="unfinished"></translation>
+        <translation>បត់ពាក្យ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Code folding flag</source>
-        <translation type="unfinished"></translation>
+        <translation>ទង់បត់កូដ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="106"/>
         <source>Show line numbers</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្ហាញលេខបន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
         <source>Show bookmarks icon</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្ហាញរូបតំណាងចំណាំ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Show whitespaces and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្ហាញចន្លោះ និងផ្ទាំង</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
         <source>Highlight current line</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្លិចបន្ទាត់បច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
         <source>Color mark</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្គាល់ពណ៌</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="113"/>
         <source>Unicode</source>
-        <translation type="unfinished"></translation>
+        <translation>យូនីកូដ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="114"/>
         <source>WesternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>អឺរ៉ុបខាងលិច</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="115"/>
         <source>CentralEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>អឺរ៉ុបកណ្តាល</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="116"/>
         <source>Baltic</source>
-        <translation type="unfinished"></translation>
+        <translation>បាល់ទិក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>Cyrillic</source>
-        <translation type="unfinished"></translation>
+        <translation>ស៊ីរីលិក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>Arabic</source>
-        <translation type="unfinished"></translation>
+        <translation>អារ៉ាប់</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="123"/>
         <source>Celtic</source>
-        <translation type="unfinished"></translation>
+        <translation>សែលទិក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
         <source>SouthEasternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>អឺរ៉ុបអាគ្នេយ៍</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
         <source>Greek</source>
-        <translation type="unfinished"></translation>
+        <translation>ក្រិក</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="120"/>
         <source>Hebrew</source>
-        <translation type="unfinished"></translation>
+        <translation>ហេប្រ៊ូ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>ChineseSimplified</source>
-        <translation type="unfinished"></translation>
+        <translation>ចិនសាមញ្ញ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="126"/>
         <source>ChineseTraditional</source>
-        <translation type="unfinished"></translation>
+        <translation>ចិនប្រពៃណី</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>Japanese</source>
-        <translation type="unfinished"></translation>
+        <translation>ជប៉ុន</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>Korean</source>
-        <translation type="unfinished"></translation>
+        <translation>កូរ៉េ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
         <source>Thai</source>
-        <translation type="unfinished"></translation>
+        <translation>ថៃ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="121"/>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation>ទួរគី</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>Vietnamese</source>
-        <translation type="unfinished"></translation>
+        <translation>វៀតណាម</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="849"/>
         <source>File not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារមិនបានរក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1453"/>
         <location filename="../src/widgets/window.cpp" line="1468"/>
         <source>Line Endings</source>
-        <translation type="unfinished"></translation>
+        <translation>ចុងបញ្ចប់បន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវឯកសារគឺទទេ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>អង្គចងចាំមិនគ្រប់គ្រាន់ដើម្បីផ្ទុកខ្លឹមសារឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>អង្គចងចាំមិនគ្រប់គ្រាន់សម្រាប់ការបំលែងការអ៊ិនកូដ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបំលែងការអ៊ិនកូដបានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>ខ្លឹមសារបំលែងគឺទទេ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបម្រុងអង្គចងចាំបានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>កំហុសបានកើតឡើង៖ %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>កំហុសមិនស្គាល់បានកើតឡើង</translation>
     </message>
 </context>
 <context>
@@ -813,32 +813,32 @@
     <message>
         <location filename="../src/controls/replacebar.cpp" line="31"/>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរក</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="33"/>
         <source>Replace With</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួសដោយ</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="35"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="36"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>រុញ</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="37"/>
         <source>Replace Rest</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួសដែលនៅសល់</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="38"/>
         <source>Replace All</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួសទាំងអស់</translation>
     </message>
 </context>
 <context>
@@ -847,7 +847,7 @@
         <location filename="../third/libiconv-1.16/src/iconv.c" line="103"/>
         <source></source>
         <comment>The first line of the short usage message.</comment>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -855,59 +855,59 @@
     <message>
         <location filename="../src/common/settings.cpp" line="117"/>
         <source>Standard</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្តង់ដារ</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="117"/>
         <source>Customize</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរតាមតម្រូវការ</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="130"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ធម្មតា</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="130"/>
         <source>Maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>អតិបរមា</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="130"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ពេញ​អេក្រង់</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="412"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវកាត់នេះប្រឈមនឹងផ្លូវកាត់ប្រព័ន្ធ %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="414"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវកាត់នេះប្រឈមនឹង %1 សូមចុចលើ ជំនួស ដើម្បីឱ្យផ្លូវកាត់នេះមានប្រសិទ្ធភាពភ្លាមៗ</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="570"/>
         <location filename="../src/common/settings.cpp" line="578"/>
         <location filename="../src/common/settings.cpp" line="586"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្លូវកាត់ %1 មិនត្រឹមត្រូវ សូមកំណត់ផ្សេងទៀត។</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="613"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="614"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="616"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>យល់ព្រម</translation>
     </message>
 </context>
 <context>
@@ -915,7 +915,7 @@
     <message>
         <location filename="../src/startmanager.cpp" line="352"/>
         <source>Untitled %1</source>
-        <translation type="unfinished"></translation>
+        <translation>គ្មានចំណងជើង %1</translation>
     </message>
 </context>
 <context>
@@ -923,32 +923,32 @@
     <message>
         <location filename="../src/controls/tabbar.cpp" line="554"/>
         <source>Close tab</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំង</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="555"/>
         <source>Close other tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំងផ្សេងទៀត</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="556"/>
         <source>More options</source>
-        <translation type="unfinished"></translation>
+        <translation>ជម្រើសច្រើនទៀត</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="557"/>
         <source>Close tabs to the left</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំងនៅខាងឆ្វេង</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="558"/>
         <source>Close tabs to the right</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំងនៅខាងស្តាំ</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="559"/>
         <source>Close unmodified tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទផ្ទាំងដែលមិនបានកែប្រែ</translation>
     </message>
 </context>
 <context>
@@ -956,187 +956,187 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="285"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនធ្វើវិញ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="286"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>ធ្វើវិញ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="287"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>កាត់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="288"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ចម្លង</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="289"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទភ្ជាប់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="290"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>លុប</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="291"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>ជ្រើស​យក​ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="292"/>
         <location filename="../src/widgets/window.cpp" line="512"/>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>ស្វែងរក</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="293"/>
         <location filename="../src/widgets/window.cpp" line="513"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="294"/>
         <source>Go to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ទៅកាន់បន្ទាត់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="295"/>
         <source>Turn on Read-Only mode</source>
-        <translation type="unfinished"></translation>
+        <translation>បើករបៀបអានតែប៉ុណ្ណោះ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="296"/>
         <source>Turn off Read-Only mode</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទរបៀបអានតែប៉ុណ្ណោះ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="297"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ពេញ​អេក្រង់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="298"/>
         <source>Exit fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ចាកចេញពីពេញអេក្រង់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="299"/>
         <source>Display in file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្ហាញនៅក្នុងម៉ាស៊ីនបម្រើឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="300"/>
         <location filename="../src/editor/dtextedit.cpp" line="351"/>
         <source>Add Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថែមមតិយោបល់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="301"/>
         <source>Text to Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>អត្ថបទទៅជាសំដី</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="302"/>
         <source>Speech to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>សំដីទៅជាអត្ថបទ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="304"/>
         <source>Column Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>របៀបជួរឈរ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="305"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថែមចំណាំ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="306"/>
         <source>Remove Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបចំណាំ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="307"/>
         <source>Previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ចំណាំមុន</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="308"/>
         <source>Next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ចំណាំបន្ទាប់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="309"/>
         <source>Remove All Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបចំណាំទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="310"/>
         <source>Fold All</source>
-        <translation type="unfinished"></translation>
+        <translation>បត់ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="311"/>
         <source>Fold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>បត់កម្រិតបច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="312"/>
         <source>Unfold All</source>
-        <translation type="unfinished"></translation>
+        <translation>លាតទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="313"/>
         <source>Unfold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>លាតកម្រិតបច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="318"/>
         <source>Color Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្គាល់ពណ៌</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="322"/>
         <source>Clear All Marks</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្អាតសម្គាល់ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="323"/>
         <source>Clear Last Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្អាតសម្គាល់ចុងក្រោយ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="332"/>
         <source>Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្គាល់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="344"/>
         <source>Mark All</source>
-        <translation type="unfinished"></translation>
+        <translation>សម្គាល់ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="352"/>
         <source>Remove Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>លុបមតិយោបល់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2775"/>
         <location filename="../src/editor/dtextedit.cpp" line="2777"/>
         <source>Copy failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ចម្លងបានបរាជ័យ៖ អង្គចងចាំមិនគ្រប់គ្រាន់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>រកមិនឃើញឧបករណ៍បញ្ចេញសំឡេងទេ។ សូមប្រាកដថាវាចារ ឬកាសរបស់អ្នកបានដោតត្រឹមត្រូវ ហើយព្យាយាមម្ដងទៀត។</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,75 +1144,75 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>សូមដំឡើង UOS AI ពីហាងកម្មវិធីជាមុនសិន។</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>រកមិនឃើញឧបករណ៍បញ្ចូលសំឡេងទេ។ សូមប្រាកដថាវាចារ ឬកាសរបស់អ្នកបានដោតត្រឹមត្រូវ ហើយព្យាយាមម្ដងទៀត។</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
         <location filename="../src/editor/dtextedit.cpp" line="2945"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation type="unfinished"></translation>
+        <translation>សូមចុច ALT ហើយចុចលើបន្ទាត់ដើម្បីកែសម្រួលក្នុងរបៀបជួរឈរ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="394"/>
         <source>Change Case</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរអក្សរធំ/តូច</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="395"/>
         <source>Upper Case</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរធំ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="396"/>
         <source>Lower Case</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរតូច</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="397"/>
         <source>Capitalize</source>
-        <translation type="unfinished"></translation>
+        <translation>អក្សរធំដំបូង</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="76"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>ទទេ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1244"/>
         <source>Selected line(s) copied</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់ដែលបានជ្រើសបានចម្លង</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1250"/>
         <source>Current line copied</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់បច្ចុប្បន្នបានចម្លង</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1275"/>
         <source>Selected line(s) clipped</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់ដែលបានជ្រើសបានកាត់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1286"/>
         <source>Current line clipped</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ទាត់បច្ចុប្បន្នបានកាត់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2789"/>
         <location filename="../src/editor/dtextedit.cpp" line="2791"/>
         <source>Paste failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>បិទភ្ជាប់បានបរាជ័យ៖ អង្គចងចាំមិនគ្រប់គ្រាន់</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3922"/>
         <source>Read-Only mode is off</source>
-        <translation type="unfinished"></translation>
+        <translation>របៀបអានតែប៉ុណ្ណោះត្រូវបានបិទ</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3932"/>
@@ -1222,7 +1222,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="7056"/>
         <location filename="../src/editor/dtextedit.cpp" line="7067"/>
         <source>Read-Only mode is on</source>
-        <translation type="unfinished"></translation>
+        <translation>របៀបអានតែប៉ុណ្ណោះត្រូវបានបើក</translation>
     </message>
 </context>
 <context>
@@ -1230,12 +1230,12 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="23"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្ទះប្រវែងឡើងវិញ</translation>
     </message>
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>កែសម្រួលយ៉ាងណាក៏ដោយ</translation>
     </message>
 </context>
 <context>
@@ -1244,161 +1244,161 @@
         <location filename="../src/controls/warningnotices.cpp" line="24"/>
         <location filename="../src/widgets/window.cpp" line="508"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកជា</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="504"/>
         <source>New window</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្អួចថ្មី</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="505"/>
         <source>New tab</source>
-        <translation type="unfinished"></translation>
+        <translation>ផ្ទាំងថ្មី</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="506"/>
         <source>Open file</source>
-        <translation type="unfinished"></translation>
+        <translation>បើក​ឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="507"/>
         <location filename="../src/widgets/window.cpp" line="3232"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="509"/>
         <source>Print</source>
-        <translation type="unfinished"></translation>
+        <translation>បោះពុម្ព</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="510"/>
         <source>Switch theme</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរប្រធានបទ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="511"/>
         <location filename="../src/widgets/window.cpp" line="2270"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ការកំណត់</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="630"/>
         <location filename="../src/widgets/window.cpp" line="3484"/>
         <source>Read-Only</source>
-        <translation type="unfinished"></translation>
+        <translation>អានតែប៉ុណ្ណោះ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="646"/>
         <source>You do not have permission to open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>អ្នកមិនមានសិទ្ធិបើក %1 ទេ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="686"/>
         <location filename="../src/widgets/window.cpp" line="2776"/>
         <source>Invalid file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារមិនត្រឹមត្រូវ៖ %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="820"/>
         <location filename="../src/widgets/window.cpp" line="904"/>
         <location filename="../src/widgets/window.cpp" line="2732"/>
         <source>Do you want to save this file?</source>
-        <translation type="unfinished"></translation>
+        <translation>តើអ្នកចង់រក្សាទុកឯកសារនេះដែរឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
         <source>You do not have permission to save %1</source>
-        <translation type="unfinished"></translation>
+        <translation>អ្នកមិនមានសិទ្ធិរក្សាទុក %1 ទេ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1207"/>
         <location filename="../src/widgets/window.cpp" line="1253"/>
         <source>Saved successfully</source>
-        <translation type="unfinished"></translation>
+        <translation>បានរក្សាទុកដោយជោគជ័យ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1289"/>
         <location filename="../src/widgets/window.cpp" line="1409"/>
         <location filename="../src/widgets/window.cpp" line="1450"/>
         <source>Save File</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>
         <source>Encoding</source>
-        <translation type="unfinished"></translation>
+        <translation>កំណត់​ត្រារាង</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1664"/>
         <source>Read-Only mode is on</source>
-        <translation type="unfinished"></translation>
+        <translation>របៀបអានតែប៉ុណ្ណោះត្រូវបានបើក</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2148"/>
         <source>Current location remembered</source>
-        <translation type="unfinished"></translation>
+        <translation>ទីតាំងបច្ចុប្បន្នត្រូវបានចងចាំ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2220"/>
         <source>Ctrl+&apos;=&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+'='</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2223"/>
         <source>Ctrl+&apos;-&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+'-'</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2252"/>
         <source>Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>កម្មវិធីនិពន្ធ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2866"/>
         <source>Untitled %1</source>
-        <translation type="unfinished"></translation>
+        <translation>គ្មានចំណងជើង %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="3230"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="3231"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនរក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>រកឃើញតួអក្សរមិនត្រឹមត្រូវពេលរក្សាទុក "%1"</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្រសិនបើអ្នកបង្ខំរក្សាទុកឯកសារនេះ វាអាចបណ្តាលឱ្យឯកសារខូចខាត។ តើអ្នកនៅតែចង់រក្សាទុកឬទេ?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>កុំរក្សាទុក</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកជា</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>រក្សាទុកយ៉ាងណាក៏ដោយ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនអាចរក្សាទុកជាឯកសារដើមក្នុងរបៀបមើលជាមុនបានទេ។ សូមជ្រើសរើសផ្លូវផ្សេង។</translation>
     </message>
 </context>
 </TS>

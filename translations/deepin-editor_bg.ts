@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="42"/>
         <source>Loading:</source>
-        <translation type="unfinished"></translation>
+        <translation>Зареждане:</translation>
     </message>
 </context>
 <context>
@@ -58,7 +58,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="315"/>
         <source>Encoding changed. Do you want to save the file now?</source>
-        <translation type="unfinished"></translation>
+        <translation>Кодирането е променено. Желаете ли да запазите файла сега?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="449"/>
@@ -100,12 +100,12 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Файлът съдържа невалидни знаци (NUL). Режимът на преглед е само за четене.</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation type="unfinished"></translation>
+        <translation>Файловете не може да се прочете, може да е прекалено голям или повреден!</translation>
     </message>
 </context>
 <context>
@@ -139,12 +139,12 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="11"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстовият редактор е мощен инструмент за преглед и редактиране на текстови файлове.</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="22"/>
         <source>Text Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстов редактор</translation>
     </message>
 </context>
 <context>
@@ -152,17 +152,17 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="76"/>
         <source>Remember the last used path</source>
-        <translation type="unfinished"></translation>
+        <translation>Запомнете последния използван път</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="77"/>
         <source>Same path as the current file</source>
-        <translation type="unfinished"></translation>
+        <translation>Същият път като текущия файл</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="78"/>
         <source>Customize the default path</source>
-        <translation type="unfinished"></translation>
+        <translation>Персонализирайте подразумевания път</translation>
     </message>
 </context>
 <context>
@@ -170,7 +170,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="19"/>
         <source>Text Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстов редактор</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="257"/>
@@ -289,7 +289,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="30"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Помощ</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="31"/>
@@ -304,12 +304,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
         <source>Find Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Намери следващо</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Find Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Намери предишно</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -569,12 +569,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="86"/>
         <source>Add comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Добави коментар</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="87"/>
         <source>Remove comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни коментар</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="88"/>
@@ -589,17 +589,17 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="90"/>
         <source>Add/Remove bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Добави/премахни бележка</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="91"/>
         <source>Move to previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Премини към предишната бележка</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="92"/>
         <source>Move to next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Премини към следващата бележка</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="93"/>
@@ -619,147 +619,147 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="97"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Поставете по натискане на средния бутон на мишката</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Стартиране</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Reopen last closed tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>Повторно отворете последните затворени вкладки</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
         <source>Open/Save Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Отвори/Запази настройки</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="104"/>
         <source>Word wrap</source>
-        <translation type="unfinished"></translation>
+        <translation>Обръч на дума</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Code folding flag</source>
-        <translation type="unfinished"></translation>
+        <translation>Флаг за свиване на код</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="106"/>
         <source>Show line numbers</source>
-        <translation type="unfinished"></translation>
+        <translation>Покажи номера на редовете</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
         <source>Show bookmarks icon</source>
-        <translation type="unfinished"></translation>
+        <translation>Покажи иконата за бележки</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Show whitespaces and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>Покажи празните места и табовете</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
         <source>Highlight current line</source>
-        <translation type="unfinished"></translation>
+        <translation>Оцвети текущия ред</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
         <source>Color mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Оцвети бележка</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="113"/>
         <source>Unicode</source>
-        <translation type="unfinished"></translation>
+        <translation>Юникод</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="114"/>
         <source>WesternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>Западноевропейски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="115"/>
         <source>CentralEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>Централизиран</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="116"/>
         <source>Baltic</source>
-        <translation type="unfinished"></translation>
+        <translation>Балтийски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>Cyrillic</source>
-        <translation type="unfinished"></translation>
+        <translation>Кирилица</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>Arabic</source>
-        <translation type="unfinished"></translation>
+        <translation>Арабски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="123"/>
         <source>Celtic</source>
-        <translation type="unfinished"></translation>
+        <translation>Келтски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
         <source>SouthEasternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>Югоизточненоевропейски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
         <source>Greek</source>
-        <translation type="unfinished"></translation>
+        <translation>Гръцки</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="120"/>
         <source>Hebrew</source>
-        <translation type="unfinished"></translation>
+        <translation>Еврейски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>ChineseSimplified</source>
-        <translation type="unfinished"></translation>
+        <translation>Упрощен китайски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="126"/>
         <source>ChineseTraditional</source>
-        <translation type="unfinished"></translation>
+        <translation>Традиционен китайски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>Japanese</source>
-        <translation type="unfinished"></translation>
+        <translation>Японски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>Korean</source>
-        <translation type="unfinished"></translation>
+        <translation>Корейски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
         <source>Thai</source>
-        <translation type="unfinished"></translation>
+        <translation>Тайски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="121"/>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation>Турски</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>Vietnamese</source>
-        <translation type="unfinished"></translation>
+        <translation>Виетнамски</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="849"/>
         <source>File not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Файлът не е запазен</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1453"/>
@@ -770,42 +770,42 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Пътят към файла е празен</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>Недостатъчно памет за зареждане на съдържание на документа</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>Недостатъчно памет за конвертиране на кодирането</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Конвертирането на кодирането е сбъркано</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Конвертираното съдържание е празно</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Паметта не е осигурена</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Грешка: %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестна грешка</translation>
     </message>
 </context>
 <context>
@@ -818,7 +818,7 @@
     <message>
         <location filename="../src/controls/replacebar.cpp" line="33"/>
         <source>Replace With</source>
-        <translation type="unfinished"></translation>
+        <translation>Замени с</translation>
     </message>
     <message>
         <location filename="../src/controls/replacebar.cpp" line="35"/>
@@ -880,19 +880,19 @@
     <message>
         <location filename="../src/common/settings.cpp" line="412"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Този кратък текст се конфликтува с системния кратък текст %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="414"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>Този кратък текст се конфликтува с %1, кликнете върху Замени, за да направите този кратък текст ефективен веднага</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="570"/>
         <location filename="../src/common/settings.cpp" line="578"/>
         <location filename="../src/common/settings.cpp" line="586"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Кратката %1 е невалидна, моля, задайте друга.</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="613"/>
@@ -907,7 +907,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="616"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ОК</translation>
     </message>
 </context>
 <context>
@@ -915,7 +915,7 @@
     <message>
         <location filename="../src/startmanager.cpp" line="352"/>
         <source>Untitled %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Без заглавие %1</translation>
     </message>
 </context>
 <context>
@@ -933,22 +933,22 @@
     <message>
         <location filename="../src/controls/tabbar.cpp" line="556"/>
         <source>More options</source>
-        <translation type="unfinished"></translation>
+        <translation>Повече опции</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="557"/>
         <source>Close tabs to the left</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори вкладки от ляво</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="558"/>
         <source>Close tabs to the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори вкладки от дясно</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="559"/>
         <source>Close unmodified tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори непроменени вкладки</translation>
     </message>
 </context>
 <context>
@@ -1034,82 +1034,82 @@
         <location filename="../src/editor/dtextedit.cpp" line="300"/>
         <location filename="../src/editor/dtextedit.cpp" line="351"/>
         <source>Add Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Добави коментар</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="301"/>
         <source>Text to Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>Текст в реч</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="302"/>
         <source>Speech to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Реч в текст</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="304"/>
         <source>Column Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Колонен режим</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="305"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Добави бележка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="306"/>
         <source>Remove Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни закладка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="307"/>
         <source>Previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Предишна закладка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="308"/>
         <source>Next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Следваща закладка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="309"/>
         <source>Remove All Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни всички закладки</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="310"/>
         <source>Fold All</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори всичко</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="311"/>
         <source>Fold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори текущия ниво</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="312"/>
         <source>Unfold All</source>
-        <translation type="unfinished"></translation>
+        <translation>Разгъни всичко</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="313"/>
         <source>Unfold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Разгъни текущия ниво</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="318"/>
         <source>Color Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Цветен бележка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="322"/>
         <source>Clear All Marks</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни всички бележки</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="323"/>
         <source>Clear Last Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни последната бележка</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="332"/>
@@ -1119,24 +1119,24 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="344"/>
         <source>Mark All</source>
-        <translation type="unfinished"></translation>
+        <translation>Маркирай всичко</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="352"/>
         <source>Remove Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Премахни коментар</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2775"/>
         <location filename="../src/editor/dtextedit.cpp" line="2777"/>
         <source>Copy failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Копиране неуспешно: недостатъчно памет</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не е открито устройство за изход на аудио. Моля, уверете се, че вашите високоговорители или слушалки са правилно свързани, и опитайте отново.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,19 +1144,19 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Моля, първо инсталирайте UOS AI от магазина за приложения.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не е открито устройство за вход на аудио. Моля, уверете се, че вашите високоговорители или слушалки са правилно свързани, и опитайте отново.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
         <location filename="../src/editor/dtextedit.cpp" line="2945"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Натиснете ALT и кликнете върху редове, за да редактирате в колонен режим</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="394"/>
@@ -1186,28 +1186,28 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1244"/>
         <source>Selected line(s) copied</source>
-        <translation type="unfinished"></translation>
+        <translation>Избран ред(а) е копиран</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1250"/>
         <source>Current line copied</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстът на текущия ред е копиран</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1275"/>
         <source>Selected line(s) clipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Избран ред(и) е изрязан</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1286"/>
         <source>Current line clipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстът на текущия ред е изрязан</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2789"/>
         <location filename="../src/editor/dtextedit.cpp" line="2791"/>
         <source>Paste failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Пастинг неуспешен: недостатъчно памет</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3922"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Редактиране във всеки случай</translation>
     </message>
 </context>
 <context>
@@ -1310,27 +1310,27 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Открити са невалидни знаци при запазване на „%1“</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ако принудително запазите този файл, това може да доведе до повреда на файла. Все пак ли искате да запазите?</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Не запазвай</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>Запази като</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Запази във всеки случай</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
@@ -1353,7 +1353,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не може да се запази като оригиналния файл в режим на преглед. Моля, изберете друг път.</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>
@@ -1368,17 +1368,17 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="2148"/>
         <source>Current location remembered</source>
-        <translation type="unfinished"></translation>
+        <translation>Текущата позиция е запомнена</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2220"/>
         <source>Ctrl+&apos;=&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+='</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2223"/>
         <source>Ctrl+&apos;-&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl='-</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2252"/>
@@ -1388,7 +1388,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="2866"/>
         <source>Untitled %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Без заглавие %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="3230"/>

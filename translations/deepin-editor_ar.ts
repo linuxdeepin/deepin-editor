@@ -16,12 +16,12 @@
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="31"/>
         <source>Characters %1</source>
-        <translation>الحروف 1%</translation>
+        <translation>الأحرف %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/bottombar.cpp" line="42"/>
         <source>Loading:</source>
-        <translation type="unfinished"></translation>
+        <translation>تحميل:</translation>
     </message>
 </context>
 <context>
@@ -69,7 +69,7 @@
         <location filename="../src/editor/editwrapper.cpp" line="240"/>
         <location filename="../src/editor/editwrapper.cpp" line="543"/>
         <source>You do not have permission to save %1</source>
-        <translation>لا تملك الإذن لحفظ 1%</translation>
+        <translation>ليس لديك إذن لحفظ %1</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="786"/>
@@ -100,12 +100,12 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="913"/>
         <source>The file contains invalid characters (NUL). Preview mode is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>يحتوي الملف على أحرف غير صالحة (NUL). وضع المعاينة للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1469"/>
         <source>The file cannot be read, which may be too large or has been damaged!</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن قراءة الملف ، وربما يكون كبيرًا جدًا أو تم تلفه!</translation>
     </message>
 </context>
 <context>
@@ -152,17 +152,17 @@
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="76"/>
         <source>Remember the last used path</source>
-        <translation type="unfinished"></translation>
+        <translation>تذكر آخر مسار استخدم</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="77"/>
         <source>Same path as the current file</source>
-        <translation type="unfinished"></translation>
+        <translation>نفس المسار كملف الحالي</translation>
     </message>
     <message>
         <location filename="../src/widgets/pathsettintwgt.cpp" line="78"/>
         <source>Customize the default path</source>
-        <translation type="unfinished"></translation>
+        <translation>تخصيص المسار الافتراضي</translation>
     </message>
 </context>
 <context>
@@ -304,12 +304,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
         <source>Find Next</source>
-        <translation type="unfinished"></translation>
+        <translation>ابحث عن التالي</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Find Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>ابحث عن السابق</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -569,12 +569,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="86"/>
         <source>Add comment</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة التعليق</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="87"/>
         <source>Remove comment</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة التعليق</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="88"/>
@@ -589,17 +589,17 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="90"/>
         <source>Add/Remove bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة/إزالة العلامة</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="91"/>
         <source>Move to previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>انتقل إلى العلامة السابقة</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="92"/>
         <source>Move to next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>انتقل إلى العلامة التالية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="93"/>
@@ -619,142 +619,142 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="97"/>
         <source>Paste by pressing a middle mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>لصق عن طريق الضغط على زر الفأرة الأوسط</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="99"/>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>تشغيل</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="100"/>
         <source>Reopen last closed tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة فتح التبويبات المغلقة الأخيرة</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="102"/>
         <source>Open/Save Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح/حفظ الإعدادات</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="104"/>
         <source>Word wrap</source>
-        <translation type="unfinished"></translation>
+        <translation>تفريغ الكلمات</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Code folding flag</source>
-        <translation type="unfinished"></translation>
+        <translation>علامة التجميع البرمجي</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="106"/>
         <source>Show line numbers</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض أرقام الأسطر</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
         <source>Show bookmarks icon</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض أيقونة العلامات</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Show whitespaces and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض المسافات البيضاء والشريط</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
         <source>Highlight current line</source>
-        <translation type="unfinished"></translation>
+        <translation>تمييز السطر الحالي</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
         <source>Color mark</source>
-        <translation type="unfinished"></translation>
+        <translation>تمييز اللون</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="113"/>
         <source>Unicode</source>
-        <translation type="unfinished"></translation>
+        <translation>الويندو</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="114"/>
         <source>WesternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>الأوروبية الغربية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="115"/>
         <source>CentralEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>الأوروبية الأوسطية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="116"/>
         <source>Baltic</source>
-        <translation type="unfinished"></translation>
+        <translation>البالتيك</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>Cyrillic</source>
-        <translation type="unfinished"></translation>
+        <translation>الكيريليك</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>Arabic</source>
-        <translation type="unfinished"></translation>
+        <translation>العربية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="123"/>
         <source>Celtic</source>
-        <translation type="unfinished"></translation>
+        <translation>السلتيك</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
         <source>SouthEasternEuropean</source>
-        <translation type="unfinished"></translation>
+        <translation>الأوروبية الجنوبية الشرقية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
         <source>Greek</source>
-        <translation type="unfinished"></translation>
+        <translation>اليونانية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="120"/>
         <source>Hebrew</source>
-        <translation type="unfinished"></translation>
+        <translation>العبرية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>ChineseSimplified</source>
-        <translation type="unfinished"></translation>
+        <translation>الصينية المبسطة</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="126"/>
         <source>ChineseTraditional</source>
-        <translation type="unfinished"></translation>
+        <translation>الصينية التقليدية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>Japanese</source>
-        <translation type="unfinished"></translation>
+        <translation>اليابانية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="128"/>
         <source>Korean</source>
-        <translation type="unfinished"></translation>
+        <translation>الكورية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
         <source>Thai</source>
-        <translation type="unfinished"></translation>
+        <translation>التايلاندية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="121"/>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation>التركية</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="129"/>
         <source>Vietnamese</source>
-        <translation type="unfinished"></translation>
+        <translation>الفيتنامية</translation>
     </message>
     <message>
         <location filename="../src/startmanager.cpp" line="849"/>
@@ -770,42 +770,42 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="67"/>
         <source>File path is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار الملف فارغ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="140"/>
         <source>Insufficient memory to load document content</source>
-        <translation type="unfinished"></translation>
+        <translation>ذاكرة غير كافية لتحميل محتوى المستند</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="158"/>
         <source>Insufficient memory for encoding conversion</source>
-        <translation type="unfinished"></translation>
+        <translation>ذاكرة غير كافية لتحويل الترميز</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="164"/>
         <source>Encoding conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحويل الترميز</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="169"/>
         <source>Converted content is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>المحتوى المحول فارغ</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="184"/>
         <source>Memory allocation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تخصيص الذاكرة</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="187"/>
         <source>Error occurred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>حدث خطأ: %1</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="190"/>
         <source>Unknown error occurred</source>
-        <translation type="unfinished"></translation>
+        <translation>حدث خطأ غير معروف</translation>
     </message>
 </context>
 <context>
@@ -880,19 +880,19 @@
     <message>
         <location filename="../src/common/settings.cpp" line="412"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا الاختصار يتعارث مع اختصار النظام %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="414"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا الاختصار يتعارث مع %1, انقر فوق استبدال لجعل هذا الاختصار فعال على الفور</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="570"/>
         <location filename="../src/common/settings.cpp" line="578"/>
         <location filename="../src/common/settings.cpp" line="586"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation type="unfinished"></translation>
+        <translation>الاختصار %1 غير صالح, يرجى تعيين اختصار آخر.</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="613"/>
@@ -907,7 +907,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="616"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>حسناً</translation>
     </message>
 </context>
 <context>
@@ -933,22 +933,22 @@
     <message>
         <location filename="../src/controls/tabbar.cpp" line="556"/>
         <source>More options</source>
-        <translation type="unfinished"></translation>
+        <translation>المزيد من الخيارات</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="557"/>
         <source>Close tabs to the left</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق التبويبات على اليسار</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="558"/>
         <source>Close tabs to the right</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق التبويبات على اليمين</translation>
     </message>
     <message>
         <location filename="../src/controls/tabbar.cpp" line="559"/>
         <source>Close unmodified tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>أغلق اللسنات غير المعدلة</translation>
     </message>
 </context>
 <context>
@@ -1034,7 +1034,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="300"/>
         <location filename="../src/editor/dtextedit.cpp" line="351"/>
         <source>Add Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة التعليق</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="301"/>
@@ -1049,67 +1049,67 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="304"/>
         <source>Column Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>وضع العمود</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="305"/>
         <source>Add bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة علامة مرجعية</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="306"/>
         <source>Remove Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة العلامة</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="307"/>
         <source>Previous bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>العلامة السابقة</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="308"/>
         <source>Next bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>العلامة التالية</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="309"/>
         <source>Remove All Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة كل العلامات</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="310"/>
         <source>Fold All</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق كل العلامات</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="311"/>
         <source>Fold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق المستوى الحالي</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="312"/>
         <source>Unfold All</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح كل العلامات</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="313"/>
         <source>Unfold Current Level</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح المستوى الحالي</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="318"/>
         <source>Color Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>علامة اللون</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="322"/>
         <source>Clear All Marks</source>
-        <translation type="unfinished"></translation>
+        <translation>مسح كل العلامات</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="323"/>
         <source>Clear Last Mark</source>
-        <translation type="unfinished"></translation>
+        <translation>مسح العلامة الأخيرة</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="332"/>
@@ -1119,24 +1119,24 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="344"/>
         <source>Mark All</source>
-        <translation type="unfinished"></translation>
+        <translation>علامة كل العلامات</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="352"/>
         <source>Remove Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة التعليق</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2775"/>
         <location filename="../src/editor/dtextedit.cpp" line="2777"/>
         <source>Copy failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل النسخ: ذاكرة غير كافية</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2852"/>
         <location filename="../src/editor/dtextedit.cpp" line="2854"/>
         <source>No audio output device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم اكتشاف جهاز إخراج صوت. يرجى التأكد من توصيل السماعات أو سماعات الرأس بشكل صحيح والمحاولة مرة أخرى.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2879"/>
@@ -1144,19 +1144,19 @@
         <location filename="../src/editor/dtextedit.cpp" line="2929"/>
         <location filename="../src/editor/dtextedit.cpp" line="2931"/>
         <source>Please install UOS AI from the app store first.</source>
-        <translation type="unfinished"></translation>
+        <translation>يرجى تثبيت UOS AI من متجر التطبيقات أولاً.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2903"/>
         <location filename="../src/editor/dtextedit.cpp" line="2905"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم اكتشاف جهاز إدخال صوت. يرجى التأكد من توصيل السماعات أو سماعات الرأس بشكل صحيح والمحاولة مرة أخرى.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="2943"/>
         <location filename="../src/editor/dtextedit.cpp" line="2945"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation type="unfinished"></translation>
+        <translation>اضغط على ALT وانقر على الخطوط لتحريرها في وضع العمود</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="394"/>
@@ -1207,7 +1207,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="2789"/>
         <location filename="../src/editor/dtextedit.cpp" line="2791"/>
         <source>Paste failed: not enough memory</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل اللصق: ذاكرة غير كافية</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3922"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../src/controls/warningnotices.cpp" line="25"/>
         <source>Edit Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>تحرير على أي حال</translation>
     </message>
 </context>
 <context>
@@ -1292,13 +1292,13 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="646"/>
         <source>You do not have permission to open %1</source>
-        <translation>لا تملك الإذن لفتح 1%</translation>
+        <translation>ليس لديك إذن لفتح %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="686"/>
         <location filename="../src/widgets/window.cpp" line="2776"/>
         <source>Invalid file: %1</source>
-        <translation>ملف غير مدعوم: 1%</translation>
+        <translation>ملف غير صالح: %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="820"/>
@@ -1310,32 +1310,32 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1171"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>تم اكتشاف أحرف غير صالحة أثناء حفظ "%1"</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1172"/>
         <source>If you force save this file, it may cause file corruption. Still want to save?</source>
-        <translation type="unfinished"></translation>
+        <translation>إذا قمت بفرض حفظ هذا الملف، فقد يتسبب في تلف الملف. هل تريد الحفظ؟</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1175"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"></translation>
+        <translation>عدم الحفظ</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1176"/>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ باسم</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1177"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ على أي حال</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1233"/>
         <source>You do not have permission to save %1</source>
-        <translation>لا تملك الإذن لحفظ 1%</translation>
+        <translation>ليس لديك إذن لحفظ %1</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1207"/>
@@ -1353,7 +1353,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1332"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن الحفظ كالملف الأصلي في وضع المعاينة. يرجى اختيار مسار مختلف.</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1411"/>
@@ -1373,12 +1373,12 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="2220"/>
         <source>Ctrl+&apos;=&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+'='</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2223"/>
         <source>Ctrl+&apos;-&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+'-'</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2252"/>
