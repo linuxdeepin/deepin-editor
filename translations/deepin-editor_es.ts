@@ -1448,7 +1448,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1394"/>
         <source>Invalid characters detected while saving &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Se han detectado caracteres no válidos al guardar «%1»</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1395"/>
@@ -1458,22 +1458,22 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="1399"/>
         <source>Don&apos;t Save</source>
-        <translation type="unfinished"/>
+        <translation>No guardar</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1400"/>
         <source>Save As</source>
-        <translation type="unfinished"/>
+        <translation>Guardar como</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1401"/>
         <source>Save Anyway</source>
-        <translation type="unfinished"/>
+        <translation>Guardar de todos modos</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1582"/>
         <source>Cannot save as the original file in preview mode. Please choose a different path.</source>
-        <translation type="unfinished"/>
+        <translation>No es posible guardar como el archivo original en el modo de vista previa. Por favor, elija una ubicación diferente.</translation>
     </message>
 </context>
 </TS>
