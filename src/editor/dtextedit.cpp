@@ -60,6 +60,36 @@ static const qreal MAX_INERTIAL_DURATION = 2000.0; // 限制最长惯性滑动�
 static const qreal INERTIAL_SPEED_MULTIPLIER = 3.0; // 惯性速度放大倍数
 static const ulong MAX_IDLE_TIME = 50; // 最大停顿时间（毫秒），超过此值不触发惯性
 
+// 不换行空格（NBSP, U+00A0），用于替换自动换行续行行首的普通空格，
+// 防止 QTextLayout 将其折叠为上一行的 trailingSpaces
+static const QChar kNbspChar(0x00A0);
+
+// 判断光标是否位于自动换行（WrapAnywhere）续行（lineNumber>0）的行首空白区域。
+// 该场景下普通空格会被 QTextLayout 折叠为上一行不可见的 trailingSpaces，
+// 导致"字符数增加但文字位置不动"的视觉缺陷。
+// 仅检查 [line.textStart(), curPos) 区间内的字符是否全为空白，
+// 通过 QTextDocument::characterAt() 逐字符检查前缀，仅遍历前缀字符，O(prefix) 复杂度。
+static bool isAtWrappedLineStart(const QTextCursor &cursor)
+{
+    QTextBlock block = cursor.block();
+    QTextLayout *layout = block.layout();
+    if (!layout || layout->lineCount() <= 1)
+        return false;
+    int curPos = cursor.position() - block.position();
+    QTextLine line = layout->lineForTextPosition(curPos);
+    if (!line.isValid() || line.lineNumber() <= 0)
+        return false;
+
+    int start = line.textStart();
+    const QTextDocument *doc = cursor.document();
+    int blockPos = block.position();
+    for (int i = start; i < curPos; ++i) {
+        if (!doc->characterAt(blockPos + i).isSpace())
+            return false;
+    }
+    return true;
+}
+
 TextEdit::TextEdit(QWidget *parent)
     : DPlainTextEdit(parent),
       m_wrapper(nullptr)
@@ -259,6 +289,10 @@ void TextEdit::deleteMultiTextEx(const QList<QTextCursor> &multiText)
 
 void TextEdit::insertSelectTextEx(QTextCursor cursor, QString text)
 {
+    // 自动换行续行行首空白区域输入空格时，替换为 NBSP 防止 QTextLayout 折叠
+    if (text == " " && isAtWrappedLineStart(cursor))
+        text = kNbspChar;
+
     QUndoCommand *pInsertStack = new InsertTextUndoCommand(cursor, text, this);
     m_pUndoStack->push(pInsertStack);
     ensureCursorVisible();
@@ -273,6 +307,32 @@ void TextEdit::insertColumnEditTextEx(QString text)
     for (int i = 0; i < m_altModSelections.size(); i++) {
         if (m_altModSelections[i].cursor.hasSelection()) deleteTextEx(m_altModSelections[i].cursor);
     }
+
+    // 列编辑模式下各光标可能分别位于换行续行行首，需逐个判断是否将空格替换为 NBSP
+    if (text == " ") {
+        QList<QTextEdit::ExtraSelection> nbspSelections;
+        QList<QTextEdit::ExtraSelection> spaceSelections;
+        for (const auto &sel : m_altModSelections) {
+            if (isAtWrappedLineStart(sel.cursor))
+                nbspSelections.append(sel);
+            else
+                spaceSelections.append(sel);
+        }
+        if (!nbspSelections.isEmpty() && !spaceSelections.isEmpty()) {
+            QUndoCommand *pMultiCommand = new QUndoCommand;
+            (void)new InsertTextUndoCommand(nbspSelections, kNbspChar, this, pMultiCommand);
+            (void)new InsertTextUndoCommand(spaceSelections, text, this, pMultiCommand);
+            m_pUndoStack->push(pMultiCommand);
+            QTextCursor tc = textCursor();
+            tc.setPosition(m_altModSelections.last().cursor.selectionEnd());
+            setTextCursor(tc);
+            ensureCursorVisible();
+            return;
+        }
+        if (!nbspSelections.isEmpty())
+            text = kNbspChar;
+    }
+
     QUndoCommand *pInsertStack = new InsertTextUndoCommand(m_altModSelections, text, this);
     m_pUndoStack->push(pInsertStack);
     ensureCursorVisible();
