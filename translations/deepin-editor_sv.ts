@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentlayout</translation>
+        <translation>Tangentbordslayout</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -947,12 +947,12 @@
     <message>
         <location filename="../src/common/settings.cpp" line="502"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation>Den här genvägen krockar med systemgenvägen %1</translation>
+        <translation>Den här genvägen står i konflikt med systemgenvägen %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen krockar med %1. Klicka på Ersätt för att aktivera den omedelbart</translation>
+        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen direkt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
