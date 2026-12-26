@@ -106,7 +106,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="2152"/>
         <source>Read-Only mode is on</source>
-        <translation>Skrivskyddat läge är på</translation>
+        <translation>Skrivskyddat läge är aktiverat</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1160"/>
@@ -253,13 +253,13 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
         <source>Shortcuts</source>
-        <translation>Kortkommandon</translation>
+        <translation>Snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentlayout</translation>
+        <translation>Tangentbordslayout</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -351,7 +351,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="36"/>
         <source>Find Next</source>
-        <translation>Hitta nästa</translation>
+        <translation>Sök nästa</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="37"/>
@@ -386,7 +386,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="43"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="44"/>
@@ -466,7 +466,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="59"/>
         <source>Delete current line</source>
-        <translation>Radera nuvarande rad</translation>
+        <translation>Ta bort aktuell rad</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="60"/>
@@ -496,7 +496,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="65"/>
         <source>Page down</source>
-        <translation>Sida ner</translation>
+        <translation>Sida ned</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="66"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutmatningsenhet hittades. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -947,12 +947,12 @@
     <message>
         <location filename="../src/common/settings.cpp" line="502"/>
         <source>This shortcut conflicts with system shortcut %1</source>
-        <translation>Den här genvägen krockar med systemgenvägen %1</translation>
+        <translation>Den här genvägen står i konflikt med systemgenvägen %1</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen krockar med %1. Klicka på Ersätt för att aktivera den omedelbart</translation>
+        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen direkt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
+        <translation>Ingen ljudingång hittades. Kontrollera att mikrofonen är ordentligt ansluten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
@@ -1286,7 +1286,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4880"/>
         <source>Read-Only mode is off</source>
-        <translation>Skrivskyddat läge är av</translation>
+        <translation>Skrivskyddat läge är avstängt</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4892"/>
@@ -1296,7 +1296,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="8048"/>
         <location filename="../src/editor/dtextedit.cpp" line="8059"/>
         <source>Read-Only mode is on</source>
-        <translation>Skrivskyddat läge är på</translation>
+        <translation>Skrivskyddat läge är aktiverat</translation>
     </message>
 </context>
 <context>
@@ -1408,7 +1408,7 @@
         <location filename="../src/widgets/window.cpp" line="1970"/>
         <location filename="../src/widgets/window.cpp" line="3744"/>
         <source>Read-Only mode is on</source>
-        <translation>Skrivskyddat läge är på</translation>
+        <translation>Skrivskyddat läge är aktiverat</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="2541"/>
