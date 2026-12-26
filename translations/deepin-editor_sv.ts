@@ -253,7 +253,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="16"/>
         <source>Shortcuts</source>
-        <translation>Kortkommandon</translation>
+        <translation>Snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
@@ -386,7 +386,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="43"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="44"/>
@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att mikrofonen är ordentligt ansluten och försök igen.</translation>
+        <translation>Ingen ljudingång hittades. Kontrollera att mikrofonen är ordentligt ansluten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
