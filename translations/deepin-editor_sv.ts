@@ -158,7 +158,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="13"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation>Textredigeraren är ett verktyg för att visa och redigera textfiler.</translation>
+        <translation>Textredigeraren är ett kraftfullt verktyg för att visa och redigera textfiler.</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="35"/>
@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentbordslayout</translation>
+        <translation>Tangentmappning</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -471,12 +471,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="60"/>
         <source>Swap line up</source>
-        <translation>Flytta upp rad</translation>
+        <translation>Byt plats med raden ovanför</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="61"/>
         <source>Swap line down</source>
-        <translation>Flytta ned rad</translation>
+        <translation>Byt plats med raden nedanför</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="62"/>
@@ -491,12 +491,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="64"/>
         <source>Page up</source>
-        <translation>Sida upp</translation>
+        <translation>Sida uppåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="65"/>
         <source>Page down</source>
-        <translation>Sida ned</translation>
+        <translation>Sida nedåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="66"/>
@@ -1270,12 +1270,12 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
         <source>Selected line(s) clipped</source>
-        <translation>Markerade rader utklippta</translation>
+        <translation>Markerade rader klipptes ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1557"/>
         <source>Current line clipped</source>
-        <translation>Aktuell rad utklippt</translation>
+        <translation>Aktuell rad klipptes ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
