@@ -125,3 +125,15 @@ add_ut_target(test_eventlog
     QT_LIBS
     DTK_LIBS
 )
+
+# ---------------------------------------------------------------------------
+# test_encoding：detectCharset（ESC 序列解析 + 边界检查，commit 4a16a5d 回归）
+# ---------------------------------------------------------------------------
+set(ENCODING_SOURCES
+    ${CMAKE_SOURCE_DIR}/src/common/encoding.cpp
+)
+add_ut_target(test_encoding
+    SOURCES test_encoding.cpp ${ENCODING_SOURCES}
+    QT_LIBS Qt${QT_VERSION}::Core
+    DTK_LIBS
+)
