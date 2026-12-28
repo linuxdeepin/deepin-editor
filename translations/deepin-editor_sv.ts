@@ -491,12 +491,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="64"/>
         <source>Page up</source>
-        <translation>Sida uppåt</translation>
+        <translation>Rulla en sida uppåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="65"/>
         <source>Page down</source>
-        <translation>Sida nedåt</translation>
+        <translation>Rulla en sida nedåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="66"/>
@@ -551,12 +551,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="76"/>
         <source>Forward over a pair</source>
-        <translation>Flytta framåt över ett par</translation>
+        <translation>Flytta framåt över ett teckenpar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="77"/>
         <source>Backward over a pair</source>
-        <translation>Flytta bakåt över ett par</translation>
+        <translation>Flytta bakåt över ett teckenpar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="78"/>
@@ -862,7 +862,7 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="230"/>
         <source>Memory allocation failed</source>
-        <translation>Minnesallokeringen misslyckades</translation>
+        <translation>Det gick inte att allokera minne</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="234"/>
@@ -1203,7 +1203,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="3654"/>
         <location filename="../src/editor/dtextedit.cpp" line="3656"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation>Tryck på ALT och klicka på rader för att redigera i kolumnläge</translation>
+        <translation>Håll ned Alt och klicka på rader för att redigera i kolumnläge</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudingång hittades. Kontrollera att mikrofonen är ordentligt ansluten och försök igen.</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
