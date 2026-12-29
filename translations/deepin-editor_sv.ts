@@ -80,7 +80,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="606"/>
         <source>Discard</source>
-        <translation>Förkasta</translation>
+        <translation>Kasta</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="348"/>
@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentmappning</translation>
+        <translation>Tangentbindningar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -1443,7 +1443,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="4015"/>
         <source>Discard</source>
-        <translation>Förkasta</translation>
+        <translation>Kasta</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1394"/>
