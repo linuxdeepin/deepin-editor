@@ -91,7 +91,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1016"/>
         <source>File removed on the disk. Save it now?</source>
-        <translation>Filen har raderats från disken. Spara nu?</translation>
+        <translation>Filen har tagits bort från disken. Vill du spara den nu?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1022"/>
@@ -341,7 +341,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Toggle fullscreen</source>
-        <translation>Växla helskärmsläge</translation>
+        <translation>Växla till eller från helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -952,14 +952,14 @@
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen direkt</translation>
+        <translation>Det här kortkommandot används redan för %1. Klicka på Ersätt för att aktivera det nya kortkommandot direkt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
         <location filename="../src/common/settings.cpp" line="713"/>
         <location filename="../src/common/settings.cpp" line="722"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation>Genvägen %1 är ogiltig. Ange en annan.</translation>
+        <translation>Kortkommandot %1 är ogiltigt. Ange ett annat.</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="754"/>
