@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudingångsenhet hittades. Kontrollera enheten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudutgångsenhet hittades. Kontrollera enheten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -1270,12 +1270,12 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
         <source>Selected line(s) clipped</source>
-        <translation>Markerade rader klipptes ut</translation>
+        <translation>Markerade rader har klippts ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1557"/>
         <source>Current line clipped</source>
-        <translation>Aktuell rad klipptes ut</translation>
+        <translation>Aktuell rad har klippts ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
