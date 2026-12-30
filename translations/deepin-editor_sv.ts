@@ -331,7 +331,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="32"/>
         <source>Reset font size</source>
-        <translation>Återställ teckenstorlek</translation>
+        <translation>Återställ teckenstorleken</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
@@ -676,7 +676,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="103"/>
         <source>Reopen last closed tabs</source>
-        <translation>Öppna senast stängda flikar igen</translation>
+        <translation>Öppna de senast stängda flikarna igen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
@@ -701,12 +701,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
         <source>Show bookmarks icon</source>
-        <translation>Visa bokmärkesikon</translation>
+        <translation>Visa bokmärkesikoner</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="111"/>
         <source>Show whitespaces and tabs</source>
-        <translation>Visa blanksteg och tabulatorer</translation>
+        <translation>Visa blanktecken och tabulatorer</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="112"/>
@@ -1260,12 +1260,12 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1508"/>
         <source>Selected line(s) copied</source>
-        <translation>Markerade rader kopierade</translation>
+        <translation>Markerade rader har kopierats</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1515"/>
         <source>Current line copied</source>
-        <translation>Aktuell rad kopierad</translation>
+        <translation>Den aktuella raden har kopierats</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
@@ -1281,7 +1281,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
         <location filename="../src/editor/dtextedit.cpp" line="3551"/>
         <source>Paste failed: not enough memory</source>
-        <translation>Inklistringen misslyckades: slut på minne</translation>
+        <translation>Det gick inte att klistra in: minnet räcker inte</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4880"/>
