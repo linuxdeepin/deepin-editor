@@ -1505,7 +1505,8 @@ void TextEdit::copyLines()
         copyCursor.setPosition(startCursor.position(), QTextCursor::MoveAnchor);
         copyCursor.setPosition(endCursor.position(), QTextCursor::KeepAnchor);
 
-        popupNotify(tr("Selected line(s) copied"));
+        int copiedLineCount = endCursor.blockNumber() - startCursor.blockNumber() + 1;
+        popupNotify(tr("Selected %n lines copied", nullptr, copiedLineCount));
     } else {
         qCDebug(appLog) << "Copying lines without selection";
         // Selection current line.
@@ -1541,8 +1542,16 @@ void TextEdit::cutlines()
 
     if (textCursor().hasSelection() || m_bIsAltMod) {
         qCDebug(appLog) << "Cutting lines with selection";
+        int cutLineCount = 1;
+        if (m_bIsAltMod && !m_altModSelections.isEmpty()) {
+            cutLineCount = m_altModSelections.size();
+        } else {
+            const QTextCursor cursor = textCursor();
+            cutLineCount = document()->findBlock(cursor.selectionEnd()).blockNumber()
+                    - document()->findBlock(cursor.selectionStart()).blockNumber() + 1;
+        }
         this->cut(true);
-        popupNotify(tr("Selected line(s) clipped"));
+        popupNotify(tr("Selected %n lines clipped", nullptr, cutLineCount));
     } else {
         qCDebug(appLog) << "Cutting lines without selection";
         auto cursor = textCursor();
