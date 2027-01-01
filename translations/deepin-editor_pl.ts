@@ -581,7 +581,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="82"/>
         <source>Transpose character</source>
-        <translation>Przenieś znak</translation>
+        <translation>Zamień znaki miejscami</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="83"/>
@@ -681,7 +681,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Open/Save Settings</source>
-        <translation>Otwórz/Zapisz ustawienia</translation>
+        <translation>Ustawienia Otwierania/Zapisywania</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
@@ -691,7 +691,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Code folding flag</source>
-        <translation>Pokaż strzałki zawijające kod</translation>
+        <translation>Pokaż strzałki zwijania kodu</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
@@ -1220,7 +1220,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
         <source>Change Case</source>
-        <translation>Zmień wielkość znaków</translation>
+        <translation>Zmień wielkość liter</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="411"/>
