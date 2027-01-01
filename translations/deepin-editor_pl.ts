@@ -681,7 +681,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Open/Save Settings</source>
-        <translation>Ustawienia Otwierania/Zapisywania</translation>
+        <translation>Ustawienia otwierania/zapisywania</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
