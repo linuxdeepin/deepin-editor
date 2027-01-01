@@ -80,7 +80,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="606"/>
         <source>Discard</source>
-        <translation>Förkasta</translation>
+        <translation>Kasta</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="348"/>
@@ -91,7 +91,7 @@
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1016"/>
         <source>File removed on the disk. Save it now?</source>
-        <translation>Filen har raderats från disken. Spara nu?</translation>
+        <translation>Filen har tagits bort från disken. Vill du spara den nu?</translation>
     </message>
     <message>
         <location filename="../src/editor/editwrapper.cpp" line="1022"/>
@@ -158,7 +158,7 @@
     <message>
         <location filename="../src/editorapplication.cpp" line="13"/>
         <source>Text Editor is a powerful tool for viewing and editing text files.</source>
-        <translation>Textredigeraren är ett verktyg för att visa och redigera textfiler.</translation>
+        <translation>Textredigeraren är ett kraftfullt verktyg för att visa och redigera textfiler.</translation>
     </message>
     <message>
         <location filename="../src/editorapplication.cpp" line="35"/>
@@ -259,7 +259,7 @@
         <location filename="../src/controls/settingsdialog.cpp" line="17"/>
         <location filename="../src/controls/settingsdialog.cpp" line="18"/>
         <source>Keymap</source>
-        <translation>Tangentbordslayout</translation>
+        <translation>Tangentbindningar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="19"/>
@@ -331,7 +331,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="32"/>
         <source>Reset font size</source>
-        <translation>Återställ teckenstorlek</translation>
+        <translation>Återställ teckenstorleken</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="33"/>
@@ -341,7 +341,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="34"/>
         <source>Toggle fullscreen</source>
-        <translation>Växla helskärmsläge</translation>
+        <translation>Växla till eller från helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="35"/>
@@ -471,12 +471,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="60"/>
         <source>Swap line up</source>
-        <translation>Flytta upp rad</translation>
+        <translation>Byt plats med raden ovanför</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="61"/>
         <source>Swap line down</source>
-        <translation>Flytta ned rad</translation>
+        <translation>Byt plats med raden nedanför</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="62"/>
@@ -491,12 +491,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="64"/>
         <source>Page up</source>
-        <translation>Sida upp</translation>
+        <translation>Rulla en sida uppåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="65"/>
         <source>Page down</source>
-        <translation>Sida ned</translation>
+        <translation>Rulla en sida nedåt</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="66"/>
@@ -551,12 +551,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="76"/>
         <source>Forward over a pair</source>
-        <translation>Flytta framåt över ett par</translation>
+        <translation>Flytta framåt över ett teckenpar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="77"/>
         <source>Backward over a pair</source>
-        <translation>Flytta bakåt över ett par</translation>
+        <translation>Flytta bakåt över ett teckenpar</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="78"/>
@@ -676,7 +676,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="103"/>
         <source>Reopen last closed tabs</source>
-        <translation>Öppna senast stängda flikar igen</translation>
+        <translation>Öppna de senast stängda flikarna igen</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
@@ -701,12 +701,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="110"/>
         <source>Show bookmarks icon</source>
-        <translation>Visa bokmärkesikon</translation>
+        <translation>Visa bokmärkesikoner</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="111"/>
         <source>Show whitespaces and tabs</source>
-        <translation>Visa blanksteg och tabulatorer</translation>
+        <translation>Visa blanktecken och tabulatorer</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="112"/>
@@ -822,12 +822,12 @@
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="385"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudinmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudingångsenhet hittades. Kontrollera enheten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/common/iflytek_ai_assistant.cpp" line="387"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutmatningsenhet upptäcktes. Kontrollera enheten och försök igen</translation>
+        <translation>Ingen ljudutgångsenhet hittades. Kontrollera enheten och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="75"/>
@@ -862,7 +862,7 @@
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="230"/>
         <source>Memory allocation failed</source>
-        <translation>Minnesallokeringen misslyckades</translation>
+        <translation>Det gick inte att allokera minne</translation>
     </message>
     <message>
         <location filename="../src/common/text_file_saver.cpp" line="234"/>
@@ -952,14 +952,14 @@
     <message>
         <location filename="../src/common/settings.cpp" line="505"/>
         <source>This shortcut conflicts with %1, click on Replace to make this shortcut effective immediately</source>
-        <translation>Den här genvägen står i konflikt med %1. Klicka på Ersätt för att aktivera genvägen direkt</translation>
+        <translation>Det här kortkommandot används redan för %1. Klicka på Ersätt för att aktivera det nya kortkommandot direkt</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="700"/>
         <location filename="../src/common/settings.cpp" line="713"/>
         <location filename="../src/common/settings.cpp" line="722"/>
         <source>The shortcut %1 is invalid, please set another one.</source>
-        <translation>Genvägen %1 är ogiltig. Ange en annan.</translation>
+        <translation>Kortkommandot %1 är ogiltigt. Ange ett annat.</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="754"/>
@@ -1203,7 +1203,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="3654"/>
         <location filename="../src/editor/dtextedit.cpp" line="3656"/>
         <source>Press ALT and click lines to edit in column mode</source>
-        <translation>Tryck på ALT och klicka på rader för att redigera i kolumnläge</translation>
+        <translation>Håll ned Alt och klicka på rader för att redigera i kolumnläge</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="9270"/>
@@ -1215,7 +1215,7 @@
         <location filename="../src/editor/dtextedit.cpp" line="9279"/>
         <location filename="../src/editor/dtextedit.cpp" line="9281"/>
         <source>No audio input device was detected. Please ensure your speakers or headphones are properly connected and try again.</source>
-        <translation>Ingen ljudingång hittades. Kontrollera att mikrofonen är ordentligt ansluten och försök igen.</translation>
+        <translation>Ingen ljudinmatningsenhet hittades. Kontrollera att högtalarna eller hörlurarna är ordentligt anslutna och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
@@ -1260,28 +1260,28 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1508"/>
         <source>Selected line(s) copied</source>
-        <translation>Markerade rader kopierade</translation>
+        <translation>Markerade rader har kopierats</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1515"/>
         <source>Current line copied</source>
-        <translation>Aktuell rad kopierad</translation>
+        <translation>Den aktuella raden har kopierats</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1545"/>
         <source>Selected line(s) clipped</source>
-        <translation>Markerade rader utklippta</translation>
+        <translation>Markerade rader har klippts ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="1557"/>
         <source>Current line clipped</source>
-        <translation>Aktuell rad utklippt</translation>
+        <translation>Aktuell rad har klippts ut</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="3548"/>
         <location filename="../src/editor/dtextedit.cpp" line="3551"/>
         <source>Paste failed: not enough memory</source>
-        <translation>Inklistringen misslyckades: slut på minne</translation>
+        <translation>Det gick inte att klistra in: minnet räcker inte</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="4880"/>
@@ -1443,7 +1443,7 @@
     <message>
         <location filename="../src/widgets/window.cpp" line="4015"/>
         <source>Discard</source>
-        <translation>Förkasta</translation>
+        <translation>Kasta</translation>
     </message>
     <message>
         <location filename="../src/widgets/window.cpp" line="1394"/>

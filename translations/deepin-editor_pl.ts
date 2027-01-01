@@ -581,7 +581,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="82"/>
         <source>Transpose character</source>
-        <translation>Przenieś znak</translation>
+        <translation>Zamień znaki miejscami</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="83"/>
@@ -681,7 +681,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="105"/>
         <source>Open/Save Settings</source>
-        <translation>Otwórz/Zapisz ustawienia</translation>
+        <translation>Ustawienia otwierania/zapisywania</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="107"/>
@@ -691,7 +691,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="108"/>
         <source>Code folding flag</source>
-        <translation>Pokaż strzałki zawijające kod</translation>
+        <translation>Pokaż strzałki zwijania kodu</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="109"/>
@@ -726,12 +726,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>WesternEuropean</source>
-        <translation>Zachodnio Europejski</translation>
+        <translation>Zachodnioeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>CentralEuropean</source>
-        <translation>Europa Centralna</translation>
+        <translation>Środkowoeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>SouthEasternEuropean</source>
-        <translation>Południowo-Wschodnia Europa</translation>
+        <translation>Południowo-wschodnioeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>Thai</source>
-        <translation>Tajlandzki</translation>
+        <translation>Tajski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
@@ -969,7 +969,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="755"/>
         <source>Replace</source>
-        <translation>Zamień</translation>
+        <translation>Zastąp</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="758"/>
@@ -1220,7 +1220,7 @@
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="536"/>
         <source>Change Case</source>
-        <translation>Zmień wielkość znaków</translation>
+        <translation>Zmień wielkość liter</translation>
     </message>
     <message>
         <location filename="../src/editor/dtextedit.cpp" line="411"/>
