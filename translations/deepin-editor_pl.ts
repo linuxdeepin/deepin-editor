@@ -969,7 +969,7 @@
     <message>
         <location filename="../src/common/settings.cpp" line="755"/>
         <source>Replace</source>
-        <translation>Zamień</translation>
+        <translation>Zastąp</translation>
     </message>
     <message>
         <location filename="../src/common/settings.cpp" line="758"/>
