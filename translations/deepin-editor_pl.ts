@@ -726,12 +726,12 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="117"/>
         <source>WesternEuropean</source>
-        <translation>Zachodnio Europejski</translation>
+        <translation>Zachodnioeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="118"/>
         <source>CentralEuropean</source>
-        <translation>Europa Centralna</translation>
+        <translation>Środkowoeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="119"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="127"/>
         <source>SouthEasternEuropean</source>
-        <translation>Południowo-Wschodnia Europa</translation>
+        <translation>Południowo-wschodnioeuropejski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="122"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="125"/>
         <source>Thai</source>
-        <translation>Tajlandzki</translation>
+        <translation>Tajski</translation>
     </message>
     <message>
         <location filename="../src/controls/settingsdialog.cpp" line="124"/>
